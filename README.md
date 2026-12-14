@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Skinstric AI — Frontend Development Internship
+
+A frontend recreation of the Skinstric AI website, developed as part of a paid frontend development internship through Frontend Simplified. The project focuses on translating the provided Figma designs into a responsive, accessible, and maintainable web experience.
+
+## Project Overview
+
+The objective is to reproduce the visual identity, layouts, and interactions of Skinstric AI with a strong emphasis on design fidelity, responsive behavior, and reusable component architecture.
+
+## Technologies
+
+- **Next.js** — React framework and application routing
+- **React** — Component-based user interfaces
+- **TypeScript** — Type-safe application development
+- **Tailwind CSS** — Styling and responsive layouts
+- **SVG** — Custom geometric interface elements
+- **Figma** — Design reference
+
+## Development Highlights
+
+- Custom `DottedBorderBox` component with configurable dot size, spacing, color, and corner radius.
+- Mathematically calculated dot placement for consistent geometry and corner alignment.
+- Responsive diamond positioning using CSS viewport units and relative positioning.
+- Dynamic container measurement using `ResizeObserver`, with geometry derived from component dimensions.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+From the project root, install the dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+├── app/                  # Application routes and layouts
+└── components/
+    └── ui/               # Reusable interface components
+        └── DottedBorderBox.tsx
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Status
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**In active development.** The implementation is being developed iteratively, with continued work on design fidelity, responsive layouts, animations, and interaction behavior.
 
-## Deploy on Vercel
+## Acknowledgments
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Skinstric AI** — Original website and visual design reference.
+- **Frontend Simplified** — Internship facilitation.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This repository contains the internship implementation. Original branding, design assets, and third-party fonts remain subject to their respective ownership and licensing terms.
