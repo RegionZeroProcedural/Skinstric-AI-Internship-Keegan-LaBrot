@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/Bob%20Rozz/Documents/0000%20work/Skinstric%20Internship/skinstric-ai-internship/src/app/analysis/page.tsx"],"sourcesContent":["\"use client\";\n\nimport { useAnalysis } from \"@/context/AnalysisContext\";\n\nexport default function AnalysisPage() {\n    const { analysisData } = useAnalysis();\n\n    return (\n        <main className=\"relative min-h-dvh w-full grid place-items-center font-roobert\">\n            {analysisData ? (\n                <div>ANALYSIS COMPLETE</div>\n            ) : (\n                <div>NO ANALYSIS DATA AVAILABLE</div>\n            )}\n        </main>\n    );\n}"],"names":["AnalysisPage","analysisData","className"],"mappings":";;;;;AAEA;AAFA;;;AAIe,SAASA;IACpB,MAAM,EAAEC,YAAY,EAAE,GAAG,IAAA,iJAAW;IAEpC,qBACI,8OAAC;QAAKC,WAAU;kBACXD,6BACG,8OAAC;sBAAI;;;;;iCAEL,8OAAC;sBAAI;;;;;;;;;;;AAIrB"}}]
+}
