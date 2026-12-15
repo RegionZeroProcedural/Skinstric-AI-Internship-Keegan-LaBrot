@@ -1,0 +1,331 @@
+module.exports=["[project]/src/components/ui/Header.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "default",
+    ()=>Header
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/animation controller/AnimationController.ts [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+function Header() {
+    const [hovered, setHovered] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [border, setBorder] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [progress] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"])({
+        type: "easeOut",
+        reverseType: "easeIn",
+        duration: 300,
+        reverse: !hovered,
+        endCoords: [
+            1
+        ],
+        strength: 5
+    });
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
+        className: "absolute top-0 left-0 z-50 font-roobert flex h-16 w-full items-center justify-between px-8",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "flex items-center gap-4 text-[14px]",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                        href: "/",
+                        className: "font-semibold select-none",
+                        children: "SKINSTRIC"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/Header.tsx",
+                        lineNumber: 26,
+                        columnNumber: 17
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "flex items-center text-black opacity-60",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "relative flex items-center justify-center border-[1.5px] h-4.25 rounded-[3px] px-2",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "absolute bg-white w-13.25 h-5 pointer-events-none"
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/ui/Header.tsx",
+                                    lineNumber: 33,
+                                    columnNumber: 25
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    className: "relative z-10 font-bold select-none",
+                                    children: "INTRO"
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/ui/Header.tsx",
+                                    lineNumber: 35,
+                                    columnNumber: 25
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/ui/Header.tsx",
+                            lineNumber: 31,
+                            columnNumber: 21
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/Header.tsx",
+                        lineNumber: 30,
+                        columnNumber: 17
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/ui/Header.tsx",
+                lineNumber: 24,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                type: "button",
+                "aria-label": "Enter code",
+                onMouseEnter: ()=>setHovered(true),
+                onMouseLeave: ()=>setHovered(false),
+                onMouseDown: ()=>setBorder(true),
+                onMouseUp: ()=>setBorder(false),
+                className: "\n                    relative\n                    overflow-hidden\n                    tracking-tight\n                    text-[12px]\n                    w-26.75\n                    h-9\n                    cursor-pointer\n                    select-none\n                ",
+                style: {
+                    backgroundColor: hovered ? "white" : "black",
+                    transition: "all 0.3s ease-in-out",
+                    border: border ? "1px solid #000" : "1px solid #00000000"
+                },
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        "aria-hidden": "true",
+                        className: "absolute inset-0 flex items-center justify-center text-white",
+                        style: {
+                            transform: `translateY(${-progress * 100}%)`
+                        },
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            className: "font-semibold scale-x-[0.95] scale-y-[1.05] translate-y-px",
+                            children: "ENTER CODE"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/ui/Header.tsx",
+                            lineNumber: 76,
+                            columnNumber: 21
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/Header.tsx",
+                        lineNumber: 69,
+                        columnNumber: 17
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        "aria-hidden": "true",
+                        className: "absolute inset-0 flex items-center justify-center text-black",
+                        style: {
+                            transform: `translateY(${(1 - progress) * 100}%)`
+                        },
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            className: "font-semibold scale-x-[0.95] scale-y-[1.05] translate-y-px",
+                            children: "ENTER CODE"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/ui/Header.tsx",
+                            lineNumber: 89,
+                            columnNumber: 21
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/Header.tsx",
+                        lineNumber: 82,
+                        columnNumber: 17
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/ui/Header.tsx",
+                lineNumber: 44,
+                columnNumber: 13
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/ui/Header.tsx",
+        lineNumber: 22,
+        columnNumber: 9
+    }, this);
+}
+}),"[project]/src/lib/animation controller/AnimationController.ts [app-ssr] (ecmascript)",((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "default",
+    ()=>useAnimationController
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+"use client";
+;
+function clamp01(value) {
+    return Math.max(0, Math.min(1, value));
+}
+// Exponential acceleration.
+function easeIn(progress, intensity) {
+    return Math.expm1(intensity * progress) / Math.expm1(intensity);
+}
+// Exponential deceleration.
+function easeOut(progress, intensity) {
+    return Math.expm1(-intensity * progress) / Math.expm1(-intensity);
+}
+// Calculate the eased progress of an animation segment.
+function easeProgress(progress, type, strength) {
+    progress = clamp01(progress);
+    // Guarantee exact endpoints.
+    if (progress === 0 || progress === 1) {
+        return progress;
+    }
+    const intensity = strength - 1;
+    if (intensity <= 0 || type === "linear") {
+        return progress;
+    }
+    switch(type){
+        case "easeIn":
+            return easeIn(progress, intensity);
+        case "easeOut":
+            return easeOut(progress, intensity);
+        case "ease":
+            return progress < 0.5 ? easeIn(progress * 2, intensity) / 2 : 0.5 + easeOut((progress - 0.5) * 2, intensity) / 2;
+        default:
+            return progress;
+    }
+}
+// Interpolate between two arbitrary positions.
+function lerp(start, end, progress) {
+    return start + (end - start) * progress;
+}
+// Calculate elapsed progress independently of frame rate.
+function sampleProgress(timeline, now) {
+    if (timeline.duration <= 0) {
+        return 1;
+    }
+    const elapsed = Math.max(0, now - timeline.startTime);
+    return clamp01(elapsed / timeline.duration);
+}
+// Calculate the visible position of an eased animation.
+function samplePosition(timeline, now) {
+    const progress = sampleProgress(timeline, now);
+    const easedProgress = easeProgress(progress, timeline.easing, timeline.strength);
+    return lerp(timeline.startPosition, timeline.targetPosition, easedProgress);
+}
+function useAnimationController(config) {
+    // Independent state for each animation mode.
+    const [position, setPosition] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
+    const [continuousPosition, setContinuousPosition] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
+    const positionRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(0);
+    const continuousPositionRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(0);
+    const isContinuous = config.type === "continuous";
+    // Resolve continuous animation parameters.
+    const speed = config.type === "continuous" ? config.speed : 0;
+    const safeSpeed = Number.isFinite(speed) ? speed : 0;
+    // Resolve eased animation parameters.
+    const reverse = config.type === "continuous" ? false : config.reverse;
+    const easing = config.type === "continuous" ? "linear" : config.reverse ? config.reverseType : config.type;
+    const duration = config.type === "continuous" ? 0 : config.duration;
+    const strength = config.type === "continuous" ? 4 : config.strength ?? 4;
+    const safeStrength = Number.isFinite(strength) ? Math.min(8, Math.max(1, strength)) : 4;
+    const safeDuration = Number.isFinite(duration) ? Math.max(0, duration) : 0;
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        let frameId;
+        // ==========================================
+        // CONTINUOUS ANIMATION
+        // ==========================================
+        if (isContinuous) {
+            // A speed of zero pauses the animation.
+            if (safeSpeed === 0) {
+                return;
+            }
+            const startTime = performance.now();
+            const startPosition = continuousPositionRef.current;
+            function tick(time) {
+                const elapsedSeconds = Math.max(0, time - startTime) / 1000;
+                const nextPosition = startPosition + elapsedSeconds * safeSpeed;
+                continuousPositionRef.current = nextPosition;
+                setContinuousPosition(nextPosition);
+                frameId = requestAnimationFrame(tick);
+            }
+            frameId = requestAnimationFrame(tick);
+            return ()=>cancelAnimationFrame(frameId);
+        }
+        // ==========================================
+        // EASED ANIMATION
+        // ==========================================
+        const startPosition = positionRef.current;
+        const targetPosition = reverse ? 0 : 1;
+        // Skip animations that have reached their target.
+        if (startPosition === targetPosition) {
+            return;
+        }
+        // Establish a fresh timeline from the current
+        // position to prevent positional popping.
+        const segment = {
+            startTime: performance.now(),
+            startPosition,
+            targetPosition,
+            duration: safeDuration,
+            easing,
+            strength: safeStrength
+        };
+        function tick1(time) {
+            const progress = sampleProgress(segment, time);
+            const finished = progress >= 1;
+            const nextPosition = finished ? targetPosition : samplePosition(segment, time);
+            positionRef.current = nextPosition;
+            setPosition(nextPosition);
+            if (!finished) {
+                frameId = requestAnimationFrame(tick1);
+            }
+        }
+        frameId = requestAnimationFrame(tick1);
+        return ()=>cancelAnimationFrame(frameId);
+    }, [
+        isContinuous,
+        safeSpeed,
+        reverse,
+        safeDuration,
+        easing,
+        safeStrength
+    ]);
+    // Return the appropriate output for the selected mode.
+    if (config.type === "continuous") {
+        return [
+            continuousPosition
+        ];
+    }
+    return config.endCoords.map((coordinate)=>coordinate * position);
+}
+}),"[externals]/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js [external] (next/dist/compiled/next-server/app-page-turbo.runtime.dev.js, cjs)",((__turbopack_context__, module, exports) => {
+
+var mod = __turbopack_context__.x("next/dist/compiled/next-server/app-page-turbo.runtime.dev.js", () => require("next/dist/compiled/next-server/app-page-turbo.runtime.dev.js"));
+
+module.exports = mod;
+}),"[externals]/next/dist/server/app-render/action-async-storage.external.js [external] (next/dist/server/app-render/action-async-storage.external.js, cjs)",((__turbopack_context__, module, exports) => {
+
+var mod = __turbopack_context__.x("next/dist/server/app-render/action-async-storage.external.js", () => require("next/dist/server/app-render/action-async-storage.external.js"));
+
+module.exports = mod;
+}),"[externals]/next/dist/server/app-render/after-task-async-storage.external.js [external] (next/dist/server/app-render/after-task-async-storage.external.js, cjs)",((__turbopack_context__, module, exports) => {
+
+var mod = __turbopack_context__.x("next/dist/server/app-render/after-task-async-storage.external.js", () => require("next/dist/server/app-render/after-task-async-storage.external.js"));
+
+module.exports = mod;
+}),"[externals]/next/dist/server/app-render/dynamic-access-async-storage.external.js [external] (next/dist/server/app-render/dynamic-access-async-storage.external.js, cjs)",((__turbopack_context__, module, exports) => {
+
+var mod = __turbopack_context__.x("next/dist/server/app-render/dynamic-access-async-storage.external.js", () => require("next/dist/server/app-render/dynamic-access-async-storage.external.js"));
+
+module.exports = mod;
+}),"[externals]/next/dist/server/app-render/work-async-storage.external.js [external] (next/dist/server/app-render/work-async-storage.external.js, cjs)",((__turbopack_context__, module, exports) => {
+
+var mod = __turbopack_context__.x("next/dist/server/app-render/work-async-storage.external.js", () => require("next/dist/server/app-render/work-async-storage.external.js"));
+
+module.exports = mod;
+}),"[externals]/next/dist/server/app-render/work-unit-async-storage.external.js [external] (next/dist/server/app-render/work-unit-async-storage.external.js, cjs)",((__turbopack_context__, module, exports) => {
+
+var mod = __turbopack_context__.x("next/dist/server/app-render/work-unit-async-storage.external.js", () => require("next/dist/server/app-render/work-unit-async-storage.external.js"));
+
+module.exports = mod;
+}),"[externals]/next/dist/server/runtime-reacts.external.js [external] (next/dist/server/runtime-reacts.external.js, cjs)",((__turbopack_context__, module, exports) => {
+
+var mod = __turbopack_context__.x("next/dist/server/runtime-reacts.external.js", () => require("next/dist/server/runtime-reacts.external.js"));
+
+module.exports = mod;
+})];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__0qqcm-k7mvv6a._.js.map

@@ -119,7 +119,7 @@ export default function TestingPage() {
                         scale={1}
                         style={{
                             opacity,
-                            rotate: `${45 + ((degrees+90)%360) * speed}deg`,
+                            rotate: `${45 + (degrees+90) * speed}deg`,
                         }}
                     />
                 ))}
