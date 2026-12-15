@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import DiscoverDiamond from "@/components/ui/DiscoverDiamond";
 import TestDiamond from "@/components/ui/TestDiamond";
 import useAnimationController from "@/lib/animation controller/AnimationController";
 import type { HoverState } from "@/types/Diamond";
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function Home() {
+    const router = useRouter();
 
     const [hovered, setHovered] = useState<HoverState>(null);
 
@@ -43,6 +45,25 @@ export default function Home() {
         reverse: hovered !== "test",
         endCoords: [-50],
     });
+    const pathname = usePathname();
+const isNavigating = useRef(false);
+
+function handleHover(value: HoverState) {
+    if (!isNavigating.current) {
+        setHovered(value);
+    }
+}
+
+useEffect(() => {
+    if (pathname !== "/") return;
+
+    const frameId = requestAnimationFrame(() => {
+        isNavigating.current = false;
+        setHovered(null);
+    });
+
+    return () => cancelAnimationFrame(frameId);
+}, [pathname]);
 
 const alignment = 50 + alignRight + alignLeft;
 
@@ -52,6 +73,9 @@ const alignment = 50 + alignRight + alignLeft;
             <DiscoverDiamond
                 hovered={hovered}
                 setHovered={setHovered}
+                onClick={() => {
+                    null;
+                }}
             />
 
             <h1
@@ -60,7 +84,7 @@ const alignment = 50 + alignRight + alignLeft;
                   left-1/2
                   top-1/2
                   -translate-x-1/2
-                  -translate-y-1/2
+                  -translate-y-45
                   font-normal
                   text-[6.6667vw]
                   leading-[0.9375]
@@ -92,7 +116,11 @@ const alignment = 50 + alignRight + alignLeft;
 
             <TestDiamond
                 hovered={hovered}
-                setHovered={setHovered}
+                setHovered={handleHover}
+                onClick={() => {
+                    isNavigating.current = true;
+                    router.push("/testing");
+                }}
             />
 
             <h4 className="

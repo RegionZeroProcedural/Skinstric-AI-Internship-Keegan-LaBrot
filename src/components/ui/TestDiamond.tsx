@@ -7,6 +7,8 @@ import DottedBorderBox from "@/components/ui/DottedBorderBox";
 export default function TestDiamond({
     hovered,
     setHovered,
+    onClick,
+    useDottedBorderBox = true,
 }: DiamondProps) {
 
     const [x, y] = useAnimationController({
@@ -27,74 +29,84 @@ export default function TestDiamond({
 
     return (
         <>
-            <div
-                className="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 grid"
-                style={{
-                    transform: `translateX(${push * 75}%)`,
-                }}
-            >
-                <DottedBorderBox
-                    className="col-start-1 row-start-1 size-[min(48dvh,60dvw)] rotate-45"
-                    spacing={8}
-                    dotSize={2.5}
-                    color="#999999"
-                    radius={0}
-                    scale={1}
-                />
-
-                <DottedBorderBox
-                    className="col-start-1 row-start-1 size-[min(48dvh,60dvw)] rotate-45"
-                    spacing={8}
-                    dotSize={2.5}
-                    color="#bbbbbb"
-                    radius={0}
-                    scale={1 + x / 8}
+            {useDottedBorderBox && (
+                <div
+                    className="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 grid pointer-events-none"
                     style={{
-                        opacity: `${x * 100}%`,
+                        transform: `translateX(${push * 75}%)`,
                     }}
-                />
+                >
+                    <DottedBorderBox
+                        className="col-start-1 row-start-1 size-[min(48dvh,60dvw)] rotate-45"
+                        spacing={8}
+                        dotSize={2.5}
+                        color="#999999"
+                        radius={0}
+                        scale={1}
+                    />
 
-                <DottedBorderBox
-                    className="col-start-1 row-start-1 size-[min(48dvh,60dvw)] rotate-45"
-                    spacing={8}
-                    dotSize={2.5}
-                    color="#dddddd"
-                    radius={0}
-                    scale={1 + x / 4}
-                    style={{
-                        opacity: `${x * 100}%`,
-                    }}
-                />
-            </div>
+                    <DottedBorderBox
+                        className="col-start-1 row-start-1 size-[min(48dvh,60dvw)] rotate-45"
+                        spacing={8}
+                        dotSize={2.5}
+                        color="#bbbbbb"
+                        radius={0}
+                        scale={1 + x / 8}
+                        style={{
+                            opacity: x,
+                        }}
+                    />
+
+                    <DottedBorderBox
+                        className="col-start-1 row-start-1 size-[min(48dvh,60dvw)] rotate-45"
+                        spacing={8}
+                        dotSize={2.5}
+                        color="#dddddd"
+                        radius={0}
+                        scale={1 + x / 4}
+                        style={{
+                            opacity: x,
+                        }}
+                    />
+                </div>
+            )}
 
             <div
-                className="absolute right-13 h-full items-center flex flex-row select-none"
+                className={`
+                    absolute flex flex-row items-center select-none
+                    ${useDottedBorderBox
+                        ? "right-13 top-1/2 -translate-y-1/2"
+                        : "right-13 bottom-10"
+                    }
+                `}
                 style={{
                     transform: `translateX(${push * 175}%)`,
                 }}
             >
                 <button
-                    className="flex flex-row items-center gap-5 test--container cursor-pointer"
+                    className="relative flex flex-row items-center gap-5 test--container cursor-pointer"
                     onMouseEnter={() => setHovered("test")}
                     onMouseLeave={() => setHovered(null)}
                     onFocus={() => setHovered("test")}
                     onBlur={() => setHovered(null)}
+                    onClick={onClick}
                     type="button"
                 >
                     <div
-                        className="text-gray-500 tracking-tight font-semibold text-[12.5px]"
+                        className="text-gray-500 tracking-tight font-semibold text-[12.5px] pointer-events-none"
                         style={{
                             transform: `translateX(${-x * 30}px)`,
                         }}
                     >
-                        TAKE TEST
+                        {useDottedBorderBox ? "TAKE TEST" : "PROCEED"}
                     </div>
 
-                    <div className="relative size-8 shrink-0 grid place-items-center">
+                    <div className="relative size-8 shrink-0 grid place-items-center pointer-events-none">
+
                         <div
                             className="col-start-1 row-start-1 size-8 border border-black rotate-45 flex items-center justify-center"
                             style={{
-                                transform: `scale(${1 + x})`,
+                                scale: 1 + x,
                             }}
                         >
                             <div
@@ -106,20 +118,20 @@ export default function TestDiamond({
                                     -rotate-45
                                 "
                                 style={{
-                                    transform: `scale(${1 - y})`,
+                                    scale: 1 - y,
                                 }}
                             />
                         </div>
 
                         <DottedBorderBox
-                            className="col-start-1 row-start-1 size-8 shrink-0 aspect-square rotate-45"
+                            className="col-start-1 row-start-1 size-8 rotate-45"
                             spacing={4}
                             dotSize={1.5}
                             color="#999999"
                             radius={0}
                             scale={1 + x * 0.4}
                             style={{
-                                opacity: `${x * 100}%`,
+                                opacity: x,
                             }}
                         />
                     </div>

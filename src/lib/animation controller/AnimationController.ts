@@ -13,6 +13,15 @@ interface AnimationFrame {
     strength?: number;
 }
 
+interface ContinuousAnimationFrame {
+    type: "continuous";
+    speed: number; // Units per second
+}
+
+type AnimationConfig =
+    | AnimationFrame
+    | ContinuousAnimationFrame;
+
 interface Timeline {
     startTime: number;
     startPosition: number;
@@ -33,7 +42,6 @@ function easeIn(progress: number, intensity: number): number {
 }
 
 // Exponential deceleration.
-// Mathematically mirrors easeIn.
 function easeOut(progress: number, intensity: number): number {
     return Math.expm1(-intensity * progress)
         / Math.expm1(-intensity);
@@ -52,7 +60,6 @@ function easeProgress(
         return progress;
     }
 
-    // A strength of 1 produces linear movement.
     const intensity = strength - 1;
 
     if (intensity <= 0 || type === "linear") {
@@ -105,7 +112,7 @@ function sampleProgress(
     return clamp01(elapsed / timeline.duration);
 }
 
-// Calculate the visible position of the animation.
+// Calculate the visible position of an eased animation.
 function samplePosition(
     timeline: Timeline,
     now: number
@@ -125,24 +132,47 @@ function samplePosition(
     );
 }
 
-export default function useAnimationController({
-    type,
-    reverseType,
-    duration,
-    reverse,
-    endCoords,
-    strength = 4,
-}: AnimationFrame): number[] {
+export default function useAnimationController(
+    config: AnimationConfig
+): number[] {
 
+    // Independent state for each animation mode.
     const [position, setPosition] = useState(0);
+    const [continuousPosition, setContinuousPosition] = useState(0);
 
-    // Preserve the most recently calculated position.
     const positionRef = useRef(0);
+    const continuousPositionRef = useRef(0);
 
-    // Select easing based on movement direction.
-    const easing = reverse ? reverseType : type;
+    const isContinuous = config.type === "continuous";
 
-    // Validate animation configuration.
+    // Resolve continuous animation parameters.
+    const speed = config.type === "continuous"
+        ? config.speed
+        : 0;
+
+    const safeSpeed = Number.isFinite(speed)
+        ? speed
+        : 0;
+
+    // Resolve eased animation parameters.
+    const reverse = config.type === "continuous"
+        ? false
+        : config.reverse;
+
+    const easing: EasingType = config.type === "continuous"
+        ? "linear"
+        : config.reverse
+            ? config.reverseType
+            : config.type;
+
+    const duration = config.type === "continuous"
+        ? 0
+        : config.duration;
+
+    const strength = config.type === "continuous"
+        ? 4
+        : config.strength ?? 4;
+
     const safeStrength = Number.isFinite(strength)
         ? Math.min(8, Math.max(1, strength))
         : 4;
@@ -152,16 +182,58 @@ export default function useAnimationController({
         : 0;
 
     useEffect(() => {
+
+        let frameId: number;
+
+        // ==========================================
+        // CONTINUOUS ANIMATION
+        // ==========================================
+
+        if (isContinuous) {
+
+            // A speed of zero pauses the animation.
+            if (safeSpeed === 0) {
+                return;
+            }
+
+            const startTime = performance.now();
+            const startPosition = continuousPositionRef.current;
+
+            function tick(time: number) {
+
+                const elapsedSeconds =
+                    Math.max(0, time - startTime) / 1000;
+
+                const nextPosition =
+                    startPosition +
+                    elapsedSeconds * safeSpeed;
+
+                continuousPositionRef.current = nextPosition;
+
+                setContinuousPosition(nextPosition);
+
+                frameId = requestAnimationFrame(tick);
+            }
+
+            frameId = requestAnimationFrame(tick);
+
+            return () => cancelAnimationFrame(frameId);
+        }
+
+        // ==========================================
+        // EASED ANIMATION
+        // ==========================================
+
         const startPosition = positionRef.current;
         const targetPosition = reverse ? 0 : 1;
 
-        // Skip animations that have already reached their target.
+        // Skip animations that have reached their target.
         if (startPosition === targetPosition) {
             return;
         }
 
-        // Establish a fresh timeline from the current position.
-        // This prevents positional popping during reversals.
+        // Establish a fresh timeline from the current
+        // position to prevent positional popping.
         const segment: Timeline = {
             startTime: performance.now(),
             startPosition,
@@ -171,18 +243,15 @@ export default function useAnimationController({
             strength: safeStrength,
         };
 
-        let frameId: number;
-
         function tick(time: number) {
-            const progress = sampleProgress(segment, time);
 
+            const progress = sampleProgress(segment, time);
             const finished = progress >= 1;
 
             const nextPosition = finished
                 ? targetPosition
                 : samplePosition(segment, time);
 
-            // Preserve position for interrupted animations.
             positionRef.current = nextPosition;
 
             setPosition(nextPosition);
@@ -194,14 +263,23 @@ export default function useAnimationController({
 
         frameId = requestAnimationFrame(tick);
 
-        // Cancel the previous timeline when configuration changes
-        // or the component unmounts.
         return () => cancelAnimationFrame(frameId);
 
-    }, [reverse, safeDuration, easing, safeStrength]);
+    }, [
+        isContinuous,
+        safeSpeed,
+        reverse,
+        safeDuration,
+        easing,
+        safeStrength,
+    ]);
 
-    // Apply normalized position to every animated value.
-    return endCoords.map(
+    // Return the appropriate output for the selected mode.
+    if (config.type === "continuous") {
+        return [continuousPosition];
+    }
+
+    return config.endCoords.map(
         (coordinate) => coordinate * position
     );
 }
