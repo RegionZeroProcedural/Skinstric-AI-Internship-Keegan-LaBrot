@@ -2405,11 +2405,11 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LayoutCont
 ;
 function RootLayout(t0) {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(5);
-    if ($[0] !== "67c416198f71d055a44ddc7e1fe71af5ea96523fb8cf26f44a9bf3b7b0df47cd") {
+    if ($[0] !== "58012f66902dc66725bd0067faa78ba2b853e6e252dc514d701c53982f85f9e0") {
         for(let $i = 0; $i < 5; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "67c416198f71d055a44ddc7e1fe71af5ea96523fb8cf26f44a9bf3b7b0df47cd";
+        $[0] = "58012f66902dc66725bd0067faa78ba2b853e6e252dc514d701c53982f85f9e0";
     }
     const { children } = t0;
     let t1;
@@ -2421,7 +2421,7 @@ function RootLayout(t0) {
                     rel: "stylesheet"
                 }, void 0, false, {
                     fileName: "[project]/src/app/layout.tsx",
-                    lineNumber: 31,
+                    lineNumber: 32,
                     columnNumber: 16
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("link", {
@@ -2429,13 +2429,13 @@ function RootLayout(t0) {
                     rel: "stylesheet"
                 }, void 0, false, {
                     fileName: "[project]/src/app/layout.tsx",
-                    lineNumber: 31,
+                    lineNumber: 32,
                     columnNumber: 134
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/app/layout.tsx",
-            lineNumber: 31,
+            lineNumber: 32,
             columnNumber: 10
         }, this);
         $[1] = t1;
@@ -2446,7 +2446,7 @@ function RootLayout(t0) {
     if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
         t2 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Header$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
             fileName: "[project]/src/app/layout.tsx",
-            lineNumber: 38,
+            lineNumber: 39,
             columnNumber: 10
         }, this);
         $[2] = t2;
@@ -2468,18 +2468,18 @@ function RootLayout(t0) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/layout.tsx",
-                        lineNumber: 45,
+                        lineNumber: 46,
                         columnNumber: 113
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/app/layout.tsx",
-                    lineNumber: 45,
+                    lineNumber: 46,
                     columnNumber: 107
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/app/layout.tsx",
-            lineNumber: 45,
+            lineNumber: 46,
             columnNumber: 10
         }, this);
         $[3] = children;

@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/ui/Header";
+import { AnalysisProvider } from "@/context/AnalysisContext";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -41,8 +42,10 @@ export default function RootLayout({
 
             <body>
               <LayoutProvider >
-                <Header />
-                {children}
+                <AnalysisProvider>
+                  <Header />
+                  {children}
+                </AnalysisProvider>
               </LayoutProvider>
             </body>
         </html>

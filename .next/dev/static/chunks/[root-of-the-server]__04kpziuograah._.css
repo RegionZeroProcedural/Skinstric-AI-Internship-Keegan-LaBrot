@@ -634,6 +634,10 @@
     z-index: 100;
   }
 
+  .z-\[200\] {
+    z-index: 200;
+  }
+
   .col-start-1 {
     grid-column-start: 1;
   }
@@ -727,6 +731,11 @@
   .size-\[150px\] {
     width: 150px;
     height: 150px;
+  }
+
+  .size-\[min\(45dvh\,75dvw\)\] {
+    width: min(45dvh, 75dvw);
+    height: min(45dvh, 75dvw);
   }
 
   .size-\[min\(48dvh\,60dvw\)\] {
