@@ -1,21 +1,47 @@
 "use client";
 
+import Image from "next/image";
 import DiscoverDiamond from "@/components/ui/DiscoverDiamond";
 import TestDiamond from "@/components/ui/TestDiamond";
-import { HoverState } from "@/types/Diamond";
-import { useRouter } from "next/dist/client/components/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import type { HoverState } from "@/types/Diamond";
+import { useRouter } from "next/navigation";
+import {
+    useEffect,
+    useState,
+    useRef,
+    type FormEvent,
+    type ChangeEvent,
+} from "react";
 import DottedBorderBox from "@/components/ui/DottedBorderBox";
 import useAnimationController from "@/lib/animation controller/AnimationController";
+import { useLayout } from "@/context/LayoutContext";
 
 const API_ENDPOINT =
     "https://us-central1-api-skinstric-ai.cloudfunctions.net/skinstricPhaseOne";
 
 type InputStage = "name" | "location" | "complete";
 
+const camera = '/camera.svg'
+const gallery = '/gallery.svg'
 
 export default function TestingPage() {
     
+    const [imageDataUrl, setImageDataUrl] = useState<string | null>(null);
+    const [imageError, setImageError] = useState("");
+
+    const [cameraOpen, setCameraOpen] = useState(false);
+    const [cameraReady, setCameraReady] = useState(false);
+
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const streamRef = useRef<MediaStream | null>(null);
+    const cameraRequestRef = useRef(0);
+
+    // Extract the raw Base64 string without the data URL prefix.
+    const imageBase64 = imageDataUrl
+        ? imageDataUrl.split(",")[1]
+        : null;
+
     const [hovered, setHovered] = useState<HoverState>(null);
     const router = useRouter();
 
@@ -33,12 +59,206 @@ export default function TestingPage() {
         speed: 2, //degrees per second
     })[0];
 
-    useEffect(() => {
-        if (phase === 0) {
-            setPhase(1);      /*Not an error in this context, just a reset to the first phase if the user tries to go back from the first phase.*/
-            router.push("/");
+    const [cameraHovered, setCameraHovered] = useState(false);
+    const [galleryHovered, setGalleryHovered] = useState(false);
+
+    const [cameraScale] = useAnimationController({
+        type: "easeOut",
+        reverseType: "easeOut",
+        duration: 300,
+        reverse: !cameraHovered,
+        endCoords: [0.15],
+        strength: 4,
+    });
+
+    const [cameraBoxOpacity] = useAnimationController({
+        type: "easeOut",
+        reverseType: "easeOut",
+        duration: 300,
+        reverse: !cameraHovered,
+        endCoords: [0.2],
+        strength: 4,
+    })
+
+    const [galleryBoxOpacity] = useAnimationController({
+        type: "easeOut",
+        reverseType: "easeOut",
+        duration: 300,
+        reverse: !galleryHovered,
+        endCoords: [0.2],
+        strength: 4,
+    })
+
+    const [galleryScale] = useAnimationController({
+        type: "easeOut",
+        reverseType: "easeOut",
+        duration: 300,
+        reverse: !galleryHovered,
+        endCoords: [0.15],
+        strength: 4,
+    });
+
+    function handleGalleryClick() {
+        setImageError("");
+        fileInputRef.current?.click();
+    }
+
+    function handleGallerySelect(e: ChangeEvent<HTMLInputElement>) {
+        const file = e.target.files?.[0];
+
+        // Allow the same file to be selected again.
+        e.target.value = "";
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            setImageError("Please select a valid image.");
+            return;
         }
-    }, [phase]);
+
+        const reader = new FileReader();
+
+        reader.onload = () => {
+            if (typeof reader.result === "string") {
+                setImageDataUrl(reader.result);
+                setImageError("");
+            }
+        };
+
+        reader.onerror = () => {
+            setImageError("Unable to read the selected image.");
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+    async function handleCameraClick() {
+        setImageError("");
+
+        if (!navigator.mediaDevices?.getUserMedia) {
+            setImageError("Camera access requires HTTPS or localhost.");
+            return;
+        }
+
+        const requestId = ++cameraRequestRef.current;
+
+        setCameraOpen(true);
+        setCameraReady(false);
+
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: { ideal: "user" },
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 },
+                },
+                audio: false,
+            });
+
+            // Prevent a delayed permission response from reopening
+            // the camera after cancellation or navigation.
+            if (requestId !== cameraRequestRef.current) {
+                stream.getTracks().forEach(track => track.stop());
+                return;
+            }
+
+            streamRef.current = stream;
+
+            if (videoRef.current) {
+                videoRef.current.srcObject = stream;
+                await videoRef.current.play();
+            } else {
+                closeCamera();
+            }
+
+        } catch (error) {
+            if (requestId !== cameraRequestRef.current) return;
+
+            closeCamera();
+            console.error(error);
+
+            setImageError(
+                "Unable to access the camera. Please check your permissions."
+            );
+        }
+    }
+
+    function closeCamera() {
+        cameraRequestRef.current++;
+
+        streamRef.current?.getTracks().forEach(track => {
+            track.stop();
+        });
+
+        streamRef.current = null;
+
+        if (videoRef.current) {
+            videoRef.current.srcObject = null;
+        }
+
+        setCameraReady(false);
+        setCameraOpen(false);
+    }
+
+    useEffect(() => {
+        return () => {
+            cameraRequestRef.current++;
+
+            streamRef.current?.getTracks().forEach(track => {
+                track.stop();
+            });
+
+            streamRef.current = null;
+        };
+    }, []);
+
+    function handleCapture() {
+        const video = videoRef.current;
+
+        if (!video || !video.videoWidth || !video.videoHeight) {
+            return;
+        }
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+
+        const context = canvas.getContext("2d");
+
+        if (!context) {
+            setImageError("Unable to capture the image.");
+            return;
+        }
+
+        context.drawImage(
+            video,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+
+        setImageDataUrl(dataUrl);
+        setImageError("");
+
+        closeCamera();
+    }
+
+    function handleBack() {
+        if (phase === 1) {
+            router.push("/");
+            return;
+        }
+
+        setPhase(previous => previous - 1);
+    }
+    
+    function handleNext() {
+        setPhase(previous => previous + 1);
+    }
 
     async function submitData() {
         setIsSubmitting(true);
@@ -97,118 +317,380 @@ export default function TestingPage() {
         }
     }
 
+    const { setPageTitle } = useLayout();
+
+    useEffect(() => {
+        setPageTitle("INTRO");
+    },[setPageTitle]);
+
     return (
-        <main className="relative min-h-dvh w-full overflow-hidden font-roobert flex select-none">
+    <main className="relative min-h-dvh w-full overflow-hidden font-roobert flex select-none">
+        <div className="absolute left-8 top-20 text-[16px] font-semibold">
+            TO START ANALYSIS
+        </div>
+        { phase === 1
+    ? <>
+        <div className="absolute inset-0 grid place-items-center pointer-events-none">
+            {[
+                { speed: 1.1, opacity: 0.5, scale: 0.9 },
+                { speed: 1.25, opacity: 0.35, scale: 0.95 },
+                { speed: 1.4, opacity: 0.2, scale: 1 }
+            ].map(({ speed, opacity, scale }) => (
+                <DottedBorderBox
+                    key={speed}
+                    className="col-start-1 row-start-1 size-[65dvh]"
+                    spacing={8}
+                    dotSize={2.5}
+                    color="#000"
+                    radius={0}
+                    scale={scale}
+                    style={{
+                        opacity,
+                        rotate: `${130 + degrees * speed}deg`,
+                    }}
+                />
+            ))}
+        </div>
+        <form
+            onSubmit={handleSubmit}
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
+        >
+            <div className="text-gray-500 text-[20px]">
+                {isSubmitting
+                    ? "PROCESSING"
+                    : stage === "complete"
+                        ? "SUCCESS"
+                        : "CLICK TO TYPE"}
+            </div>
 
-            <div className="absolute left-8 top-20 text-[16px] font-semibold">
-                TO START ANALYSIS
-            </div>
-            <div className="absolute inset-0 grid place-items-center pointer-events-none">
-                {[
-                    { speed: 1.1, opacity: 0.5 },
-                    { speed: 1.25, opacity: 0.35 },
-                    { speed: 1.4, opacity: 0.2 }
-                ].map(({ speed, opacity }) => (
-                    <DottedBorderBox
-                        key={speed}
-                        className="col-start-1 row-start-1 size-[65dvh]"
-                        spacing={8}
-                        dotSize={2.5}
-                        color="#000"
-                        radius={0}
-                        scale={1}
-                        style={{
-                            opacity,
-                            rotate: `${45 + (degrees+90) * speed}deg`,
-                        }}
-                    />
-                ))}
-            </div>
-            <form
-                onSubmit={handleSubmit}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
-            >
-                <div className="text-gray-500 text-[20px]">
-                    {isSubmitting
-                        ? "PROCESSING"
-                        : stage === "complete"
-                            ? "SUCCESS"
-                            : "CLICK TO TYPE"}
+            {stage !== "complete" ? (
+                <input
+                    type="text"
+                    aria-label={
+                        stage === "name"
+                            ? "Your name"
+                            : "Your location"
+                    }
+                    placeholder={
+                        stage === "name"
+                            ? "Introduce Yourself"
+                            : "Where are you from?"
+                    }
+                    autoFocus
+                    disabled={isSubmitting}
+                    value={stage === "name" ? name : location}
+                    onChange={(e) => {
+                        if (stage === "name") {
+                            setName(e.target.value);
+                        } else {
+                            setLocation(e.target.value);
+                        }
+                    }}
+                    className="
+                        w-full
+                        text-center
+                        placeholder-gray-900
+                        tracking-tighter
+                        font-normal
+                        text-[70px]
+                        outline-none
+                        caret-black
+                        bg-transparent
+                        select-text
+                    "
+                />
+            ) : (
+                <div className="text-[70px] tracking-tighter whitespace-nowrap">
+                    Thank you!
                 </div>
+            )}
 
-                {stage !== "complete" ? (
-                    <input
-                        type="text"
-                        aria-label={
-                            stage === "name"
-                                ? "Your name"
-                                : "Your location"
-                        }
-                        placeholder={
-                            stage === "name"
-                                ? "Introduce Yourself"
-                                : "Where are you from?"
-                        }
-                        autoFocus
-                        disabled={isSubmitting}
-                        value={stage === "name" ? name : location}
-                        onChange={(e) => {
-                            if (stage === "name") {
-                                setName(e.target.value);
-                            } else {
-                                setLocation(e.target.value);
-                            }
-                        }}
-                        className="
-                            w-full
-                            text-center
-                            placeholder-gray-900
-                            tracking-tighter
-                            font-normal
-                            text-[70px]
-                            outline-none
-                            caret-black
-                            bg-transparent
-                            select-text
-                        "
-                    />
-                ) : (
-                    <div className="text-[70px] tracking-tighter whitespace-nowrap">
-                        Thank you!
-                    </div>
-                )}
+            <div className="h-px w-[30dvw] bg-black" />
 
-                <div className="h-px w-[30dvw] bg-black" />
+            {error && (
+                <p role="alert" className="mt-4 text-sm text-red-500">
+                    {error}
+                </p>
+            )}
 
-                {error && (
-                    <p role="alert" className="mt-4 text-sm text-red-500">
-                        {error}
-                    </p>
-                )}
+        </form>
 
-            </form>
+        <DiscoverDiamond
+            hovered={hovered}
+            setHovered={setHovered}
+            useDottedBorderBox={false}
+            onClick={() => {
+                setHovered(null);
+                handleBack();
+            }}
+        />
 
-            <DiscoverDiamond
+        {stage === "complete" && !isSubmitting && (
+            <TestDiamond
                 hovered={hovered}
                 setHovered={setHovered}
                 useDottedBorderBox={false}
                 onClick={() => {
                     setHovered(null);
-                    setPhase((previous) => Math.max(0, previous - 1));
+                    handleNext();
                 }}
             />
+        )}
+    </>
+    :
+    <>
+        <div className="flex flex-row w-full px-40">
+            <div className="grid place-items-center justify-between w-full">
+                <div
+                    className="relative col-start-1 row-start-1 z-10 size-[150px] cursor-pointer"
+                    onMouseEnter={() => setCameraHovered(true)}
+                    onMouseLeave={() => setCameraHovered(false)}
+                >
+                    <button
+                        type="button"
+                        className="relative col-start-1 row-start-1 z-10 size-[150px] cursor-pointer text-left"
+                        onMouseEnter={() => setCameraHovered(true)}
+                        onMouseLeave={() => setCameraHovered(false)}
+                        onClick={handleCameraClick}
+                    >
+                        <Image
+                            src={camera}
+                            alt="Camera"
+                            width={150}
+                            height={150}
+                            className="pointer-events-none"
+                            style={{
+                                scale: 1 - cameraScale,
+                            }}
+                        />
 
-            {stage === "complete" && !isSubmitting && (
-                <TestDiamond
-                    hovered={hovered}
-                    setHovered={setHovered}
-                    useDottedBorderBox={false}
-                    onClick={() => {
-                        setHovered(null);
-                        setPhase((previous) => previous + 1);
-                    }}
-                />
-            )}
-        </main>
+                        {/* Keep your camera label and connector here */}
+                    </button>
+
+                    {/* Diagonal connector */}
+                    <div
+                        className="
+                            absolute
+                            left-[115px]
+                            top-[20px]
+                            w-[90px]
+                            h-px
+                            bg-[#1A1B1C]
+                            origin-left
+                            -rotate-45
+                            pointer-events-none
+                        "
+                    />
+
+                    {/* Camera label */}
+                    <div
+                        className="
+                            absolute
+                            left-[185px]
+                            top-[-85px]
+                            text-[14px]
+                            font-normal
+                            leading-6
+                            tracking-tight
+                            whitespace-nowrap
+                            text-[#1A1B1C]
+                            pointer-events-none
+                        "
+                    >
+                        ALLOW A.I. TO SCAN<br />
+                        YOUR FACE
+                    </div>
+                </div>
+                {[
+                    { speed: 1.1, opacity: 0.5, scale: 0.54 },
+                    { speed: 1.25, opacity: 0.35, scale: 0.57  },
+                    { speed: 1.4, opacity: 0.2-cameraBoxOpacity, scale: 0.6 }
+                ].map(({ speed, opacity, scale }) => (
+                    <DottedBorderBox
+                        key={speed}
+                        className="col-start-1 row-start-1 size-[65dvh]"
+                        spacing={9}
+                        dotSize={4.5}
+                        color="#000"
+                        radius={0}
+                        scale={scale}
+                        style={{
+                            opacity,
+                            rotate: `${130 + degrees * speed}deg`,
+                        }}
+                    />
+                ))}
+            </div>
+            <div className="grid place-items-center">
+                <div
+                    className="relative col-start-1 row-start-1 z-10 size-[150px] cursor-pointer"
+                    onMouseEnter={() => setGalleryHovered(true)}
+                    onMouseLeave={() => setGalleryHovered(false)}
+                >
+                    <button
+                        type="button"
+                        className="relative col-start-1 row-start-1 z-10 size-[150px] cursor-pointer text-left"
+                        onMouseEnter={() => setGalleryHovered(true)}
+                        onMouseLeave={() => setGalleryHovered(false)}
+                        onClick={handleGalleryClick}
+                    >
+                        <Image
+                            src={gallery}
+                            alt="Gallery"
+                            width={150}
+                            height={150}
+                            className="pointer-events-none"
+                            style={{
+                                scale: 1 - galleryScale,
+                            }}
+                        />
+
+                        {/* Keep your gallery label and connector here */}
+                    </button>
+
+                    {/* Diagonal connector */}
+                    <div
+                        className="
+                            absolute
+                            left-[20px]
+                            bottom-[20px]
+                            w-[90px]
+                            h-px
+                            bg-[#1A1B1C]
+                            origin-left
+                            rotate-[135deg]
+                            pointer-events-none
+                        "
+                    />
+
+                    {/* Gallery label */}
+                    <div
+                        className="
+                            absolute
+                            right-[190px]
+                            bottom-[-75px]
+                            text-[14px]
+                            font-normal
+                            leading-6
+                            tracking-tight
+                            whitespace-nowrap
+                            text-[#1A1B1C]
+                            pointer-events-none
+                        "
+                    >
+                        ALLOW A.I. TO<br />
+                        ACCESS GALLERY
+                    </div>
+                </div>
+                {[
+                    { speed: 1.1, opacity: 0.5, scale: 0.54 },
+                    { speed: 1.25, opacity: 0.35, scale: 0.57  },
+                    { speed: 1.4, opacity: 0.2-galleryBoxOpacity, scale: 0.6 }
+                ].map(({ speed, opacity, scale }) => (
+                    <DottedBorderBox
+                        key={speed}
+                        className="col-start-1 row-start-1 size-[65dvh]"
+                        spacing={9}
+                        dotSize={4.5}
+                        color="#000"
+                        radius={0}
+                        scale={scale}
+                        style={{
+                            opacity,
+                            rotate: `${25 + degrees * speed}deg`,
+                        }}
+                    />
+                ))}
+            </div>
+        </div>
+    </>
+    }
+    <p role="status" className="sr-only">
+        {imageBase64 ? "Image ready for analysis." : ""}
+    </p>
+
+    {/* Hidden system file picker */}
+    <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        onChange={handleGallerySelect}
+        className="hidden"
+    />
+
+    {/* Camera interface */}
+    <div
+        className={`
+            fixed inset-0 z-[100]
+            flex-col items-center justify-center
+            bg-black/90
+            ${cameraOpen ? "flex" : "hidden"}
+        `}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Camera capture"
+    >
+        <div className="mb-6 text-sm tracking-widest text-white">
+            {cameraReady
+                ? "POSITION YOUR FACE IN THE FRAME"
+                : "WAITING FOR CAMERA ACCESS"}
+        </div>
+
+        <video
+            ref={videoRef}
+            autoPlay
+            playsInline
+            muted
+            onPlaying={() => setCameraReady(true)}
+            className="
+                w-[min(90vw,720px)]
+                max-h-[65dvh]
+                object-contain
+                rounded-sm
+                bg-black
+            "
+        />
+
+        <div className="mt-8 flex items-center gap-10">
+
+            <button
+                type="button"
+                onClick={closeCamera}
+                className="text-white text-sm cursor-pointer"
+            >
+                CANCEL
+            </button>
+
+            <button
+                type="button"
+                onClick={handleCapture}
+                disabled={!cameraReady}
+                aria-label="Capture photo"
+                className="
+                    size-16
+                    rounded-full
+                    border-4 border-white
+                    bg-white
+                    cursor-pointer
+                    transition-transform
+                    hover:scale-90
+                    disabled:opacity-40
+                    disabled:cursor-not-allowed
+                "
+            />
+
+        </div>
+    </div>
+
+    {imageError && (
+        <div
+            role="alert"
+            className="absolute bottom-20 left-1/2 -translate-x-1/2 text-sm text-red-500"
+        >
+            {imageError}
+        </div>
+    )}
+    </main>
+    
     );
 }

@@ -6,6 +6,7 @@ import useAnimationController from "@/lib/animation controller/AnimationControll
 import type { HoverState } from "@/types/Diamond";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useLayout } from "@/context/LayoutContext";
 
 export default function Home() {
     const router = useRouter();
@@ -64,6 +65,12 @@ useEffect(() => {
 
     return () => cancelAnimationFrame(frameId);
 }, [pathname]);
+
+const { setPageTitle } = useLayout();
+
+useEffect(() => {
+  setPageTitle("INTRO");
+},[setPageTitle]);
 
 const alignment = 50 + alignRight + alignLeft;
 
