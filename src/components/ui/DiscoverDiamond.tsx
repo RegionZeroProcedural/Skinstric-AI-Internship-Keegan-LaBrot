@@ -9,6 +9,7 @@ export default function DiscoverDiamond({
     setHovered,
     onClick,
     useDottedBorderBox = true,
+    text
 }: DiamondProps) {
 
     const [x, y] = useAnimationController({
@@ -126,22 +127,14 @@ export default function DiscoverDiamond({
                             }}
                         />
                     </div>
-
-                    {useDottedBorderBox ? <><div
+                    <div
                         className="text-gray-500 tracking-tight font-semibold text-[12.5px] pointer-events-none"
                         style={{
                             transform: `translateX(${x * 30}px)`,
                         }}
                     >
-                        DISCOVER A.I.
-                    </div></>: <><div
-                        className="text-gray-500 tracking-tight font-semibold text-[12.5px] pointer-events-none"
-                        style={{
-                            transform: `translateX(${x * 30}px)`,
-                        }}
-                    >
-                        BACK
-                    </div></>}
+                        {text}
+                    </div>
                 </button>
             </div>
         </>

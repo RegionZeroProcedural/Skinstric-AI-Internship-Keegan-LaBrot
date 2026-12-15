@@ -80,6 +80,7 @@ const alignment = 50 + alignRight + alignLeft;
             <DiscoverDiamond
                 hovered={hovered}
                 setHovered={setHovered}
+                text='DISCOVER A.I.'
                 onClick={() => {
                     null;
                 }}
@@ -124,6 +125,7 @@ const alignment = 50 + alignRight + alignLeft;
             <TestDiamond
                 hovered={hovered}
                 setHovered={handleHover}
+                text='TAKE TEST'
                 onClick={() => {
                     isNavigating.current = true;
                     router.push("/testing");

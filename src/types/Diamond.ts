@@ -4,5 +4,6 @@ export interface DiamondProps {
     hovered: HoverState;
     setHovered: (value: HoverState) => void;
     useDottedBorderBox?: boolean;
+    text: string;
     onClick: () => void;
 }

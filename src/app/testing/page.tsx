@@ -531,6 +531,7 @@ export default function TestingPage() {
                 hovered={hovered}
                 setHovered={setHovered}
                 useDottedBorderBox={false}
+                text='BACK'
                 onClick={() => {
                     setHovered(null);
                     handleBack();
@@ -542,6 +543,7 @@ export default function TestingPage() {
                     hovered={hovered}
                     setHovered={setHovered}
                     useDottedBorderBox={false}
+                    text='proceed'
                     onClick={() => {
                         setHovered(null);
                         handleNext();
@@ -723,6 +725,7 @@ export default function TestingPage() {
                     hovered={hovered}
                     setHovered={setHovered}
                     useDottedBorderBox={false}
+                    text='PROCEED'
                     onClick={() => {
                         setHovered(null);
                         void submitImage();
