@@ -1,27 +1,97 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import useAnimationController from "@/lib/animation controller/AnimationController";
 
 export default function Header() {
+
+    const [hovered, setHovered] = useState(false);
+    const [border, setBorder] = useState(false);
+
+    const [progress] = useAnimationController({
+        type: "easeOut",
+        reverseType: "easeIn",
+        duration: 300,
+        reverse: !hovered,
+        endCoords: [1],
+        strength: 5,
+    });
+
     return (
-        <header className="absolute font-roobert flex h-16 w-full items-center justify-between px-8">
+        <header className="absolute top-0 left-0 z-50 font-roobert flex h-16 w-full items-center justify-between px-8">
+
             <div className="flex items-center gap-4 text-[14px]">
 
-                <span className="font-semibold">
+                <Link href="/" className="font-semibold select-none">
                     SKINSTRIC
-                </span>
+                </Link>
 
                 <div className="flex items-center text-black opacity-60">
-                    <div className="relative border-[1.5px] h-[17px] rounded-[3px] px-2 overflow-visible z-1 flex flex-row">
-                        <div className="absolute bg-white z-2 w-[53px] h-5 self-center left-1/2 -translate-x-1/2" />
-                            <span className="font-bold z-3 self-center">INTRO</span>
+                    <div className="relative flex items-center justify-center border-[1.5px] h-4.25 rounded-[3px] px-2">
+
+                        <div className="absolute bg-white w-13.25 h-5 pointer-events-none" />
+
+                        <span className="relative z-10 font-bold select-none">
+                            INTRO
+                        </span>
+
                     </div>
                 </div>
 
             </div>
-            <div className="absolute flex justify-center tracking-tight bg-gray-900 text-[12px] p-2 right-0 m-8 text-white w-[107px] h-[36px]">
-                <div className="items-center font-semibold scale-x-[0.95] scale-y-[1.05] translate-y-[1px] select-none">
-                    ENTER CODE
+
+            <button
+                type="button"
+                aria-label="Enter code"
+                onMouseEnter={() => setHovered(true)}
+                onMouseLeave={() => setHovered(false)}
+                onMouseDown={() => setBorder(true)}
+                onMouseUp={() => setBorder(false)}
+                className="
+                    relative
+                    overflow-hidden
+                    tracking-tight
+                    text-[12px]
+                    w-26.75
+                    h-9
+                    cursor-pointer
+                    select-none
+                "
+                style={{
+                    backgroundColor: hovered ? "white" : "black",
+                    transition: "all 0.3s ease-in-out",
+                    border: border ? "1px solid #000" : "1px solid #00000000",
+                }}
+            >
+
+                {/* White text — exits through the top */}
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0 flex items-center justify-center text-white"
+                    style={{
+                        transform: `translateY(${-progress * 100}%)`,
+                    }}
+                >
+                    <span className="font-semibold scale-x-[0.95] scale-y-[1.05] translate-y-px">
+                        ENTER CODE
+                    </span>
                 </div>
-            </div>
+
+                {/* Black text — enters through the bottom */}
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0 flex items-center justify-center text-black"
+                    style={{
+                        transform: `translateY(${(1 - progress) * 100}%)`,
+                    }}
+                >
+                    <span className="font-semibold scale-x-[0.95] scale-y-[1.05] translate-y-px">
+                        ENTER CODE
+                    </span>
+                </div>
+
+            </button>
         </header>
     );
 }

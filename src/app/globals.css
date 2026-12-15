@@ -54,3 +54,7 @@
         font-family: var(--font-roobert);
     }
 }
+
+.discover--container {
+    cursor: pointer;
+}

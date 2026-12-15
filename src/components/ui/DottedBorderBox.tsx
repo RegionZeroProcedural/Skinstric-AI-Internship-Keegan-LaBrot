@@ -18,6 +18,8 @@ interface DottedBorderBoxProps {
     useDisplayHeight?: boolean;
     width?: number;
     height?: number;
+    scale?: number;
+    style?: React.CSSProperties;
 }
 
 interface Point {
@@ -141,6 +143,8 @@ export default function DottedBorderBox({
     useDisplayHeight = false,
     width,
     height,
+    scale = 1,
+    style
 }: DottedBorderBoxProps) {
 
     const boxRef = useRef<HTMLDivElement>(null);
@@ -211,6 +215,9 @@ export default function DottedBorderBox({
             style={{
                 width: resolveDimension(width),
                 height: resolveDimension(height),
+                scale: scale,
+                transformOrigin: "center",
+                ...style
             }}
         >
             {children}
