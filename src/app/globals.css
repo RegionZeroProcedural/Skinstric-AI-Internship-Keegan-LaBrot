@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Light */
+@font-face {
+    font-family: "Roobert";
+    src: url("https://db.onlinewebfonts.com/t/46c92bea1334e1dbe241565444d9e006.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Regular */
+@font-face {
+    font-family: "Roobert";
+    src: url("https://db.onlinewebfonts.com/t/0ab46e1b2f236c9fad58c1e34cdecdf1.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Medium */
+@font-face {
+    font-family: "Roobert";
+    src: url("https://db.onlinewebfonts.com/t/fdd7abd88b9d820ffbf7108209dba1ce.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* SemiBold */
+@font-face {
+    font-family: "Roobert";
+    src: url("https://db.onlinewebfonts.com/t/1aaf46e1647421d25a2d7e229329ba59.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Bold */
+@font-face {
+    font-family: "Roobert";
+    src: url("https://db.onlinewebfonts.com/t/045528df847940a9c65c05087e21af07.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    --font-roobert: "Roobert", sans-serif;
+}
+
+@layer base {
+    body {
+        font-family: var(--font-roobert);
+    }
+}
+
+.discover--container {
+    cursor: pointer;
+}
