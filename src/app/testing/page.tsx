@@ -54,7 +54,7 @@ export default function TestingPage() {
 
     // Keep the API result in the shared provider, not this route's local state.
     const { setAnalysisData } = useAnalysis();
-    const [isAnalyzing, setIsAnalyzing] = useState(false);
+    const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
     const [isNavigating, startNavigation] = useTransition();
     const [phase, setPhase] = useState<number>(1);
     const isPreparing = phase === 3 || isAnalyzing || isNavigating;
@@ -79,20 +79,21 @@ export default function TestingPage() {
     const [hovered, setHovered] = useState<HoverState>(null);
     const router = useRouter();
 
-    const [name, setName] = useState("");
-    const [location, setLocation] = useState("");
+    const [name, setName] = useState<string>("");
+    const [location, setLocation] = useState<string>("");
     const [stage, setStage] = useState<InputStage>("name");
+    const [home, setHome] = useState<boolean>(true);
 
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [error, setError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+    const [error, setError] = useState<string>("");
 
     const degrees = useAnimationController({
         type: "continuous",
         speed: isPreparing ? 8 : 2, // Degrees per second
     })[0];
 
-    const [cameraHovered, setCameraHovered] = useState(false);
-    const [galleryHovered, setGalleryHovered] = useState(false);
+    const [cameraHovered, setCameraHovered] = useState<boolean>(false);
+    const [galleryHovered, setGalleryHovered] = useState<boolean>(false);
 
     const [cameraScale] = useAnimationController({
         type: "easeOut",
@@ -120,6 +121,7 @@ export default function TestingPage() {
         endCoords: [0.2],
         strength: 4,
     })
+
 
     const [galleryScale] = useAnimationController({
         type: "easeOut",

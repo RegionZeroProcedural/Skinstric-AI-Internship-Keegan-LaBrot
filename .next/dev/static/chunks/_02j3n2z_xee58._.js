@@ -29,12 +29,12 @@ var _s = __turbopack_context__.k.signature();
 ;
 function AnalysisPage() {
     _s();
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(23);
-    if ($[0] !== "10de9482b7e69b57cd85a650b7550f4406ac05d6d4e0bd68e774ee478c3b7d2f") {
-        for(let $i = 0; $i < 23; $i += 1){
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(25);
+    if ($[0] !== "fa5dce6086ca1b685f6fd00f1265424ed3f7dca24e74a2e1d86d67d415a6c640") {
+        for(let $i = 0; $i < 25; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "10de9482b7e69b57cd85a650b7550f4406ac05d6d4e0bd68e774ee478c3b7d2f";
+        $[0] = "fa5dce6086ca1b685f6fd00f1265424ed3f7dca24e74a2e1d86d67d415a6c640";
     }
     const { analysisData } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$AnalysisContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAnalysis"])();
     const { setPageTitle } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LayoutContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLayout"])();
@@ -59,6 +59,7 @@ function AnalysisPage() {
         t1 = $[3];
     }
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])(t0, t1);
+    const [phase, setPhase] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("ANALYSIS");
     let t2;
     if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
         t2 = {
@@ -72,228 +73,280 @@ function AnalysisPage() {
     const [degrees] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"])(t2);
     let t3;
     if ($[5] === Symbol.for("react.memo_cache_sentinel")) {
-        t3 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "absolute left-8 top-20 z-20 text-[14px] tracking-tight",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "font-semibold",
-                    children: "A.I. ANALYSIS"
-                }, void 0, false, {
-                    fileName: "[project]/src/app/analysis/page.tsx",
-                    lineNumber: 59,
-                    columnNumber: 82
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "font-normal",
-                    children: "A.I. HAS ESTIMATED THE FOLLOWING."
-                }, void 0, false, {
-                    fileName: "[project]/src/app/analysis/page.tsx",
-                    lineNumber: 59,
-                    columnNumber: 132
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "font-normal",
-                    children: "FIX ESTIMATED INFORMATION IF NEEDED."
-                }, void 0, false, {
-                    fileName: "[project]/src/app/analysis/page.tsx",
-                    lineNumber: 59,
-                    columnNumber: 200
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/app/analysis/page.tsx",
-            lineNumber: 59,
-            columnNumber: 10
-        }, this);
+        t3 = function handleDemographics() {
+            setHovered(null);
+            setPhase("DEMOGRAPHICS");
+        };
         $[5] = t3;
     } else {
         t3 = $[5];
     }
-    let t4;
-    if ($[6] !== analysisData || $[7] !== degrees) {
-        t4 = analysisData ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "absolute inset-0 grid place-items-center pointer-events-none",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "\n                        col-start-1 row-start-1\n                        grid grid-cols-2 grid-rows-2\n                        size-[min(35dvh,65dvw)]\n                        gap-2 z-10 rotate-45\n                        pointer-events-auto\n                    ",
-                    children: [
-                        {
-                            text: "DEMOGRAPHICS"
-                        },
-                        {
-                            text: "COSMETIC\nCONCERNS"
-                        },
-                        {
-                            text: "SKIN TYPE\nDETAILS"
-                        },
-                        {
-                            text: "WEATHER"
-                        }
-                    ].map(_AnalysisPageAnonymous)
-                }, void 0, false, {
-                    fileName: "[project]/src/app/analysis/page.tsx",
-                    lineNumber: 66,
-                    columnNumber: 103
-                }, this),
-                [
-                    {
-                        speed: 1.1,
-                        opacity: 0.5,
-                        scale: 0.9
-                    },
-                    {
-                        speed: 1.25,
-                        opacity: 0.25,
-                        scale: 0.95
-                    },
-                    {
-                        speed: 1.4,
-                        opacity: 0.1,
-                        scale: 1
-                    }
-                ].map({
-                    "AnalysisPage[(anonymous)()]": (t5)=>{
-                        const { speed, opacity, scale } = t5;
-                        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DottedBorderBox$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                            className: "col-start-1 row-start-1 size-[65dvh] pointer-events-none",
-                            spacing: 8,
-                            dotSize: 2.5,
-                            color: "#000",
-                            radius: 0,
-                            scale: scale,
-                            style: {
-                                opacity,
-                                rotate: `${45 + degrees * speed}deg`
-                            }
-                        }, speed, false, {
-                            fileName: "[project]/src/app/analysis/page.tsx",
-                            lineNumber: 93,
-                            columnNumber: 18
-                        }, this);
-                    }
-                }["AnalysisPage[(anonymous)()]"])
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/app/analysis/page.tsx",
-            lineNumber: 66,
-            columnNumber: 25
-        }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            children: "NO ANALYSIS DATA AVAILABLE"
-        }, void 0, false, {
-            fileName: "[project]/src/app/analysis/page.tsx",
-            lineNumber: 98,
-            columnNumber: 50
-        }, this);
-        $[6] = analysisData;
-        $[7] = degrees;
-        $[8] = t4;
-    } else {
-        t4 = $[8];
-    }
-    let t5;
-    if ($[9] !== router) {
-        t5 = ({
-            "AnalysisPage[<DiscoverDiamond>.onClick]": ()=>{
-                setHovered(null);
-                router.push("/testing");
-            }
-        })["AnalysisPage[<DiscoverDiamond>.onClick]"];
-        $[9] = router;
-        $[10] = t5;
-    } else {
-        t5 = $[10];
-    }
-    let t6;
-    if ($[11] !== hovered || $[12] !== t5) {
-        t6 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DiscoverDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-            hovered: hovered,
-            setHovered: setHovered,
-            useDottedBorderBox: false,
-            text: "BACK",
-            onClick: t5
-        }, void 0, false, {
-            fileName: "[project]/src/app/analysis/page.tsx",
-            lineNumber: 120,
-            columnNumber: 10
-        }, this);
-        $[11] = hovered;
-        $[12] = t5;
-        $[13] = t6;
-    } else {
-        t6 = $[13];
-    }
-    let t7;
-    if ($[14] !== analysisData || $[15] !== hovered) {
-        t7 = analysisData && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$TestDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-            hovered: hovered,
-            setHovered: setHovered,
-            useDottedBorderBox: false,
-            text: "GET SUMMARY",
-            onClick: {
-                "AnalysisPage[<TestDiamond>.onClick]": ()=>{
-                    setHovered(null);
+    const handleDemographics = t3;
+    switch(phase){
+        case "ANALYSIS":
+            {
+                let t4;
+                if ($[6] === Symbol.for("react.memo_cache_sentinel")) {
+                    t4 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "absolute left-8 top-20 z-20 text-[14px] tracking-tight",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "font-semibold",
+                                children: "A.I. ANALYSIS"
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/analysis/page.tsx",
+                                lineNumber: 75,
+                                columnNumber: 88
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "font-normal",
+                                children: "A.I. HAS ESTIMATED THE FOLLOWING."
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/analysis/page.tsx",
+                                lineNumber: 75,
+                                columnNumber: 138
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "font-normal",
+                                children: "FIX ESTIMATED INFORMATION IF NEEDED."
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/analysis/page.tsx",
+                                lineNumber: 75,
+                                columnNumber: 206
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/app/analysis/page.tsx",
+                        lineNumber: 75,
+                        columnNumber: 16
+                    }, this);
+                    $[6] = t4;
+                } else {
+                    t4 = $[6];
                 }
-            }["AnalysisPage[<TestDiamond>.onClick]"]
-        }, void 0, false, {
-            fileName: "[project]/src/app/analysis/page.tsx",
-            lineNumber: 129,
-            columnNumber: 26
-        }, this);
-        $[14] = analysisData;
-        $[15] = hovered;
-        $[16] = t7;
-    } else {
-        t7 = $[16];
+                let t5;
+                if ($[7] !== analysisData || $[8] !== degrees) {
+                    t5 = analysisData ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "absolute inset-0 grid place-items-center pointer-events-none",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "\n                                col-start-1 row-start-1\n                                grid grid-cols-2 grid-rows-2\n                                size-[min(35dvh,65dvw)]\n                                gap-2 z-10 rotate-45\n                                pointer-events-auto\n                            ",
+                                children: [
+                                    {
+                                        text: "DEMOGRAPHICS"
+                                    },
+                                    {
+                                        text: "COSMETIC\nCONCERNS"
+                                    },
+                                    {
+                                        text: "SKIN TYPE\nDETAILS"
+                                    },
+                                    {
+                                        text: "WEATHER"
+                                    }
+                                ].map({
+                                    "AnalysisPage[(anonymous)()]": (t6)=>{
+                                        const { text } = t6;
+                                        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                            type: "button",
+                                            className: "\n                                            bg-gray-100\n                                            w-full h-full\n                                            flex items-center justify-center\n                                            text-center\n                                            whitespace-pre-line\n                                            text-[14px]\n                                            font-semibold\n                                            cursor-pointer\n                                            hover:bg-gray-200\n                                            transition-colors\n                                        ",
+                                            onClick: text === "DEMOGRAPHICS" ? handleDemographics : undefined,
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                className: "-rotate-45",
+                                                children: text
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/app/analysis/page.tsx",
+                                                lineNumber: 95,
+                                                columnNumber: 801
+                                            }, this)
+                                        }, text, false, {
+                                            fileName: "[project]/src/app/analysis/page.tsx",
+                                            lineNumber: 95,
+                                            columnNumber: 26
+                                        }, this);
+                                    }
+                                }["AnalysisPage[(anonymous)()]"])
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/analysis/page.tsx",
+                                lineNumber: 82,
+                                columnNumber: 109
+                            }, this),
+                            [
+                                {
+                                    speed: 1.1,
+                                    opacity: 0.5,
+                                    scale: 0.9
+                                },
+                                {
+                                    speed: 1.25,
+                                    opacity: 0.25,
+                                    scale: 0.95
+                                },
+                                {
+                                    speed: 1.4,
+                                    opacity: 0.1,
+                                    scale: 1
+                                }
+                            ].map({
+                                "AnalysisPage[(anonymous)()]": (t7)=>{
+                                    const { speed, opacity, scale } = t7;
+                                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DottedBorderBox$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                        className: "col-start-1 row-start-1 size-[65dvh] pointer-events-none",
+                                        spacing: 8,
+                                        dotSize: 2.5,
+                                        color: "#000",
+                                        radius: 0,
+                                        scale: scale,
+                                        style: {
+                                            opacity,
+                                            rotate: `${45 + degrees * speed}deg`
+                                        }
+                                    }, speed, false, {
+                                        fileName: "[project]/src/app/analysis/page.tsx",
+                                        lineNumber: 116,
+                                        columnNumber: 24
+                                    }, this);
+                                }
+                            }["AnalysisPage[(anonymous)()]"])
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/app/analysis/page.tsx",
+                        lineNumber: 82,
+                        columnNumber: 31
+                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        children: "NO ANALYSIS DATA AVAILABLE"
+                    }, void 0, false, {
+                        fileName: "[project]/src/app/analysis/page.tsx",
+                        lineNumber: 121,
+                        columnNumber: 56
+                    }, this);
+                    $[7] = analysisData;
+                    $[8] = degrees;
+                    $[9] = t5;
+                } else {
+                    t5 = $[9];
+                }
+                let t6;
+                if ($[10] !== router) {
+                    t6 = ({
+                        "AnalysisPage[<DiscoverDiamond>.onClick]": ()=>{
+                            setHovered(null);
+                            router.push("/testing");
+                        }
+                    })["AnalysisPage[<DiscoverDiamond>.onClick]"];
+                    $[10] = router;
+                    $[11] = t6;
+                } else {
+                    t6 = $[11];
+                }
+                let t7;
+                if ($[12] !== hovered || $[13] !== t6) {
+                    t7 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DiscoverDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                        hovered: hovered,
+                        setHovered: setHovered,
+                        useDottedBorderBox: false,
+                        text: "BACK",
+                        onClick: t6
+                    }, void 0, false, {
+                        fileName: "[project]/src/app/analysis/page.tsx",
+                        lineNumber: 143,
+                        columnNumber: 16
+                    }, this);
+                    $[12] = hovered;
+                    $[13] = t6;
+                    $[14] = t7;
+                } else {
+                    t7 = $[14];
+                }
+                let t8;
+                if ($[15] !== analysisData || $[16] !== hovered) {
+                    t8 = analysisData && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$TestDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                        hovered: hovered,
+                        setHovered: setHovered,
+                        useDottedBorderBox: false,
+                        text: "GET SUMMARY",
+                        onClick: {
+                            "AnalysisPage[<TestDiamond>.onClick]": ()=>{
+                                setHovered(null);
+                            }
+                        }["AnalysisPage[<TestDiamond>.onClick]"]
+                    }, void 0, false, {
+                        fileName: "[project]/src/app/analysis/page.tsx",
+                        lineNumber: 152,
+                        columnNumber: 32
+                    }, this);
+                    $[15] = analysisData;
+                    $[16] = hovered;
+                    $[17] = t8;
+                } else {
+                    t8 = $[17];
+                }
+                let t9;
+                if ($[18] !== t7 || $[19] !== t8) {
+                    t9 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "absolute inset-0 z-30 pointer-events-none",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "pointer-events-auto",
+                            children: [
+                                t7,
+                                t8
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/app/analysis/page.tsx",
+                            lineNumber: 165,
+                            columnNumber: 75
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/app/analysis/page.tsx",
+                        lineNumber: 165,
+                        columnNumber: 16
+                    }, this);
+                    $[18] = t7;
+                    $[19] = t8;
+                    $[20] = t9;
+                } else {
+                    t9 = $[20];
+                }
+                let t10;
+                if ($[21] !== t5 || $[22] !== t9) {
+                    t10 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
+                        className: "relative min-h-dvh w-full grid place-items-center font-roobert overflow-hidden select-none",
+                        children: [
+                            t4,
+                            t5,
+                            t9
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/app/analysis/page.tsx",
+                        lineNumber: 174,
+                        columnNumber: 17
+                    }, this);
+                    $[21] = t5;
+                    $[22] = t9;
+                    $[23] = t10;
+                } else {
+                    t10 = $[23];
+                }
+                return t10;
+            }
+        case "DEMOGRAPHICS":
+            {
+                let t4;
+                if ($[24] === Symbol.for("react.memo_cache_sentinel")) {
+                    t4 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {}, void 0, false, {
+                        fileName: "[project]/src/app/analysis/page.tsx",
+                        lineNumber: 187,
+                        columnNumber: 16
+                    }, this);
+                    $[24] = t4;
+                } else {
+                    t4 = $[24];
+                }
+                return t4;
+            }
     }
-    let t8;
-    if ($[17] !== t6 || $[18] !== t7) {
-        t8 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "absolute inset-0 z-30 pointer-events-none",
-            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "pointer-events-auto",
-                children: [
-                    t6,
-                    t7
-                ]
-            }, void 0, true, {
-                fileName: "[project]/src/app/analysis/page.tsx",
-                lineNumber: 142,
-                columnNumber: 69
-            }, this)
-        }, void 0, false, {
-            fileName: "[project]/src/app/analysis/page.tsx",
-            lineNumber: 142,
-            columnNumber: 10
-        }, this);
-        $[17] = t6;
-        $[18] = t7;
-        $[19] = t8;
-    } else {
-        t8 = $[19];
-    }
-    let t9;
-    if ($[20] !== t4 || $[21] !== t8) {
-        t9 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
-            className: "relative min-h-dvh w-full grid place-items-center font-roobert overflow-hidden select-none",
-            children: [
-                t3,
-                t4,
-                t8
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/app/analysis/page.tsx",
-            lineNumber: 151,
-            columnNumber: 10
-        }, this);
-        $[20] = t4;
-        $[21] = t8;
-        $[22] = t9;
-    } else {
-        t9 = $[22];
-    }
-    return t9;
 }
-_s(AnalysisPage, "+NktEkMs5Yd6Oa1dBBgyunAfwkk=", false, function() {
+_s(AnalysisPage, "5lDZrXMWaIlmHLjdVAiUaVaj1so=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$AnalysisContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAnalysis"],
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LayoutContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLayout"],
@@ -302,25 +355,6 @@ _s(AnalysisPage, "+NktEkMs5Yd6Oa1dBBgyunAfwkk=", false, function() {
     ];
 });
 _c = AnalysisPage;
-function _AnalysisPageAnonymous(t0) {
-    const { text } = t0;
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-        type: "button",
-        className: "\n                                    bg-gray-100\n                                    w-full h-full\n                                    flex items-center justify-center\n                                    text-center\n                                    whitespace-pre-line\n                                    text-[14px]\n                                    font-semibold\n                                    cursor-pointer\n                                    hover:bg-gray-200\n                                    transition-colors\n                                ",
-        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-            className: "-rotate-45",
-            children: text
-        }, void 0, false, {
-            fileName: "[project]/src/app/analysis/page.tsx",
-            lineNumber: 164,
-            columnNumber: 630
-        }, this)
-    }, text, false, {
-        fileName: "[project]/src/app/analysis/page.tsx",
-        lineNumber: 164,
-        columnNumber: 10
-    }, this);
-}
 var _c;
 __turbopack_context__.k.register(_c, "AnalysisPage");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
