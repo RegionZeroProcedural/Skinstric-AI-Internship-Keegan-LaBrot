@@ -144,30 +144,6 @@ export default function TestingPage() {
         finishEntrance: boolean;
     } | null>(null);
     const leavingPageRef = useRef(false);
-    const exitFallbackRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-    // Commit a pending transition once its visual exit has completed.
-    // The timeout fallback below also calls this if mobile browsers stall RAF.
-    const finishPendingExit = useCallback(() => {
-        const pending = pendingExitRef.current;
-        if (!pending) return;
-
-        pendingExitRef.current = null;
-
-        if (exitFallbackRef.current !== null) {
-            clearTimeout(exitFallbackRef.current);
-            exitFallbackRef.current = null;
-        }
-
-        if (pending.leavePage) {
-            leavingPageRef.current = true;
-        } else {
-            setIsExiting(false);
-            setTextVisible(true);
-        }
-
-        pending.action();
-    }, []);
 
     const [routeAnim] = useAnimationController({
         type: "easeOut",
@@ -182,32 +158,27 @@ export default function TestingPage() {
     const runAfterTextExit = useCallback((
         action: () => void,
         leavePage = false,
-        finishEntrance = false,
+        _finishEntrance = false,
     ) => {
         if (pendingExitRef.current || leavingPageRef.current) return false;
-        pendingExitRef.current = { action, leavePage, finishEntrance };
-        setIsExiting(true);
-        if (!finishEntrance) setTextVisible(false);
 
-        // A mobile browser can occasionally pause requestAnimationFrame while
-        // a touch interaction is being committed. Never leave the page locked.
-        exitFallbackRef.current = setTimeout(() => {
-            if (pendingExitRef.current) {
-                console.warn("Transition animation timed out; committing transition.");
-                finishPendingExit();
-            }
-        }, finishEntrance ? 2200 : 1200);
+        // TEMPORARY DIAGNOSTIC:
+        // Bypass outgoing route/phase animations to determine whether their
+        // completion lifecycle is what locks the mobile page into `inert`.
+        if (leavePage) {
+            leavingPageRef.current = true;
+        }
+
+        setIsExiting(false);
+        setTextVisible(true);
+        action();
 
         return true;
-    }, [finishPendingExit]);
+    }, []);
 
     // Camera failures must be able to interrupt a pending visual transition.
     const cancelTextExit = useCallback(() => {
         pendingExitRef.current = null;
-        if (exitFallbackRef.current !== null) {
-            clearTimeout(exitFallbackRef.current);
-            exitFallbackRef.current = null;
-        }
         setIsExiting(false);
         setTextVisible(true);
     }, []);
@@ -216,14 +187,7 @@ export default function TestingPage() {
         const frame = requestAnimationFrame(() => {
             if (!pendingExitRef.current && !leavingPageRef.current) setTextVisible(true);
         });
-
-        return () => {
-            cancelAnimationFrame(frame);
-            if (exitFallbackRef.current !== null) {
-                clearTimeout(exitFallbackRef.current);
-                exitFallbackRef.current = null;
-            }
-        };
+        return () => cancelAnimationFrame(frame);
     }, []);
 
     useEffect(() => {
@@ -237,15 +201,19 @@ export default function TestingPage() {
             }
             return;
         }
-        if (routeAnim > 0.001) return;
+        if (routeAnim > 0.001 || permissionOpacity > 0) return;
 
-        // The permission fade only matters while that overlay is actually open.
-        if (cameraStage === "permission" && permissionOpacity > 0.001) return;
-
-        // Keep the outgoing text hidden until the route actually unmounts.
-        // Internal phase transitions restore interaction before rendering the next phase.
-        finishPendingExit();
-    }, [routeAnim, textVisible, isExiting, permissionOpacity, cameraStage, finishPendingExit]);
+        pendingExitRef.current = null;
+        if (pending.leavePage) {
+            leavingPageRef.current = true;
+            // Keep the outgoing text hidden until the route actually unmounts.
+        } else {
+            // React batches the next screen and the new entrance together.
+            setIsExiting(false);
+            setTextVisible(true);
+        }
+        pending.action();
+    }, [routeAnim, textVisible, isExiting, permissionOpacity]);
     
     const [imageDataUrl, setImageDataUrl] = useState<string | null>(null);
     const [imageError, setImageError] = useState("");
@@ -713,13 +681,7 @@ export default function TestingPage() {
     }
 
     function handleBack() {
-        if (
-            isExiting ||
-            isSubmitting ||
-            isPreparing ||
-            pendingExitRef.current ||
-            leavingPageRef.current
-        ) return;
+        if (isExiting || isSubmitting || isPreparing) return;
         if (phase === 1) {
             runAfterTextExit(() => router.push("/"), true);
             return;
@@ -730,15 +692,7 @@ export default function TestingPage() {
     }
 
     function handleNext() {
-        if (
-            isExiting ||
-            isSubmitting ||
-            isPreparing ||
-            pendingExitRef.current ||
-            leavingPageRef.current ||
-            stage !== "complete" ||
-            phase !== 1
-        ) return;
+        if (isExiting || isSubmitting || stage !== "complete" || phase !== 1) return;
         runAfterTextExit(() => setPhase(2));
     }
 
@@ -811,7 +765,7 @@ export default function TestingPage() {
         <main
             className="relative testing min-h-dvh w-full overflow-hidden font-roobert flex select-none"
             aria-busy={isPreparing || isExiting}
-            inert={isPreparing || (isExiting && pendingExitRef.current?.leavePage === true)}
+            inert={isPreparing || isExiting}
         >
             <div className="absolute left-8 max-lg:left-5 top-20 text-[16px] font-semibold">
                 <TextReveal offset={textOffset}>TO START ANALYSIS</TextReveal>
@@ -841,9 +795,7 @@ export default function TestingPage() {
             </div>
             <form
                 onSubmit={handleSubmit}
-                className={`max-lg:w-[90%] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center ${
-                    stage === "complete" ? "pointer-events-none" : ""
-                }`}
+                className="max-lg:w-[90%] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
             >
                 <div className="text-gray-500 text-[20px]">
                     <TextReveal offset={textOffset}>
@@ -1272,4 +1224,3 @@ export default function TestingPage() {
     </>
     );
 }
-/*create diff to merge*/
