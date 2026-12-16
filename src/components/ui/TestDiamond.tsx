@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import type { DiamondProps } from "@/types/Diamond";
 import useAnimationController from "@/lib/animation controller/AnimationController";
 import DottedBorderBox from "@/components/ui/DottedBorderBox";
@@ -20,8 +19,6 @@ export default function TestDiamond({
         reverse: hovered !== "test",
         endCoords: [0.8, 0.39],
     });
-
-    const lastTouchPointerUpRef = useRef(Number.NEGATIVE_INFINITY);
 
     const [push] = useAnimationController({
         type: "easeOut",
@@ -78,52 +75,23 @@ export default function TestDiamond({
             <div
                 className={`absolute flex flex-row items-center select-none ${useDottedBorderBox
                         ? "right-13 max-lg:right-5 top-1/2 -translate-y-1/2"
-                        : "right-13 max-lg:right-5 bottom-10 z-[100] pointer-events-auto"
+                        : "right-13 max-lg:right-5 bottom-10 max-lg:z-[100] max-lg:pointer-events-auto"
                     }`}
                 style={{
                     transform: `translateX(${push * 175}%)`,
                 }}
             >
                 <button
-                    className="relative flex flex-row items-center gap-5 max-lg:gap-3 max-lg:min-h-11 touch-manipulation test--container cursor-pointer"
+                    className="relative flex flex-row items-center gap-5 max-lg:gap-3 max-lg:min-h-11 max-lg:min-w-11 touch-manipulation pointer-events-auto test--container cursor-pointer"
                     onPointerEnter={event => {
                         if (event.pointerType === "mouse") setHovered("test");
                     }}
-                    onPointerLeave={event => {
-                        if (event.pointerType === "mouse") setHovered(null);
-                    }}
+                    onPointerLeave={() => setHovered(null)}
                     onFocus={event => {
                         if (event.currentTarget.matches(":focus-visible")) setHovered("test");
                     }}
                     onBlur={() => setHovered(null)}
-                    onPointerUp={event => {
-                        if (event.pointerType !== "touch") return;
-
-                        const bounds = event.currentTarget.getBoundingClientRect();
-                        const isInside =
-                            event.clientX >= bounds.left &&
-                            event.clientX <= bounds.right &&
-                            event.clientY >= bounds.top &&
-                            event.clientY <= bounds.bottom;
-
-                        if (!isInside) return;
-
-                        lastTouchPointerUpRef.current = performance.now();
-                        onClick();
-                    }}
-                    onClick={event => {
-                        // Touch browsers may synthesize click after pointerup.
-                        // The action has already run from pointerup in that case.
-                        // Keep keyboard and assistive-technology clicks working.
-                        if (
-                            event.detail !== 0 &&
-                            performance.now() - lastTouchPointerUpRef.current < 750
-                        ) {
-                            return;
-                        }
-
-                        onClick();
-                    }}
+                    onClick={onClick}
                     type="button"
                 >
                     <div

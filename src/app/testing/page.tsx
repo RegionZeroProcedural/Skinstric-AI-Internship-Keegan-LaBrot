@@ -144,6 +144,30 @@ export default function TestingPage() {
         finishEntrance: boolean;
     } | null>(null);
     const leavingPageRef = useRef(false);
+    const exitFallbackRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    // Commit a pending transition once its visual exit has completed.
+    // The timeout fallback below also calls this if mobile browsers stall RAF.
+    const finishPendingExit = useCallback(() => {
+        const pending = pendingExitRef.current;
+        if (!pending) return;
+
+        pendingExitRef.current = null;
+
+        if (exitFallbackRef.current !== null) {
+            clearTimeout(exitFallbackRef.current);
+            exitFallbackRef.current = null;
+        }
+
+        if (pending.leavePage) {
+            leavingPageRef.current = true;
+        } else {
+            setIsExiting(false);
+            setTextVisible(true);
+        }
+
+        pending.action();
+    }, []);
 
     const [routeAnim] = useAnimationController({
         type: "easeOut",
@@ -164,12 +188,26 @@ export default function TestingPage() {
         pendingExitRef.current = { action, leavePage, finishEntrance };
         setIsExiting(true);
         if (!finishEntrance) setTextVisible(false);
+
+        // A mobile browser can occasionally pause requestAnimationFrame while
+        // a touch interaction is being committed. Never leave the page locked.
+        exitFallbackRef.current = setTimeout(() => {
+            if (pendingExitRef.current) {
+                console.warn("Transition animation timed out; committing transition.");
+                finishPendingExit();
+            }
+        }, finishEntrance ? 2200 : 1200);
+
         return true;
-    }, []);
+    }, [finishPendingExit]);
 
     // Camera failures must be able to interrupt a pending visual transition.
     const cancelTextExit = useCallback(() => {
         pendingExitRef.current = null;
+        if (exitFallbackRef.current !== null) {
+            clearTimeout(exitFallbackRef.current);
+            exitFallbackRef.current = null;
+        }
         setIsExiting(false);
         setTextVisible(true);
     }, []);
@@ -178,7 +216,14 @@ export default function TestingPage() {
         const frame = requestAnimationFrame(() => {
             if (!pendingExitRef.current && !leavingPageRef.current) setTextVisible(true);
         });
-        return () => cancelAnimationFrame(frame);
+
+        return () => {
+            cancelAnimationFrame(frame);
+            if (exitFallbackRef.current !== null) {
+                clearTimeout(exitFallbackRef.current);
+                exitFallbackRef.current = null;
+            }
+        };
     }, []);
 
     useEffect(() => {
@@ -192,19 +237,15 @@ export default function TestingPage() {
             }
             return;
         }
-        if (routeAnim > 0.001 || permissionOpacity > 0) return;
+        if (routeAnim > 0.001) return;
 
-        pendingExitRef.current = null;
-        if (pending.leavePage) {
-            leavingPageRef.current = true;
-            // Keep the outgoing text hidden until the route actually unmounts.
-        } else {
-            // React batches the next screen and the new entrance together.
-            setIsExiting(false);
-            setTextVisible(true);
-        }
-        pending.action();
-    }, [routeAnim, textVisible, isExiting, permissionOpacity]);
+        // The permission fade only matters while that overlay is actually open.
+        if (cameraStage === "permission" && permissionOpacity > 0.001) return;
+
+        // Keep the outgoing text hidden until the route actually unmounts.
+        // Internal phase transitions restore interaction before rendering the next phase.
+        finishPendingExit();
+    }, [routeAnim, textVisible, isExiting, permissionOpacity, cameraStage, finishPendingExit]);
     
     const [imageDataUrl, setImageDataUrl] = useState<string | null>(null);
     const [imageError, setImageError] = useState("");
@@ -673,6 +714,7 @@ export default function TestingPage() {
 
     function handleBack() {
         if (
+            isExiting ||
             isSubmitting ||
             isPreparing ||
             pendingExitRef.current ||
@@ -689,6 +731,7 @@ export default function TestingPage() {
 
     function handleNext() {
         if (
+            isExiting ||
             isSubmitting ||
             isPreparing ||
             pendingExitRef.current ||
@@ -767,8 +810,8 @@ export default function TestingPage() {
     {(phase === 1 || (phase === 2 && !showCameraScreen)) && (
         <main
             className="relative testing min-h-dvh w-full overflow-hidden font-roobert flex select-none"
-            aria-busy={isPreparing || pendingExitRef.current !== null || leavingPageRef.current}
-            inert={isPreparing || pendingExitRef.current !== null || leavingPageRef.current}
+            aria-busy={isPreparing || isExiting}
+            inert={isPreparing || (isExiting && pendingExitRef.current?.leavePage === true)}
         >
             <div className="absolute left-8 max-lg:left-5 top-20 text-[16px] font-semibold">
                 <TextReveal offset={textOffset}>TO START ANALYSIS</TextReveal>
@@ -1227,6 +1270,6 @@ export default function TestingPage() {
         </main>
     )}
     </>
-    /*merge conflicts diff*/
     );
 }
+/*create diff to merge*/
