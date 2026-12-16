@@ -33,11 +33,11 @@ const API_ENDPOINT = "https://us-central1-api-skinstric-ai.cloudfunctions.net/sk
 // A stationary mask clips the translated text without changing its layout.
 function TextReveal(t0) {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(6);
-    if ($[0] !== "a749d5b4ed3fd89d91afc070495851c53d41f0c741b9cc912e43f1124c42861e") {
+    if ($[0] !== "96ea85dd5016f8d3a9c284a86c55d80c901c6b0cf4d0e3b853de89c00f53aec8") {
         for(let $i = 0; $i < 6; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "a749d5b4ed3fd89d91afc070495851c53d41f0c741b9cc912e43f1124c42861e";
+        $[0] = "96ea85dd5016f8d3a9c284a86c55d80c901c6b0cf4d0e3b853de89c00f53aec8";
     }
     const { offset, children } = t0;
     const t1 = `translateY(${offset}%)`;
@@ -80,11 +80,11 @@ function TextReveal(t0) {
 _c = TextReveal;
 function CameraTips(t0) {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(11);
-    if ($[0] !== "a749d5b4ed3fd89d91afc070495851c53d41f0c741b9cc912e43f1124c42861e") {
+    if ($[0] !== "96ea85dd5016f8d3a9c284a86c55d80c901c6b0cf4d0e3b853de89c00f53aec8") {
         for(let $i = 0; $i < 11; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "a749d5b4ed3fd89d91afc070495851c53d41f0c741b9cc912e43f1124c42861e";
+        $[0] = "96ea85dd5016f8d3a9c284a86c55d80c901c6b0cf4d0e3b853de89c00f53aec8";
     }
     const { captured: t1, offset } = t0;
     const captured = t1 === undefined ? false : t1;
@@ -198,11 +198,11 @@ const cameraControlStyle = {
 function CameraDiamond(t0) {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(11);
-    if ($[0] !== "a749d5b4ed3fd89d91afc070495851c53d41f0c741b9cc912e43f1124c42861e") {
+    if ($[0] !== "96ea85dd5016f8d3a9c284a86c55d80c901c6b0cf4d0e3b853de89c00f53aec8") {
         for(let $i = 0; $i < 11; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "a749d5b4ed3fd89d91afc070495851c53d41f0c741b9cc912e43f1124c42861e";
+        $[0] = "96ea85dd5016f8d3a9c284a86c55d80c901c6b0cf4d0e3b853de89c00f53aec8";
     }
     const { direction, text, onClick, adaptiveContrast: t1 } = t0;
     const adaptiveContrast = t1 === undefined ? true : t1;
