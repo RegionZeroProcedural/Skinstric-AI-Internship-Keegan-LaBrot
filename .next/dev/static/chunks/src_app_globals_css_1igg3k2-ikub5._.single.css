@@ -530,6 +530,10 @@
     z-index: 50;
   }
 
+  .z-\[100\] {
+    z-index: 100;
+  }
+
   .z-\[200\] {
     z-index: 200;
   }
@@ -886,6 +890,10 @@
 
   .cursor-pointer {
     cursor: pointer;
+  }
+
+  .touch-manipulation {
+    touch-action: manipulation;
   }
 
   .grid-cols-2 {
@@ -1448,10 +1456,6 @@
 
     .max-lg\:left-5 {
       left: calc(var(--spacing) * 5);
-    }
-
-    .max-lg\:z-20 {
-      z-index: 20;
     }
 
     .max-lg\:hidden {
