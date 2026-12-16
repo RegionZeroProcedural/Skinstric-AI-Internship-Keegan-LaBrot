@@ -1814,11 +1814,11 @@ var _s = __turbopack_context__.k.signature();
 function DiscoverDiamond(t0) {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(53);
-    if ($[0] !== "d7de38f344b8476eb8f97a95d00a6b97fa1e28cbd307f035a7ae12a2f318010b") {
+    if ($[0] !== "1c6bac51680bffc05bf081d26c016441132317f7c3d266a6943fce2446392a5d") {
         for(let $i = 0; $i < 53; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "d7de38f344b8476eb8f97a95d00a6b97fa1e28cbd307f035a7ae12a2f318010b";
+        $[0] = "1c6bac51680bffc05bf081d26c016441132317f7c3d266a6943fce2446392a5d";
     }
     const { hovered, setHovered, onClick, useDottedBorderBox: t1, text } = t0;
     const useDottedBorderBox = t1 === undefined ? true : t1;
@@ -1936,7 +1936,7 @@ function DiscoverDiamond(t0) {
     } else {
         t8 = $[10];
     }
-    const t9 = `absolute flex flex-row items-center select-none ${useDottedBorderBox ? "left-13 max-lg:left-5 top-1/2 -translate-y-1/2" : "left-13 max-lg:left-5 bottom-10"}`;
+    const t9 = `absolute flex flex-row items-center select-none ${useDottedBorderBox ? "left-13 max-lg:left-5 top-1/2 -translate-y-1/2" : "left-13 max-lg:left-5 bottom-10 max-lg:z-20"}`;
     const t10 = `translateX(${-push * 175}%)`;
     let t11;
     if ($[11] !== t10) {
@@ -1954,13 +1954,21 @@ function DiscoverDiamond(t0) {
     let t15;
     if ($[13] !== setHovered) {
         t12 = ({
-            "DiscoverDiamond[<button>.onMouseEnter]": ()=>setHovered("discover")
-        })["DiscoverDiamond[<button>.onMouseEnter]"];
+            "DiscoverDiamond[<button>.onPointerEnter]": (event)=>{
+                if (event.pointerType === "mouse") {
+                    setHovered("discover");
+                }
+            }
+        })["DiscoverDiamond[<button>.onPointerEnter]"];
         t13 = ({
-            "DiscoverDiamond[<button>.onMouseLeave]": ()=>setHovered(null)
-        })["DiscoverDiamond[<button>.onMouseLeave]"];
+            "DiscoverDiamond[<button>.onPointerLeave]": ()=>setHovered(null)
+        })["DiscoverDiamond[<button>.onPointerLeave]"];
         t14 = ({
-            "DiscoverDiamond[<button>.onFocus]": ()=>setHovered("discover")
+            "DiscoverDiamond[<button>.onFocus]": (event_0)=>{
+                if (event_0.currentTarget.matches(":focus-visible")) {
+                    setHovered("discover");
+                }
+            }
         })["DiscoverDiamond[<button>.onFocus]"];
         t15 = ({
             "DiscoverDiamond[<button>.onBlur]": ()=>setHovered(null)
@@ -1997,7 +2005,7 @@ function DiscoverDiamond(t0) {
             }
         }, void 0, false, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 139,
+            lineNumber: 147,
             columnNumber: 11
         }, this);
         $[20] = t18;
@@ -2013,7 +2021,7 @@ function DiscoverDiamond(t0) {
             children: t19
         }, void 0, false, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 149,
+            lineNumber: 157,
             columnNumber: 11
         }, this);
         $[22] = t17;
@@ -2045,7 +2053,7 @@ function DiscoverDiamond(t0) {
             style: t22
         }, void 0, false, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 169,
+            lineNumber: 177,
             columnNumber: 11
         }, this);
         $[27] = t21;
@@ -2064,7 +2072,7 @@ function DiscoverDiamond(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 178,
+            lineNumber: 186,
             columnNumber: 11
         }, this);
         $[30] = t20;
@@ -2092,7 +2100,7 @@ function DiscoverDiamond(t0) {
             children: text
         }, void 0, false, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 198,
+            lineNumber: 206,
             columnNumber: 11
         }, this);
         $[35] = t26;
@@ -2105,8 +2113,8 @@ function DiscoverDiamond(t0) {
     if ($[38] !== onClick || $[39] !== t12 || $[40] !== t13 || $[41] !== t14 || $[42] !== t15 || $[43] !== t24 || $[44] !== t27) {
         t28 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
             className: "relative flex flex-row items-center gap-5 max-lg:gap-3 max-lg:min-h-11 discover--container cursor-pointer",
-            onMouseEnter: t12,
-            onMouseLeave: t13,
+            onPointerEnter: t12,
+            onPointerLeave: t13,
             onFocus: t14,
             onBlur: t15,
             onClick: onClick,
@@ -2117,7 +2125,7 @@ function DiscoverDiamond(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 207,
+            lineNumber: 215,
             columnNumber: 11
         }, this);
         $[38] = onClick;
@@ -2139,7 +2147,7 @@ function DiscoverDiamond(t0) {
             children: t28
         }, void 0, false, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 221,
+            lineNumber: 229,
             columnNumber: 11
         }, this);
         $[46] = t11;
@@ -2158,7 +2166,7 @@ function DiscoverDiamond(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 231,
+            lineNumber: 239,
             columnNumber: 11
         }, this);
         $[50] = t29;
@@ -2489,11 +2497,11 @@ var _s = __turbopack_context__.k.signature();
 function TestDiamond(t0) {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(53);
-    if ($[0] !== "09c35c5cfe6b0b83dd42e72f1bdf8d1ec976a44baaa56d5029e6f116bc247d7a") {
+    if ($[0] !== "6aadab3b5c003d8f0514ab30ff9f874835d4291b6d9b27b5009947a9a8a0cc68") {
         for(let $i = 0; $i < 53; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "09c35c5cfe6b0b83dd42e72f1bdf8d1ec976a44baaa56d5029e6f116bc247d7a";
+        $[0] = "6aadab3b5c003d8f0514ab30ff9f874835d4291b6d9b27b5009947a9a8a0cc68";
     }
     const { hovered, setHovered, onClick, useDottedBorderBox: t1, text } = t0;
     const useDottedBorderBox = t1 === undefined ? true : t1;
@@ -2611,7 +2619,7 @@ function TestDiamond(t0) {
     } else {
         t8 = $[10];
     }
-    const t9 = `absolute flex flex-row items-center select-none ${useDottedBorderBox ? "right-13 max-lg:right-5 top-1/2 -translate-y-1/2" : "right-13 max-lg:right-5 bottom-10"}`;
+    const t9 = `absolute flex flex-row items-center select-none ${useDottedBorderBox ? "right-13 max-lg:right-5 top-1/2 -translate-y-1/2" : "right-13 max-lg:right-5 bottom-10 max-lg:z-20"}`;
     const t10 = `translateX(${push * 175}%)`;
     let t11;
     if ($[11] !== t10) {
@@ -2629,13 +2637,21 @@ function TestDiamond(t0) {
     let t15;
     if ($[13] !== setHovered) {
         t12 = ({
-            "TestDiamond[<button>.onMouseEnter]": ()=>setHovered("test")
-        })["TestDiamond[<button>.onMouseEnter]"];
+            "TestDiamond[<button>.onPointerEnter]": (event)=>{
+                if (event.pointerType === "mouse") {
+                    setHovered("test");
+                }
+            }
+        })["TestDiamond[<button>.onPointerEnter]"];
         t13 = ({
-            "TestDiamond[<button>.onMouseLeave]": ()=>setHovered(null)
-        })["TestDiamond[<button>.onMouseLeave]"];
+            "TestDiamond[<button>.onPointerLeave]": ()=>setHovered(null)
+        })["TestDiamond[<button>.onPointerLeave]"];
         t14 = ({
-            "TestDiamond[<button>.onFocus]": ()=>setHovered("test")
+            "TestDiamond[<button>.onFocus]": (event_0)=>{
+                if (event_0.currentTarget.matches(":focus-visible")) {
+                    setHovered("test");
+                }
+            }
         })["TestDiamond[<button>.onFocus]"];
         t15 = ({
             "TestDiamond[<button>.onBlur]": ()=>setHovered(null)
@@ -2670,7 +2686,7 @@ function TestDiamond(t0) {
             children: text
         }, void 0, false, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
-            lineNumber: 138,
+            lineNumber: 146,
             columnNumber: 11
         }, this);
         $[20] = t17;
@@ -2700,7 +2716,7 @@ function TestDiamond(t0) {
             }
         }, void 0, false, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
-            lineNumber: 159,
+            lineNumber: 167,
             columnNumber: 11
         }, this);
         $[25] = t21;
@@ -2716,7 +2732,7 @@ function TestDiamond(t0) {
             children: t22
         }, void 0, false, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
-            lineNumber: 169,
+            lineNumber: 177,
             columnNumber: 11
         }, this);
         $[27] = t20;
@@ -2748,7 +2764,7 @@ function TestDiamond(t0) {
             style: t25
         }, void 0, false, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
-            lineNumber: 189,
+            lineNumber: 197,
             columnNumber: 11
         }, this);
         $[32] = t24;
@@ -2767,7 +2783,7 @@ function TestDiamond(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
-            lineNumber: 198,
+            lineNumber: 206,
             columnNumber: 11
         }, this);
         $[35] = t23;
@@ -2780,8 +2796,8 @@ function TestDiamond(t0) {
     if ($[38] !== onClick || $[39] !== t12 || $[40] !== t13 || $[41] !== t14 || $[42] !== t15 || $[43] !== t18 || $[44] !== t27) {
         t28 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
             className: "relative flex flex-row items-center gap-5 max-lg:gap-3 max-lg:min-h-11 test--container cursor-pointer",
-            onMouseEnter: t12,
-            onMouseLeave: t13,
+            onPointerEnter: t12,
+            onPointerLeave: t13,
             onFocus: t14,
             onBlur: t15,
             onClick: onClick,
@@ -2792,7 +2808,7 @@ function TestDiamond(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
-            lineNumber: 207,
+            lineNumber: 215,
             columnNumber: 11
         }, this);
         $[38] = onClick;
@@ -2814,7 +2830,7 @@ function TestDiamond(t0) {
             children: t28
         }, void 0, false, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
-            lineNumber: 221,
+            lineNumber: 229,
             columnNumber: 11
         }, this);
         $[46] = t11;
@@ -2833,7 +2849,7 @@ function TestDiamond(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
-            lineNumber: 231,
+            lineNumber: 239,
             columnNumber: 11
         }, this);
         $[50] = t29;

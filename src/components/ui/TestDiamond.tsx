@@ -75,7 +75,7 @@ export default function TestDiamond({
             <div
                 className={`absolute flex flex-row items-center select-none ${useDottedBorderBox
                         ? "right-13 max-lg:right-5 top-1/2 -translate-y-1/2"
-                        : "right-13 max-lg:right-5 bottom-10"
+                        : "right-13 max-lg:right-5 bottom-10 max-lg:z-20"
                     }`}
                 style={{
                     transform: `translateX(${push * 175}%)`,
@@ -83,9 +83,13 @@ export default function TestDiamond({
             >
                 <button
                     className="relative flex flex-row items-center gap-5 max-lg:gap-3 max-lg:min-h-11 test--container cursor-pointer"
-                    onMouseEnter={() => setHovered("test")}
-                    onMouseLeave={() => setHovered(null)}
-                    onFocus={() => setHovered("test")}
+                    onPointerEnter={event => {
+                        if (event.pointerType === "mouse") setHovered("test");
+                    }}
+                    onPointerLeave={() => setHovered(null)}
+                    onFocus={event => {
+                        if (event.currentTarget.matches(":focus-visible")) setHovered("test");
+                    }}
                     onBlur={() => setHovered(null)}
                     onClick={onClick}
                     type="button"

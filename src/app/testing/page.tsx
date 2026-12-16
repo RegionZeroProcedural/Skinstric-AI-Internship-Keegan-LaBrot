@@ -771,7 +771,7 @@ export default function TestingPage() {
                 ].map(({ speed, opacity, scale }) => (
                     <DottedBorderBox
                         key={speed}
-                        className="col-start-1 row-start-1 size-[min(65dvh,75vw)] pointer-events-none"
+                        className="testing-phase-frame col-start-1 row-start-1 size-[min(65dvh,75vw)] pointer-events-none"
                         spacing={8}
                         dotSize={2.5}
                         color="#000"
@@ -941,7 +941,7 @@ export default function TestingPage() {
                     ].map(({ speed, opacity, scale }) => (
                         <DottedBorderBox
                             key={speed}
-                            className="col-start-1 row-start-1 size-[min(65dvh,75vw)] pointer-events-none"
+                            className="testing-option-frame col-start-1 row-start-1 size-[min(65dvh,75vw)] pointer-events-none"
                             spacing={9}
                             dotSize={4.5}
                             color="#000"
@@ -1004,7 +1004,7 @@ export default function TestingPage() {
                     ].map(({ speed, opacity, scale }) => (
                         <DottedBorderBox
                             key={speed}
-                            className="col-start-1 row-start-1 size-[min(65dvh,75vw)] pointer-events-none"
+                            className="testing-option-frame col-start-1 row-start-1 size-[min(65dvh,75vw)] pointer-events-none"
                             spacing={9}
                             dotSize={4.5}
                             color="#000"
@@ -1112,7 +1112,7 @@ export default function TestingPage() {
                         ].map(({ speed, opacity, scale }) => (
                             <DottedBorderBox
                                 key={speed}
-                                className="col-start-1 row-start-1 size-[min(50dvh,75dvw)] pointer-events-none"
+                                className="testing-loading-frame col-start-1 row-start-1 size-[min(50dvh,75dvw)] max-sm:size-[min(65dvh,95dvw)] pointer-events-none"
                                 spacing={9}
                                 dotSize={3}
                                 color="#A0AEC0"
@@ -1198,7 +1198,7 @@ export default function TestingPage() {
             ].map(({ speed, opacity, scale }) => (
                 <DottedBorderBox
                     key={speed}
-                    className="col-start-1 row-start-1 size-[min(45dvh,75dvw)] pointer-events-none"
+                    className="testing-analysis-frame col-start-1 row-start-1 size-[min(45dvh,75dvw)] max-sm:size-[min(60dvh,95dvw)] pointer-events-none"
                     spacing={9}
                     dotSize={4}
                     color="#A0AEC0"
