@@ -114,7 +114,6 @@ export default function Home() {
 
         const destination = pendingRoute;
 
-        setPendingRoute(null);
         router.push(destination);
 
     }, [routeAnim, pendingRoute, textVisible, router]);
@@ -124,7 +123,7 @@ export default function Home() {
     }, [setPageTitle]);
 
     return (
-        <main className="relative min-h-dvh w-full overflow-hidden font-roobert">
+        <main className="landing relative min-h-dvh w-full overflow-hidden font-roobert">
 
             {/* Discover navigation */}
             <DiscoverDiamond
@@ -138,22 +137,7 @@ export default function Home() {
 
             {/* Main animated heading */}
             <h1
-                className="
-                    absolute
-                    left-1/2
-                    top-1/2
-                    -translate-x-1/2
-                    -translate-y-45
-                    font-normal
-                    text-[6.6667vw]
-                    leading-[0.9375]
-                    tracking-[-0.07em]
-                    text-[#1A1B1C]
-                    select-none
-                    whitespace-nowrap
-                    pointer-events-none
-                    w-max
-                "
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-45 font-normal text-[6.6667vw] leading-[0.9375] tracking-[-0.07em] text-[#1A1B1C] select-none whitespace-nowrap pointer-events-none w-max"
                 style={{
                     transform: `translateX(${discoverOffset + testOffset}vw)`,
                 }}
@@ -201,17 +185,7 @@ export default function Home() {
 
             {/* Bottom description */}
             <h4
-                className="
-                    absolute
-                    left-0
-                    bottom-0
-                    p-8
-                    font-medium
-                    text-[14px]
-                    text-gray-700
-                    leading-6
-                    select-none
-                "
+                className="absolute left-0 bottom-0 p-8 font-medium text-[14px] text-gray-700 leading-6 select-none"
             >
                 <span className="block overflow-hidden">
                     <span

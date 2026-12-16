@@ -13,7 +13,6 @@ import DottedBorderBox from "@/components/ui/DottedBorderBox";
 import useAnimationController from "@/lib/animation controller/AnimationController";
 import TestDiamond from "@/components/ui/TestDiamond";
 import DiscoverDiamond from "@/components/ui/DiscoverDiamond";
-import { useRouter } from "next/navigation";
 import DemographicCard from "@/components/ui/DemographicCard";
 import DemographicsPanel from "@/components/ui/DemographicsPanel";
 import type { HoverState } from "@/types/Diamond";
@@ -71,7 +70,6 @@ export default function AnalysisPage() {
 
     const { analysisData } = useAnalysis();
     const { setPageTitle } = useLayout();
-    const router = useRouter();
 
     const [hovered, setHovered] = useState<HoverState>(null);
     const [phase, setPhase] = useState<AnalysisPhase>("ANALYSIS");
@@ -206,7 +204,8 @@ export default function AnalysisPage() {
         if (isExiting) return;
 
         setHovered(null);
-        runAfterTextExit(() => router.push("/testing"), true);
+        // A fresh document discards the cached testing form, image, and analysis results.
+        runAfterTextExit(() => window.location.assign("/testing"), true);
     }
 
     switch (phase) {
@@ -218,7 +217,7 @@ export default function AnalysisPage() {
                     inert={isExiting}
                 >
                     {/* Page description */}
-                    <div className="absolute left-8 top-20 z-20 text-[14px] tracking-tight">
+                    <div className="absolute left-8 max-lg:left-5 top-20 z-20 text-[14px] tracking-tight">
                         <TextReveal offset={textOffset}>
                             <span className="block font-semibold">
                                 A.I. ANALYSIS
@@ -242,13 +241,7 @@ export default function AnalysisPage() {
                         <div className="absolute inset-0 grid place-items-center pointer-events-none">
                             {/* Analysis category grid */}
                             <div
-                                className="
-                                    col-start-1 row-start-1
-                                    grid grid-cols-2 grid-rows-2
-                                    size-[min(35dvh,65dvw)]
-                                    gap-2 z-10 rotate-45
-                                    pointer-events-auto
-                                "
+                                className="col-start-1 row-start-1 grid grid-cols-2 grid-rows-2 size-[min(35dvh,65dvw)] gap-2 z-10 rotate-45 pointer-events-auto"
                             >
                                 {[
                                     { text: "DEMOGRAPHICS" },
@@ -259,18 +252,7 @@ export default function AnalysisPage() {
                                     <button
                                         key={text}
                                         type="button"
-                                        className="
-                                            bg-gray-100
-                                            w-full h-full
-                                            flex items-center justify-center
-                                            text-center
-                                            whitespace-pre-line
-                                            text-[14px]
-                                            font-semibold
-                                            cursor-pointer
-                                            hover:bg-gray-200
-                                            transition-colors
-                                        "
+                                        className="bg-gray-100 w-full h-full flex items-center justify-center text-center whitespace-pre-line text-[14px] font-semibold cursor-pointer hover:bg-gray-200 transition-colors"
                                         onClick={
                                             text === "DEMOGRAPHICS"
                                                 ? handleDemographics
@@ -294,7 +276,7 @@ export default function AnalysisPage() {
                             ].map(({ speed, opacity, scale }) => (
                                 <DottedBorderBox
                                     key={speed}
-                                    className="col-start-1 row-start-1 size-[65dvh] pointer-events-none"
+                                    className="col-start-1 row-start-1 size-[min(65dvh,74vw)] pointer-events-none"
                                     spacing={8}
                                     dotSize={2.5}
                                     color="#000"
@@ -345,13 +327,13 @@ export default function AnalysisPage() {
 
         case "DEMOGRAPHICS":
             return (
-                <main
+                <main data-demographics
                     className="relative min-h-dvh w-full grid place-items-center font-roobert overflow-hidden select-none"
                     aria-busy={isExiting}
                     inert={isExiting}
                 >
                     {/* Page description */}
-                    <div className="absolute left-8 top-20 z-20 text-[14px] tracking-tight">
+                    <div className="absolute left-8 max-lg:left-5 top-20 z-20 text-[14px] tracking-tight">
                         <TextReveal offset={textOffset}>
                             <span className="block font-semibold">
                                 A.I. ANALYSIS
@@ -374,7 +356,7 @@ export default function AnalysisPage() {
 
                         {/* The cards and their detail panels enter and exit together. */}
                         <ContentReveal offset={textOffset}>
-                            <div className="relative flex flex-row gap-4">
+                            <div className="result-panels relative flex flex-row gap-4">
                                 <div className="flex flex-col gap-2">
                                     {(
                                         ["RACE", "AGE", "SEX"] as const

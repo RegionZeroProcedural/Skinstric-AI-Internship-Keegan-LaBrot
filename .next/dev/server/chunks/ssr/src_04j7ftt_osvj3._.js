@@ -13,12 +13,10 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$D
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/animation controller/AnimationController.ts [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$TestDiamond$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/TestDiamond.tsx [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DiscoverDiamond$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/DiscoverDiamond.tsx [app-ssr] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DemographicCard$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/DemographicCard.tsx [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DemographicsPanel$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/DemographicsPanel.tsx [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DetailsPanel$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/DetailsPanel.tsx [app-ssr] (ecmascript)");
 "use client";
-;
 ;
 ;
 ;
@@ -42,12 +40,12 @@ function TextReveal({ offset, children }) {
             children: children
         }, void 0, false, {
             fileName: "[project]/src/app/analysis/page.tsx",
-            lineNumber: 41,
+            lineNumber: 40,
             columnNumber: 13
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/app/analysis/page.tsx",
-        lineNumber: 40,
+        lineNumber: 39,
         columnNumber: 9
     }, this);
 }
@@ -62,12 +60,12 @@ function ContentReveal({ offset, children }) {
             children: children
         }, void 0, false, {
             fileName: "[project]/src/app/analysis/page.tsx",
-            lineNumber: 61,
+            lineNumber: 60,
             columnNumber: 13
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/app/analysis/page.tsx",
-        lineNumber: 60,
+        lineNumber: 59,
         columnNumber: 9
     }, this);
 }
@@ -75,7 +73,6 @@ function AnalysisPage() {
     const [selectedCard, setSelectedCard] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("RACE");
     const { analysisData } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$AnalysisContext$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAnalysis"])();
     const { setPageTitle } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LayoutContext$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useLayout"])();
-    const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRouter"])();
     const [hovered, setHovered] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
     const [phase, setPhase] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("ANALYSIS");
     // The same normalized reveal drives every text mask on this page.
@@ -178,7 +175,8 @@ function AnalysisPage() {
     function handleBackToTesting() {
         if (isExiting) return;
         setHovered(null);
-        runAfterTextExit(()=>router.push("/testing"), true);
+        // A fresh document discards the cached testing form, image, and analysis results.
+        runAfterTextExit(()=>window.location.assign("/testing"), true);
     }
     switch(phase){
         case "ANALYSIS":
@@ -188,7 +186,7 @@ function AnalysisPage() {
                 inert: isExiting,
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "absolute left-8 top-20 z-20 text-[14px] tracking-tight",
+                        className: "absolute left-8 max-lg:left-5 top-20 z-20 text-[14px] tracking-tight",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
                                 offset: textOffset,
@@ -197,12 +195,12 @@ function AnalysisPage() {
                                     children: "A.I. ANALYSIS"
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/analysis/page.tsx",
-                                    lineNumber: 223,
+                                    lineNumber: 222,
                                     columnNumber: 29
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/app/analysis/page.tsx",
-                                lineNumber: 222,
+                                lineNumber: 221,
                                 columnNumber: 25
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
@@ -212,12 +210,12 @@ function AnalysisPage() {
                                     children: "A.I. HAS ESTIMATED THE FOLLOWING."
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/analysis/page.tsx",
-                                    lineNumber: 229,
+                                    lineNumber: 228,
                                     columnNumber: 29
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/app/analysis/page.tsx",
-                                lineNumber: 228,
+                                lineNumber: 227,
                                 columnNumber: 25
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
@@ -227,25 +225,25 @@ function AnalysisPage() {
                                     children: "FIX ESTIMATED INFORMATION IF NEEDED."
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/analysis/page.tsx",
-                                    lineNumber: 235,
+                                    lineNumber: 234,
                                     columnNumber: 29
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/app/analysis/page.tsx",
-                                lineNumber: 234,
+                                lineNumber: 233,
                                 columnNumber: 25
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/analysis/page.tsx",
-                        lineNumber: 221,
+                        lineNumber: 220,
                         columnNumber: 21
                     }, this),
                     analysisData ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "absolute inset-0 grid place-items-center pointer-events-none",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "\n                                    col-start-1 row-start-1\n                                    grid grid-cols-2 grid-rows-2\n                                    size-[min(35dvh,65dvw)]\n                                    gap-2 z-10 rotate-45\n                                    pointer-events-auto\n                                ",
+                                className: "col-start-1 row-start-1 grid grid-cols-2 grid-rows-2 size-[min(35dvh,65dvw)] gap-2 z-10 rotate-45 pointer-events-auto",
                                 children: [
                                     {
                                         text: "DEMOGRAPHICS"
@@ -261,7 +259,7 @@ function AnalysisPage() {
                                     }
                                 ].map(({ text })=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                         type: "button",
-                                        className: "\n                                            bg-gray-100\n                                            w-full h-full\n                                            flex items-center justify-center\n                                            text-center\n                                            whitespace-pre-line\n                                            text-[14px]\n                                            font-semibold\n                                            cursor-pointer\n                                            hover:bg-gray-200\n                                            transition-colors\n                                        ",
+                                        className: "bg-gray-100 w-full h-full flex items-center justify-center text-center whitespace-pre-line text-[14px] font-semibold cursor-pointer hover:bg-gray-200 transition-colors",
                                         onClick: text === "DEMOGRAPHICS" ? handleDemographics : undefined,
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             className: "-rotate-45",
@@ -270,22 +268,22 @@ function AnalysisPage() {
                                                 children: text
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/analysis/page.tsx",
-                                                lineNumber: 281,
+                                                lineNumber: 263,
                                                 columnNumber: 45
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/analysis/page.tsx",
-                                            lineNumber: 280,
+                                            lineNumber: 262,
                                             columnNumber: 41
                                         }, this)
                                     }, text, false, {
                                         fileName: "[project]/src/app/analysis/page.tsx",
-                                        lineNumber: 259,
+                                        lineNumber: 252,
                                         columnNumber: 37
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/app/analysis/page.tsx",
-                                lineNumber: 244,
+                                lineNumber: 243,
                                 columnNumber: 29
                             }, this),
                             [
@@ -305,7 +303,7 @@ function AnalysisPage() {
                                     scale: 1
                                 }
                             ].map(({ speed, opacity, scale })=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DottedBorderBox$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                                    className: "col-start-1 row-start-1 size-[65dvh] pointer-events-none",
+                                    className: "col-start-1 row-start-1 size-[min(65dvh,74vw)] pointer-events-none",
                                     spacing: 8,
                                     dotSize: 2.5,
                                     color: "#000",
@@ -317,13 +315,13 @@ function AnalysisPage() {
                                     }
                                 }, speed, false, {
                                     fileName: "[project]/src/app/analysis/page.tsx",
-                                    lineNumber: 295,
+                                    lineNumber: 277,
                                     columnNumber: 33
                                 }, this))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/analysis/page.tsx",
-                        lineNumber: 242,
+                        lineNumber: 241,
                         columnNumber: 25
                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
@@ -331,12 +329,12 @@ function AnalysisPage() {
                             children: "NO ANALYSIS DATA AVAILABLE"
                         }, void 0, false, {
                             fileName: "[project]/src/app/analysis/page.tsx",
-                            lineNumber: 312,
+                            lineNumber: 294,
                             columnNumber: 29
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/app/analysis/page.tsx",
-                        lineNumber: 311,
+                        lineNumber: 293,
                         columnNumber: 25
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -352,7 +350,7 @@ function AnalysisPage() {
                                     onClick: handleBackToTesting
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/analysis/page.tsx",
-                                    lineNumber: 321,
+                                    lineNumber: 303,
                                     columnNumber: 29
                                 }, this),
                                 analysisData && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$TestDiamond$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -366,33 +364,34 @@ function AnalysisPage() {
                                     }
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/analysis/page.tsx",
-                                    lineNumber: 330,
+                                    lineNumber: 312,
                                     columnNumber: 33
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/app/analysis/page.tsx",
-                            lineNumber: 320,
+                            lineNumber: 302,
                             columnNumber: 25
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/app/analysis/page.tsx",
-                        lineNumber: 319,
+                        lineNumber: 301,
                         columnNumber: 21
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/analysis/page.tsx",
-                lineNumber: 215,
+                lineNumber: 214,
                 columnNumber: 17
             }, this);
         case "DEMOGRAPHICS":
             return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
+                "data-demographics": true,
                 className: "relative min-h-dvh w-full grid place-items-center font-roobert overflow-hidden select-none",
                 "aria-busy": isExiting,
                 inert: isExiting,
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "absolute left-8 top-20 z-20 text-[14px] tracking-tight",
+                    className: "absolute left-8 max-lg:left-5 top-20 z-20 text-[14px] tracking-tight",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
                             offset: textOffset,
@@ -401,12 +400,12 @@ function AnalysisPage() {
                                 children: "A.I. ANALYSIS"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/analysis/page.tsx",
-                                lineNumber: 356,
+                                lineNumber: 338,
                                 columnNumber: 29
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/app/analysis/page.tsx",
-                            lineNumber: 355,
+                            lineNumber: 337,
                             columnNumber: 25
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
@@ -416,12 +415,12 @@ function AnalysisPage() {
                                 children: "DEMOGRAPHICS"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/analysis/page.tsx",
-                                lineNumber: 362,
+                                lineNumber: 344,
                                 columnNumber: 29
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/app/analysis/page.tsx",
-                            lineNumber: 361,
+                            lineNumber: 343,
                             columnNumber: 25
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
@@ -431,25 +430,25 @@ function AnalysisPage() {
                                 children: "PREDICTED RACE & AGE"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/analysis/page.tsx",
-                                lineNumber: 368,
+                                lineNumber: 350,
                                 columnNumber: 29
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/app/analysis/page.tsx",
-                            lineNumber: 367,
+                            lineNumber: 349,
                             columnNumber: 25
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "mb-20"
                         }, void 0, false, {
                             fileName: "[project]/src/app/analysis/page.tsx",
-                            lineNumber: 373,
+                            lineNumber: 355,
                             columnNumber: 25
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ContentReveal, {
                             offset: textOffset,
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "relative flex flex-row gap-4",
+                                className: "result-panels relative flex flex-row gap-4",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "flex flex-col gap-2",
@@ -464,12 +463,12 @@ function AnalysisPage() {
                                                 onClick: ()=>setSelectedCard(category)
                                             }, category, false, {
                                                 fileName: "[project]/src/app/analysis/page.tsx",
-                                                lineNumber: 382,
+                                                lineNumber: 364,
                                                 columnNumber: 41
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/analysis/page.tsx",
-                                        lineNumber: 378,
+                                        lineNumber: 360,
                                         columnNumber: 33
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DemographicsPanel$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -477,7 +476,7 @@ function AnalysisPage() {
                                         selectedPercentage: selectedPercentage
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/analysis/page.tsx",
-                                        lineNumber: 397,
+                                        lineNumber: 379,
                                         columnNumber: 33
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DetailsPanel$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -487,29 +486,29 @@ function AnalysisPage() {
                                         onSelect: handleDetailSelection
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/analysis/page.tsx",
-                                        lineNumber: 402,
+                                        lineNumber: 384,
                                         columnNumber: 33
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/analysis/page.tsx",
-                                lineNumber: 377,
+                                lineNumber: 359,
                                 columnNumber: 29
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/app/analysis/page.tsx",
-                            lineNumber: 376,
+                            lineNumber: 358,
                             columnNumber: 25
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/app/analysis/page.tsx",
-                    lineNumber: 354,
+                    lineNumber: 336,
                     columnNumber: 21
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/app/analysis/page.tsx",
-                lineNumber: 348,
+                lineNumber: 330,
                 columnNumber: 17
             }, this);
     }
@@ -642,7 +641,7 @@ function DemographicCard({ topText, bottomText, selected, onClick }) {
         strength: 4
     });
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "\n                flex flex-col justify-between\n                w-[12dvw] h-[12dvh]\n                px-4 py-3 font-semibold\n                border-t-[1.5px] border-t-black\n                cursor-pointer\n            ",
+        className: "flex flex-col justify-between w-[12dvw] h-[12dvh] px-4 py-3 font-semibold border-t-[1.5px] border-t-black cursor-pointer",
         onMouseEnter: ()=>{
             setHovered(true);
         },
@@ -659,14 +658,14 @@ function DemographicCard({ topText, bottomText, selected, onClick }) {
                 children: topText
             }, void 0, false, {
                 fileName: "[project]/src/components/ui/DemographicCard.tsx",
-                lineNumber: 55,
+                lineNumber: 49,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 children: bottomText
             }, void 0, false, {
                 fileName: "[project]/src/components/ui/DemographicCard.tsx",
-                lineNumber: 56,
+                lineNumber: 50,
                 columnNumber: 13
             }, this)
         ]
@@ -691,7 +690,7 @@ function DemographicsPanel({ selectedPrediction, selectedPercentage }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         className: "w-[55dvw] h-[55dvh] bg-gray-100",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "flex flex-row justify-between w-full h-full px-5 py-6 font-semibold text-[36px] text-gray-800 border-t-[1.5px] border-black",
+            className: "prediction-summary flex flex-row justify-between w-full h-full px-5 py-6 font-semibold text-[36px] text-gray-800 border-t-[1.5px] border-black",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     children: selectedPrediction
@@ -791,7 +790,7 @@ function DetailsRow({ label, confidence, selected, onClick }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
         type: "button",
         "aria-pressed": selected,
-        className: "\n                flex flex-row justify-between\n                items-center px-4 py-3\n                text-[14px] cursor-pointer\n                w-full text-left\n            ",
+        className: "flex flex-row justify-between items-center px-4 py-3 text-[14px] cursor-pointer w-full text-left",
         onMouseEnter: ()=>setHovered(true),
         onMouseLeave: ()=>setHovered(false),
         onClick: onClick,
@@ -804,7 +803,7 @@ function DetailsRow({ label, confidence, selected, onClick }) {
                 className: "flex items-center gap-3",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "\n                    size-[8px] rotate-45\n                    border border-current\n                    grid place-items-center\n                    shrink-0\n                ",
+                        className: "size-[8px] rotate-45 border border-current grid place-items-center shrink-0",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "size-[4px] bg-current",
                             style: {
@@ -813,12 +812,12 @@ function DetailsRow({ label, confidence, selected, onClick }) {
                             }
                         }, void 0, false, {
                             fileName: "[project]/src/components/ui/DetailsPanel.tsx",
-                            lineNumber: 84,
+                            lineNumber: 74,
                             columnNumber: 21
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/DetailsPanel.tsx",
-                        lineNumber: 78,
+                        lineNumber: 73,
                         columnNumber: 17
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -826,13 +825,13 @@ function DetailsRow({ label, confidence, selected, onClick }) {
                         children: label
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/DetailsPanel.tsx",
-                        lineNumber: 93,
+                        lineNumber: 83,
                         columnNumber: 17
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/DetailsPanel.tsx",
-                lineNumber: 75,
+                lineNumber: 70,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -842,7 +841,7 @@ function DetailsRow({ label, confidence, selected, onClick }) {
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/DetailsPanel.tsx",
-                lineNumber: 98,
+                lineNumber: 88,
                 columnNumber: 13
             }, this)
         ]
@@ -855,7 +854,7 @@ function DetailsRow({ label, confidence, selected, onClick }) {
 function DetailsPanel({ category, scores, selectedDetail, onSelect }) {
     const entries = Object.entries(scores ?? {}).sort(([, a], [, b])=>b - a);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "\n            w-[28dvw] h-[55dvh]\n            bg-gray-100\n            border-t-[1.5px] border-black\n            flex flex-col\n        ",
+        className: "w-[28dvw] h-[55dvh] bg-gray-100 border-t-[1.5px] border-black flex flex-col",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "flex justify-between px-4 py-3 text-[14px]",
@@ -864,20 +863,20 @@ function DetailsPanel({ category, scores, selectedDetail, onSelect }) {
                         children: category
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/DetailsPanel.tsx",
-                        lineNumber: 125,
+                        lineNumber: 110,
                         columnNumber: 17
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         children: "A.I. CONFIDENCE"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/DetailsPanel.tsx",
-                        lineNumber: 126,
+                        lineNumber: 111,
                         columnNumber: 17
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/DetailsPanel.tsx",
-                lineNumber: 124,
+                lineNumber: 109,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -889,18 +888,18 @@ function DetailsPanel({ category, scores, selectedDetail, onSelect }) {
                         onClick: ()=>onSelect(label)
                     }, `${category}-${label}`, false, {
                         fileName: "[project]/src/components/ui/DetailsPanel.tsx",
-                        lineNumber: 132,
+                        lineNumber: 117,
                         columnNumber: 21
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/src/components/ui/DetailsPanel.tsx",
-                lineNumber: 130,
+                lineNumber: 115,
                 columnNumber: 13
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ui/DetailsPanel.tsx",
-        lineNumber: 117,
+        lineNumber: 107,
         columnNumber: 9
     }, this);
 }
@@ -995,15 +994,12 @@ function DiscoverDiamond({ hovered, setHovered, onClick, useDottedBorderBox = tr
                 columnNumber: 17
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: `
-                    absolute flex flex-row items-center select-none
-                    ${useDottedBorderBox ? "left-13 top-1/2 -translate-y-1/2" : "left-13 bottom-10"}
-                `,
+                className: `absolute flex flex-row items-center select-none ${useDottedBorderBox ? "left-13 max-lg:left-5 top-1/2 -translate-y-1/2" : "left-13 max-lg:left-5 bottom-10"}`,
                 style: {
                     transform: `translateX(${-push * 175}%)`
                 },
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                    className: "relative flex flex-row items-center gap-5 discover--container cursor-pointer",
+                    className: "relative flex flex-row items-center gap-5 max-lg:gap-3 max-lg:min-h-11 discover--container cursor-pointer",
                     onMouseEnter: ()=>setHovered("discover"),
                     onMouseLeave: ()=>setHovered(null),
                     onFocus: ()=>setHovered("discover"),
@@ -1020,18 +1016,18 @@ function DiscoverDiamond({ hovered, setHovered, onClick, useDottedBorderBox = tr
                                         scale: 1 + x
                                     },
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "\n                                    w-0 h-0\n                                    border-t-[5px] border-t-transparent\n                                    border-b-[5px] border-b-transparent\n                                    border-r-[8px] border-r-black\n                                    -rotate-45\n                                ",
+                                        className: "w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-r-[8px] border-r-black -rotate-45",
                                         style: {
                                             scale: 1 - y
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-                                        lineNumber: 104,
+                                        lineNumber: 101,
                                         columnNumber: 29
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-                                    lineNumber: 98,
+                                    lineNumber: 95,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DottedBorderBox$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -1046,13 +1042,13 @@ function DiscoverDiamond({ hovered, setHovered, onClick, useDottedBorderBox = tr
                                     }
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-                                    lineNumber: 118,
+                                    lineNumber: 109,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-                            lineNumber: 96,
+                            lineNumber: 93,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1063,13 +1059,13 @@ function DiscoverDiamond({ hovered, setHovered, onClick, useDottedBorderBox = tr
                             children: text
                         }, void 0, false, {
                             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-                            lineNumber: 130,
+                            lineNumber: 121,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-                    lineNumber: 87,
+                    lineNumber: 84,
                     columnNumber: 17
                 }, this)
             }, void 0, false, {
@@ -1329,15 +1325,12 @@ function TestDiamond({ hovered, setHovered, onClick, useDottedBorderBox = true, 
                 columnNumber: 17
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: `
-                    absolute flex flex-row items-center select-none
-                    ${useDottedBorderBox ? "right-13 top-1/2 -translate-y-1/2" : "right-13 bottom-10"}
-                `,
+                className: `absolute flex flex-row items-center select-none ${useDottedBorderBox ? "right-13 max-lg:right-5 top-1/2 -translate-y-1/2" : "right-13 max-lg:right-5 bottom-10"}`,
                 style: {
                     transform: `translateX(${push * 175}%)`
                 },
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                    className: "relative flex flex-row items-center gap-5 test--container cursor-pointer",
+                    className: "relative flex flex-row items-center gap-5 max-lg:gap-3 max-lg:min-h-11 test--container cursor-pointer",
                     onMouseEnter: ()=>setHovered("test"),
                     onMouseLeave: ()=>setHovered(null),
                     onFocus: ()=>setHovered("test"),
@@ -1353,7 +1346,7 @@ function TestDiamond({ hovered, setHovered, onClick, useDottedBorderBox = true, 
                             children: text
                         }, void 0, false, {
                             fileName: "[project]/src/components/ui/TestDiamond.tsx",
-                            lineNumber: 96,
+                            lineNumber: 93,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1365,18 +1358,18 @@ function TestDiamond({ hovered, setHovered, onClick, useDottedBorderBox = true, 
                                         scale: 1 + x
                                     },
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "\n                                    w-0 h-0\n                                    border-t-[5px] border-t-transparent\n                                    border-b-[5px] border-b-transparent\n                                    border-l-[8px] border-l-black\n                                    -rotate-45\n                                ",
+                                        className: "w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[8px] border-l-black -rotate-45",
                                         style: {
                                             scale: 1 - y
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ui/TestDiamond.tsx",
-                                        lineNumber: 113,
+                                        lineNumber: 110,
                                         columnNumber: 29
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ui/TestDiamond.tsx",
-                                    lineNumber: 107,
+                                    lineNumber: 104,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DottedBorderBox$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -1391,19 +1384,19 @@ function TestDiamond({ hovered, setHovered, onClick, useDottedBorderBox = true, 
                                     }
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ui/TestDiamond.tsx",
-                                    lineNumber: 127,
+                                    lineNumber: 118,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ui/TestDiamond.tsx",
-                            lineNumber: 105,
+                            lineNumber: 102,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ui/TestDiamond.tsx",
-                    lineNumber: 87,
+                    lineNumber: 84,
                     columnNumber: 17
                 }, this)
             }, void 0, false, {

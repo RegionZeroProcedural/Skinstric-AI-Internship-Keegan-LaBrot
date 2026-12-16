@@ -8,7 +8,7 @@ interface DemographicsPanelProps {
 export default function DemographicsPanel({selectedPrediction, selectedPercentage}: DemographicsPanelProps) {
     return (
         <div className="w-[55dvw] h-[55dvh] bg-gray-100" >
-                                        <div className="flex flex-row justify-between w-full h-full px-5 py-6 font-semibold text-[36px] text-gray-800 border-t-[1.5px] border-black">
+                                        <div className="prediction-summary flex flex-row justify-between w-full h-full px-5 py-6 font-semibold text-[36px] text-gray-800 border-t-[1.5px] border-black">
                                             <div>
                                                 {selectedPrediction}
                                             </div>

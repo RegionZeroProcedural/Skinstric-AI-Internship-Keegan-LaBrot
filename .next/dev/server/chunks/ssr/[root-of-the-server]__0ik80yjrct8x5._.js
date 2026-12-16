@@ -154,7 +154,7 @@ function Header() {
     });
     const { pageTitle } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LayoutContext$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useLayout"])();
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
-        className: "absolute top-0 left-0 z-50 font-roobert flex h-16 w-full items-center justify-between px-8",
+        className: "absolute top-0 left-0 z-50 font-roobert flex h-16 w-full items-center justify-between px-8 max-lg:px-5",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "flex items-center gap-4 text-[14px] select-none",
@@ -221,7 +221,7 @@ function Header() {
                 onMouseLeave: ()=>setHovered(false),
                 onMouseDown: ()=>setBorder(true),
                 onMouseUp: ()=>setBorder(false),
-                className: "\n                    relative\n                    overflow-hidden\n                    tracking-tight\n                    text-[12px]\n                    w-26.75\n                    h-9\n                    cursor-pointer\n                    select-none\n                ",
+                className: "relative overflow-hidden tracking-tight text-[12px] w-26.75 h-9 cursor-pointer select-none",
                 style: {
                     backgroundColor: hovered ? "white" : "black",
                     transition: "all 0.3s ease-in-out",
@@ -239,12 +239,12 @@ function Header() {
                             children: "ENTER CODE"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ui/Header.tsx",
-                            lineNumber: 84,
+                            lineNumber: 75,
                             columnNumber: 21
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/Header.tsx",
-                        lineNumber: 77,
+                        lineNumber: 68,
                         columnNumber: 17
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -258,12 +258,12 @@ function Header() {
                             children: "ENTER CODE"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ui/Header.tsx",
-                            lineNumber: 97,
+                            lineNumber: 88,
                             columnNumber: 21
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/Header.tsx",
-                        lineNumber: 90,
+                        lineNumber: 81,
                         columnNumber: 17
                     }, this)
                 ]
@@ -289,12 +289,24 @@ __turbopack_context__.s([
     ()=>useAnalysis
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
 "use client";
 ;
 ;
+;
 const AnalysisContext = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["createContext"])(null);
 function AnalysisProvider({ children }) {
+    const pathname = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["usePathname"])();
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(AnalysisSession, {
+        children: children
+    }, pathname === "/" ? "home" : "assessment", false, {
+        fileName: "[project]/src/context/AnalysisContext.tsx",
+        lineNumber: 30,
+        columnNumber: 12
+    }, this);
+}
+function AnalysisSession({ children }) {
     const [analysisData, setAnalysisData] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
     const value = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useMemo"])(()=>({
             analysisData,
@@ -307,7 +319,7 @@ function AnalysisProvider({ children }) {
         children: children
     }, void 0, false, {
         fileName: "[project]/src/context/AnalysisContext.tsx",
-        lineNumber: 36,
+        lineNumber: 42,
         columnNumber: 9
     }, this);
 }

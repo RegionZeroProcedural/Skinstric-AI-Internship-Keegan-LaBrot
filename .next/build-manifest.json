@@ -1,0 +1,80 @@
+{
+  "pages": {
+    "/_app": []
+  },
+  "devFiles": [],
+  "polyfillFiles": [
+    "static/chunks/0cz1d0mv5g_q7.js"
+  ],
+  "lowPriorityFiles": [
+    "static/inN1u8cmZsEIXE35uX_d5/_buildManifest.js",
+    "static/inN1u8cmZsEIXE35uX_d5/_ssgManifest.js",
+    "static/inN1u8cmZsEIXE35uX_d5/_clientMiddlewareManifest.js"
+  ],
+  "rootMainFiles": [
+    "static/chunks/2wg7ut241blum.js",
+    "static/chunks/0jvbbueq6l_sd.js",
+    "static/chunks/3kndric6gux4l.js",
+    "static/chunks/0r1py9-srqer9.js",
+    "static/chunks/turbopack-2lihmh2pdnr2x.js"
+  ],
+  "rootMainFilesTree": {},
+  "pagesChunkGroupBootstrapParams": {
+    "/page": {
+      "otherChunks": [
+        "static/chunks/2wg7ut241blum.js",
+        "static/chunks/0jvbbueq6l_sd.js",
+        "static/chunks/3kndric6gux4l.js",
+        "static/chunks/0r1py9-srqer9.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/_not-found/page": {
+      "otherChunks": [
+        "static/chunks/2wg7ut241blum.js",
+        "static/chunks/0jvbbueq6l_sd.js",
+        "static/chunks/3kndric6gux4l.js",
+        "static/chunks/0r1py9-srqer9.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/_global-error/page": {
+      "otherChunks": [
+        "static/chunks/2wg7ut241blum.js",
+        "static/chunks/0jvbbueq6l_sd.js",
+        "static/chunks/3kndric6gux4l.js",
+        "static/chunks/0r1py9-srqer9.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/analysis/page": {
+      "otherChunks": [
+        "static/chunks/2wg7ut241blum.js",
+        "static/chunks/0jvbbueq6l_sd.js",
+        "static/chunks/3kndric6gux4l.js",
+        "static/chunks/0r1py9-srqer9.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/testing/page": {
+      "otherChunks": [
+        "static/chunks/2wg7ut241blum.js",
+        "static/chunks/0jvbbueq6l_sd.js",
+        "static/chunks/3kndric6gux4l.js",
+        "static/chunks/0r1py9-srqer9.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    }
+  },
+  "chunkLoadingGlobal": "TURBOPACK"
+}

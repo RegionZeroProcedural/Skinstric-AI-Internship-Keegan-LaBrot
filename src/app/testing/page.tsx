@@ -39,7 +39,7 @@ function TextReveal({ offset, children }: { offset: number; children: ReactNode 
 
 function CameraTips({ captured = false, offset }: { captured?: boolean; offset: number }) {
     return (
-        <div className={`absolute bottom-[12%] inset-x-4 flex flex-col items-center gap-4 text-center text-[11px] tracking-tight ${captured ? "text-white" : "text-current"}`}>
+        <div className={`absolute bottom-[12%] max-sm:bottom-24 inset-x-4 flex flex-col items-center gap-4 text-center text-[11px] tracking-tight ${captured ? "text-white" : "text-current"}`}>
             <p><TextReveal offset={offset}>TO GET BETTER RESULTS MAKE SURE TO HAVE</TextReveal></p>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
                 {["NEUTRAL EXPRESSION", "FRONTAL POSE", "ADEQUATE LIGHTING"].map(tip => (
@@ -754,11 +754,11 @@ export default function TestingPage() {
     <>
     {(phase === 1 || (phase === 2 && !showCameraScreen)) && (
         <main
-            className="relative min-h-dvh w-full overflow-hidden font-roobert flex select-none"
+            className="relative testing min-h-dvh w-full overflow-hidden font-roobert flex select-none"
             aria-busy={isPreparing || isExiting}
             inert={isPreparing || isExiting}
         >
-            <div className="absolute left-8 top-20 text-[16px] font-semibold">
+            <div className="absolute left-8 max-lg:left-5 top-20 text-[16px] font-semibold">
                 <TextReveal offset={textOffset}>TO START ANALYSIS</TextReveal>
             </div>
             { phase === 1
@@ -771,7 +771,7 @@ export default function TestingPage() {
                 ].map(({ speed, opacity, scale }) => (
                     <DottedBorderBox
                         key={speed}
-                        className="col-start-1 row-start-1 size-[65dvh] pointer-events-none"
+                        className="col-start-1 row-start-1 size-[min(65dvh,75vw)] pointer-events-none"
                         spacing={8}
                         dotSize={2.5}
                         color="#000"
@@ -786,7 +786,7 @@ export default function TestingPage() {
             </div>
             <form
                 onSubmit={handleSubmit}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
+                className="max-lg:w-[90%] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
             >
                 <div className="text-gray-500 text-[20px]">
                     <TextReveal offset={textOffset}>
@@ -823,27 +823,16 @@ export default function TestingPage() {
                                     setLocation(e.target.value);
                                 }
                             }}
-                            className="
-                                w-full
-                                text-center
-                                placeholder-gray-900
-                                tracking-tighter
-                                font-normal
-                                text-[70px]
-                                outline-none
-                                caret-black
-                                bg-transparent
-                                select-text
-                            "
+                            className="w-full text-center placeholder-gray-900 tracking-tighter font-normal text-[70px] max-lg:text-[clamp(28px,8vw,60px)] outline-none caret-black bg-transparent select-text"
                         />
                     ) : (
-                        <span className="block text-[70px] tracking-tighter whitespace-nowrap">
+                        <span className="block text-[70px] max-lg:text-[clamp(28px,8vw,60px)] tracking-tighter whitespace-nowrap">
                             Thank you!
                         </span>
                     )}
                 </TextReveal>
 
-                <div className="h-px w-[30dvw] bg-black" />
+                <div className="h-px w-[30dvw] max-lg:w-5/6 bg-black" />
 
                 {error && (
                     <p role="alert" className="mt-4 text-sm text-red-500">
@@ -881,7 +870,7 @@ export default function TestingPage() {
         </>
         :
         <>
-            <div className="flex flex-row w-full px-40 max-md:px-6 max-sm:flex-col max-sm:justify-center">
+            <div className="image-options flex flex-row w-full px-40 max-md:px-6 max-sm:flex-col max-sm:justify-center">
                 <div className="relative z-10 grid place-items-center justify-between w-full max-sm:justify-center">
                     <div
                         className="relative col-start-1 row-start-1 z-10 size-[150px] cursor-pointer"
@@ -913,33 +902,12 @@ export default function TestingPage() {
 
                         {/* Diagonal connector */}
                         <div
-                            className="
-                                absolute
-                                left-[115px]
-                                top-[20px]
-                                w-[90px]
-                                h-px
-                                bg-[#1A1B1C]
-                                origin-left
-                                -rotate-45
-                                pointer-events-none
-                            "
+                            className="absolute max-lg:hidden left-[115px] top-[20px] w-[90px] h-px bg-[#1A1B1C] origin-left -rotate-45 pointer-events-none"
                         />
 
                         {/* Camera label */}
                         <div
-                            className="
-                                absolute
-                                left-[185px]
-                                top-[-85px]
-                                text-[14px]
-                                font-normal
-                                leading-6
-                                tracking-tight
-                                whitespace-nowrap
-                                text-[#1A1B1C]
-                                pointer-events-none
-                            "
+                            className="absolute option-caption left-[185px] top-[-85px] text-[14px] font-normal leading-6 tracking-tight whitespace-nowrap text-[#1A1B1C] pointer-events-none"
                         >
                             <TextReveal offset={textOffset}>
                                 ALLOW A.I. TO SCAN<br />
@@ -971,7 +939,7 @@ export default function TestingPage() {
                     ].map(({ speed, opacity, scale }) => (
                         <DottedBorderBox
                             key={speed}
-                            className="col-start-1 row-start-1 size-[65dvh] pointer-events-none"
+                            className="col-start-1 row-start-1 size-[min(65dvh,75vw)] pointer-events-none"
                             spacing={9}
                             dotSize={4.5}
                             color="#000"
@@ -1014,33 +982,12 @@ export default function TestingPage() {
 
                         {/* Diagonal connector */}
                         <div
-                            className="
-                                absolute
-                                left-[20px]
-                                bottom-[20px]
-                                w-[90px]
-                                h-px
-                                bg-[#1A1B1C]
-                                origin-left
-                                rotate-[135deg]
-                                pointer-events-none
-                            "
+                            className="absolute max-lg:hidden left-[20px] bottom-[20px] w-[90px] h-px bg-[#1A1B1C] origin-left rotate-[135deg] pointer-events-none"
                         />
 
                         {/* Gallery label */}
                         <div
-                            className="
-                                absolute
-                                right-[190px]
-                                bottom-[-75px]
-                                text-[14px]
-                                font-normal
-                                leading-6
-                                tracking-tight
-                                whitespace-nowrap
-                                text-[#1A1B1C]
-                                pointer-events-none
-                            "
+                            className="absolute option-caption right-[190px] bottom-[-75px] text-[14px] font-normal leading-6 tracking-tight whitespace-nowrap text-[#1A1B1C] pointer-events-none"
                         >
                             <TextReveal offset={textOffset}>
                                 ALLOW A.I. TO<br />
@@ -1055,7 +1002,7 @@ export default function TestingPage() {
                     ].map(({ speed, opacity, scale }) => (
                         <DottedBorderBox
                             key={speed}
-                            className="col-start-1 row-start-1 size-[65dvh] pointer-events-none"
+                            className="col-start-1 row-start-1 size-[min(65dvh,75vw)] pointer-events-none"
                             spacing={9}
                             dotSize={4.5}
                             color="#000"
@@ -1114,7 +1061,7 @@ export default function TestingPage() {
         {imageError && (
             <div
                 role="alert"
-                className="absolute bottom-20 left-1/2 -translate-x-1/2 text-sm text-red-500"
+                className="absolute max-lg:w-[90%] max-lg:text-center bottom-20 left-1/2 -translate-x-1/2 text-sm text-red-500"
             >
                 {imageError}
             </div>
@@ -1208,7 +1155,7 @@ export default function TestingPage() {
                                     onClick={handleCapture}
                                     data-camera-contrast=""
                                     style={cameraControlStyle}
-                                    className="absolute right-8 top-1/2 -translate-y-1/2 flex items-center gap-4 text-[12px] font-semibold cursor-pointer focus-visible:outline focus-visible:outline-offset-4"
+                                    className="absolute right-8 top-1/2 -translate-y-1/2 max-sm:inset-x-0 max-sm:top-auto max-sm:bottom-[30%] max-sm:translate-y-0 max-sm:mx-auto max-sm:w-fit max-sm:flex-col-reverse flex items-center gap-4 text-[12px] font-semibold cursor-pointer focus-visible:outline focus-visible:outline-offset-4"
                                 >
                                     <TextReveal offset={textOffset}>TAKE PICTURE</TextReveal>
                                     <span className="size-16 rounded-full border border-current grid place-items-center" style={{ backgroundColor: "color-mix(in srgb, currentColor 12%, transparent)" }} aria-hidden="true">

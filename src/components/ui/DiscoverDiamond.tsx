@@ -73,19 +73,16 @@ export default function DiscoverDiamond({
             )}
 
             <div
-                className={`
-                    absolute flex flex-row items-center select-none
-                    ${useDottedBorderBox
-                        ? "left-13 top-1/2 -translate-y-1/2"
-                        : "left-13 bottom-10"
-                    }
-                `}
+                className={`absolute flex flex-row items-center select-none ${useDottedBorderBox
+                        ? "left-13 max-lg:left-5 top-1/2 -translate-y-1/2"
+                        : "left-13 max-lg:left-5 bottom-10"
+                    }`}
                 style={{
                     transform: `translateX(${-push * 175}%)`,
                 }}
             >
                 <button
-                    className="relative flex flex-row items-center gap-5 discover--container cursor-pointer"
+                    className="relative flex flex-row items-center gap-5 max-lg:gap-3 max-lg:min-h-11 discover--container cursor-pointer"
                     onMouseEnter={() => setHovered("discover")}
                     onMouseLeave={() => setHovered(null)}
                     onFocus={() => setHovered("discover")}
@@ -102,13 +99,7 @@ export default function DiscoverDiamond({
                             }}
                         >
                             <div
-                                className="
-                                    w-0 h-0
-                                    border-t-[5px] border-t-transparent
-                                    border-b-[5px] border-b-transparent
-                                    border-r-[8px] border-r-black
-                                    -rotate-45
-                                "
+                                className="w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-r-[8px] border-r-black -rotate-45"
                                 style={{
                                     scale: 1 - y,
                                 }}
