@@ -33,11 +33,11 @@ const API_ENDPOINT = "https://us-central1-api-skinstric-ai.cloudfunctions.net/sk
 // A stationary mask clips the translated text without changing its layout.
 function TextReveal(t0) {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(6);
-    if ($[0] !== "894ff769799c0948f5fbcff466b4c6e8b54d4b079144e5cedb6cf1c3c8bdb53f") {
+    if ($[0] !== "02d32a61fd079576440785e80dba72507c7ca098a847548f3446a29be5272d7a") {
         for(let $i = 0; $i < 6; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "894ff769799c0948f5fbcff466b4c6e8b54d4b079144e5cedb6cf1c3c8bdb53f";
+        $[0] = "02d32a61fd079576440785e80dba72507c7ca098a847548f3446a29be5272d7a";
     }
     const { offset, children } = t0;
     const t1 = `translateY(${offset}%)`;
@@ -80,11 +80,11 @@ function TextReveal(t0) {
 _c = TextReveal;
 function CameraTips(t0) {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(11);
-    if ($[0] !== "894ff769799c0948f5fbcff466b4c6e8b54d4b079144e5cedb6cf1c3c8bdb53f") {
+    if ($[0] !== "02d32a61fd079576440785e80dba72507c7ca098a847548f3446a29be5272d7a") {
         for(let $i = 0; $i < 11; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "894ff769799c0948f5fbcff466b4c6e8b54d4b079144e5cedb6cf1c3c8bdb53f";
+        $[0] = "02d32a61fd079576440785e80dba72507c7ca098a847548f3446a29be5272d7a";
     }
     const { captured: t1, offset } = t0;
     const captured = t1 === undefined ? false : t1;
@@ -198,11 +198,11 @@ const cameraControlStyle = {
 function CameraDiamond(t0) {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(11);
-    if ($[0] !== "894ff769799c0948f5fbcff466b4c6e8b54d4b079144e5cedb6cf1c3c8bdb53f") {
+    if ($[0] !== "02d32a61fd079576440785e80dba72507c7ca098a847548f3446a29be5272d7a") {
         for(let $i = 0; $i < 11; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "894ff769799c0948f5fbcff466b4c6e8b54d4b079144e5cedb6cf1c3c8bdb53f";
+        $[0] = "02d32a61fd079576440785e80dba72507c7ca098a847548f3446a29be5272d7a";
     }
     const { direction, text, onClick, adaptiveContrast: t1 } = t0;
     const adaptiveContrast = t1 === undefined ? true : t1;
@@ -1888,7 +1888,7 @@ function TestingPage() {
         lineNumber: 773,
         columnNumber: 10
     }, this);
-}
+} /*create diff to merge*/ 
 _s1(TestingPage, "P/G0+TPBwJsEEILQcAe0GYzWn8Q=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$AnalysisContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAnalysis"],
