@@ -14,3 +14,7 @@
 {"timestamp":"00:54:12.974","source":"Server","level":"LOG","message":"✓ Compiled in 291ms"}
 {"timestamp":"01:06:31.668","source":"Server","level":"LOG","message":"✓ Compiled in 272ms"}
 {"timestamp":"01:14:28.073","source":"Server","level":"LOG","message":"✓ Compiled in 328ms"}
+{"timestamp":"01:18:48.245","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
+{"timestamp":"01:18:48.649","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
+{"timestamp":"01:18:48.836","source":"Server","level":"LOG","message":"✓ Compiled in 479ms"}
+{"timestamp":"01:18:49.252","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}

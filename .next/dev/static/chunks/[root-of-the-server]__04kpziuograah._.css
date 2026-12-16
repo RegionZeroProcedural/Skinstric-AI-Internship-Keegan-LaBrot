@@ -679,6 +679,10 @@
     z-index: 50;
   }
 
+  .z-\[100\] {
+    z-index: 100;
+  }
+
   .z-\[200\] {
     z-index: 200;
   }
@@ -1649,10 +1653,6 @@
 
     .max-lg\:left-5 {
       left: calc(var(--spacing) * 5);
-    }
-
-    .max-lg\:z-20 {
-      z-index: 20;
     }
 
     .max-lg\:z-\[100\] {

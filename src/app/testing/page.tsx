@@ -162,60 +162,7 @@ export default function TestingPage() {
         setTouchDebugLines(previous => [...previous.slice(-7), `${stamp} ${message}`]);
     }, []);
 
-    useEffect(() => {
-        const describeElement = (element: Element | null) => {
-            if (!element) return "none";
-            const button = element.closest("button");
-            const label = button?.textContent?.trim().replace(/\s+/g, " ");
-            return `${element.tagName.toLowerCase()}.${String(element.className || "")
-                .toString().split(/\s+/).filter(Boolean).slice(0, 2).join(".")}` +
-                (button ? ` button="${label}"` : " no-button");
-        };
 
-        const logPoint = (kind: string, x: number, y: number, target: EventTarget | null) => {
-            const eventElement = target instanceof Element ? target : null;
-            const pointElement = document.elementFromPoint(x, y);
-            const main = document.querySelector("main.testing");
-            addTouchDebug(
-                `${kind} x=${Math.round(x)} y=${Math.round(y)} ` +
-                `event:${describeElement(eventElement)} ` +
-                `hit:${describeElement(pointElement)} ` +
-                `inert=${main?.hasAttribute("inert") ?? "no-main"} ` +
-                `phase=${phase} stage=${stage} exiting=${isExiting} ` +
-                `submitting=${isSubmitting} preparing=${isPreparing}`
-            );
-        };
-
-        const onPointerDown = (event: PointerEvent) => {
-            logPoint(`pointerdown/${event.pointerType}`, event.clientX, event.clientY, event.target);
-        };
-        const onPointerUp = (event: PointerEvent) => {
-            logPoint(`pointerup/${event.pointerType}`, event.clientX, event.clientY, event.target);
-        };
-        const onTouchStart = (event: TouchEvent) => {
-            const touch = event.changedTouches[0];
-            if (touch) logPoint("touchstart", touch.clientX, touch.clientY, event.target);
-        };
-        const onClick = (event: MouseEvent) => {
-            logPoint(`click/detail-${event.detail}`, event.clientX, event.clientY, event.target);
-        };
-
-        document.addEventListener("pointerdown", onPointerDown, true);
-        document.addEventListener("pointerup", onPointerUp, true);
-        document.addEventListener("touchstart", onTouchStart, true);
-        document.addEventListener("click", onClick, true);
-
-        return () => {
-            document.removeEventListener("pointerdown", onPointerDown, true);
-            document.removeEventListener("pointerup", onPointerUp, true);
-            document.removeEventListener("touchstart", onTouchStart, true);
-            document.removeEventListener("click", onClick, true);
-        };
-    }, [phase, stage, isExiting, isSubmitting, isPreparing, addTouchDebug]);
-
-    useEffect(() => {
-        addTouchDebug(`RENDER phase=${phase} stage=${stage}`);
-    }, [phase, stage, addTouchDebug]);
 
     const runAfterTextExit = useCallback((
         action: () => void,
@@ -418,6 +365,61 @@ export default function TestingPage() {
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState("");
+
+    useEffect(() => {
+        const describeElement = (element: Element | null) => {
+            if (!element) return "none";
+            const button = element.closest("button");
+            const label = button?.textContent?.trim().replace(/\s+/g, " ");
+            return `${element.tagName.toLowerCase()}.${String(element.className || "")
+                .toString().split(/\s+/).filter(Boolean).slice(0, 2).join(".")}` +
+                (button ? ` button="${label}"` : " no-button");
+        };
+
+        const logPoint = (kind: string, x: number, y: number, target: EventTarget | null) => {
+            const eventElement = target instanceof Element ? target : null;
+            const pointElement = document.elementFromPoint(x, y);
+            const main = document.querySelector("main.testing");
+            addTouchDebug(
+                `${kind} x=${Math.round(x)} y=${Math.round(y)} ` +
+                `event:${describeElement(eventElement)} ` +
+                `hit:${describeElement(pointElement)} ` +
+                `inert=${main?.hasAttribute("inert") ?? "no-main"} ` +
+                `phase=${phase} stage=${stage} exiting=${isExiting} ` +
+                `submitting=${isSubmitting} preparing=${isPreparing}`
+            );
+        };
+
+        const onPointerDown = (event: PointerEvent) => {
+            logPoint(`pointerdown/${event.pointerType}`, event.clientX, event.clientY, event.target);
+        };
+        const onPointerUp = (event: PointerEvent) => {
+            logPoint(`pointerup/${event.pointerType}`, event.clientX, event.clientY, event.target);
+        };
+        const onTouchStart = (event: TouchEvent) => {
+            const touch = event.changedTouches[0];
+            if (touch) logPoint("touchstart", touch.clientX, touch.clientY, event.target);
+        };
+        const onClick = (event: MouseEvent) => {
+            logPoint(`click/detail-${event.detail}`, event.clientX, event.clientY, event.target);
+        };
+
+        document.addEventListener("pointerdown", onPointerDown, true);
+        document.addEventListener("pointerup", onPointerUp, true);
+        document.addEventListener("touchstart", onTouchStart, true);
+        document.addEventListener("click", onClick, true);
+
+        return () => {
+            document.removeEventListener("pointerdown", onPointerDown, true);
+            document.removeEventListener("pointerup", onPointerUp, true);
+            document.removeEventListener("touchstart", onTouchStart, true);
+            document.removeEventListener("click", onClick, true);
+        };
+    }, [phase, stage, isExiting, isSubmitting, isPreparing, addTouchDebug]);
+
+    useEffect(() => {
+        addTouchDebug(`RENDER phase=${phase} stage=${stage}`);
+    }, [phase, stage, addTouchDebug]);
 
     const degrees = useAnimationController({
         type: "continuous",
@@ -1163,7 +1165,7 @@ export default function TestingPage() {
         aria-live="polite"
         className="fixed left-2 right-2 top-2 z-[99999] max-h-44 overflow-hidden whitespace-pre-wrap break-words rounded bg-black/90 p-2 text-[9px] leading-3 text-white shadow-xl pointer-events-none"
     >
-        {touchDebugLines.join("\\n") || "Touch diagnostics: waiting for events..."}
+        {touchDebugLines.join("\n") || "Touch diagnostics: waiting for events..."}
     </pre>
 
     {/* The setup, live preview, and captured image are full-screen views. */}

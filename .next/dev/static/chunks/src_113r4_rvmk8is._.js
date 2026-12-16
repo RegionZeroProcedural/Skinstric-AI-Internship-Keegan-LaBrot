@@ -33,11 +33,11 @@ const API_ENDPOINT = "https://us-central1-api-skinstric-ai.cloudfunctions.net/sk
 // A stationary mask clips the translated text without changing its layout.
 function TextReveal(t0) {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(6);
-    if ($[0] !== "dac8a8b9bfe04f46a9358f9617cdf1d21d151805f5d709e530c6abefae4758fd") {
+    if ($[0] !== "6a3070ac46a4ead2baf7dc154393003855e46a8931908d8ca269417f8b8b38a5") {
         for(let $i = 0; $i < 6; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "dac8a8b9bfe04f46a9358f9617cdf1d21d151805f5d709e530c6abefae4758fd";
+        $[0] = "6a3070ac46a4ead2baf7dc154393003855e46a8931908d8ca269417f8b8b38a5";
     }
     const { offset, children } = t0;
     const t1 = `translateY(${offset}%)`;
@@ -80,11 +80,11 @@ function TextReveal(t0) {
 _c = TextReveal;
 function CameraTips(t0) {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(11);
-    if ($[0] !== "dac8a8b9bfe04f46a9358f9617cdf1d21d151805f5d709e530c6abefae4758fd") {
+    if ($[0] !== "6a3070ac46a4ead2baf7dc154393003855e46a8931908d8ca269417f8b8b38a5") {
         for(let $i = 0; $i < 11; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "dac8a8b9bfe04f46a9358f9617cdf1d21d151805f5d709e530c6abefae4758fd";
+        $[0] = "6a3070ac46a4ead2baf7dc154393003855e46a8931908d8ca269417f8b8b38a5";
     }
     const { captured: t1, offset } = t0;
     const captured = t1 === undefined ? false : t1;
@@ -198,11 +198,11 @@ const cameraControlStyle = {
 function CameraDiamond(t0) {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(11);
-    if ($[0] !== "dac8a8b9bfe04f46a9358f9617cdf1d21d151805f5d709e530c6abefae4758fd") {
+    if ($[0] !== "6a3070ac46a4ead2baf7dc154393003855e46a8931908d8ca269417f8b8b38a5") {
         for(let $i = 0; $i < 11; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "dac8a8b9bfe04f46a9358f9617cdf1d21d151805f5d709e530c6abefae4758fd";
+        $[0] = "6a3070ac46a4ead2baf7dc154393003855e46a8931908d8ca269417f8b8b38a5";
     }
     const { direction, text, onClick, adaptiveContrast: t1 } = t0;
     const adaptiveContrast = t1 === undefined ? true : t1;
@@ -327,75 +327,6 @@ function TestingPage() {
             }["TestingPage.useCallback[addTouchDebug]"]);
         }
     }["TestingPage.useCallback[addTouchDebug]"], []);
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
-        "TestingPage.useEffect": ()=>{
-            const describeElement = {
-                "TestingPage.useEffect.describeElement": (element)=>{
-                    if (!element) return "none";
-                    const button = element.closest("button");
-                    const label = button?.textContent?.trim().replace(/\s+/g, " ");
-                    return `${element.tagName.toLowerCase()}.${String(element.className || "").toString().split(/\s+/).filter(Boolean).slice(0, 2).join(".")}` + (button ? ` button="${label}"` : " no-button");
-                }
-            }["TestingPage.useEffect.describeElement"];
-            const logPoint = {
-                "TestingPage.useEffect.logPoint": (kind, x, y, target)=>{
-                    const eventElement = target instanceof Element ? target : null;
-                    const pointElement = document.elementFromPoint(x, y);
-                    const main = document.querySelector("main.testing");
-                    addTouchDebug(`${kind} x=${Math.round(x)} y=${Math.round(y)} ` + `event:${describeElement(eventElement)} ` + `hit:${describeElement(pointElement)} ` + `inert=${main?.hasAttribute("inert") ?? "no-main"} ` + `phase=${phase} stage=${stage} exiting=${isExiting} ` + `submitting=${isSubmitting} preparing=${isPreparing}`);
-                }
-            }["TestingPage.useEffect.logPoint"];
-            const onPointerDown = {
-                "TestingPage.useEffect.onPointerDown": (event)=>{
-                    logPoint(`pointerdown/${event.pointerType}`, event.clientX, event.clientY, event.target);
-                }
-            }["TestingPage.useEffect.onPointerDown"];
-            const onPointerUp = {
-                "TestingPage.useEffect.onPointerUp": (event_0)=>{
-                    logPoint(`pointerup/${event_0.pointerType}`, event_0.clientX, event_0.clientY, event_0.target);
-                }
-            }["TestingPage.useEffect.onPointerUp"];
-            const onTouchStart = {
-                "TestingPage.useEffect.onTouchStart": (event_1)=>{
-                    const touch = event_1.changedTouches[0];
-                    if (touch) logPoint("touchstart", touch.clientX, touch.clientY, event_1.target);
-                }
-            }["TestingPage.useEffect.onTouchStart"];
-            const onClick = {
-                "TestingPage.useEffect.onClick": (event_2)=>{
-                    logPoint(`click/detail-${event_2.detail}`, event_2.clientX, event_2.clientY, event_2.target);
-                }
-            }["TestingPage.useEffect.onClick"];
-            document.addEventListener("pointerdown", onPointerDown, true);
-            document.addEventListener("pointerup", onPointerUp, true);
-            document.addEventListener("touchstart", onTouchStart, true);
-            document.addEventListener("click", onClick, true);
-            return ({
-                "TestingPage.useEffect": ()=>{
-                    document.removeEventListener("pointerdown", onPointerDown, true);
-                    document.removeEventListener("pointerup", onPointerUp, true);
-                    document.removeEventListener("touchstart", onTouchStart, true);
-                    document.removeEventListener("click", onClick, true);
-                }
-            })["TestingPage.useEffect"];
-        }
-    }["TestingPage.useEffect"], [
-        phase,
-        stage,
-        isExiting,
-        isSubmitting,
-        isPreparing,
-        addTouchDebug
-    ]);
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
-        "TestingPage.useEffect": ()=>{
-            addTouchDebug(`RENDER phase=${phase} stage=${stage}`);
-        }
-    }["TestingPage.useEffect"], [
-        phase,
-        stage,
-        addTouchDebug
-    ]);
     const runAfterTextExit = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "TestingPage.useCallback[runAfterTextExit]": (action, leavePage = false, _finishEntrance = false)=>{
             if (pendingExitRef.current || leavingPageRef.current) return false;
@@ -541,9 +472,9 @@ function TestingPage() {
                             const bottom = Math.min(height, Math.ceil((rect.bottom - bounds.top + 12) * scaleY));
                             let total = 0;
                             let count = 0;
-                            for(let y_0 = top; y_0 < bottom; y_0++){
-                                for(let x_0 = left; x_0 < right; x_0++){
-                                    const i = (y_0 * width + x_0) * 4;
+                            for(let y = top; y < bottom; y++){
+                                for(let x = left; x < right; x++){
+                                    const i = (y * width + x) * 4;
                                     total += 0.2126 * linear[pixels[i]] + 0.7152 * linear[pixels[i + 1]] + 0.0722 * linear[pixels[i + 2]];
                                     count++;
                                 }
@@ -589,6 +520,75 @@ function TestingPage() {
     const [stage, setStage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("name");
     const [isSubmitting, setIsSubmitting] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [error, setError] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "TestingPage.useEffect": ()=>{
+            const describeElement = {
+                "TestingPage.useEffect.describeElement": (element)=>{
+                    if (!element) return "none";
+                    const button = element.closest("button");
+                    const label = button?.textContent?.trim().replace(/\s+/g, " ");
+                    return `${element.tagName.toLowerCase()}.${String(element.className || "").toString().split(/\s+/).filter(Boolean).slice(0, 2).join(".")}` + (button ? ` button="${label}"` : " no-button");
+                }
+            }["TestingPage.useEffect.describeElement"];
+            const logPoint = {
+                "TestingPage.useEffect.logPoint": (kind, x_0, y_0, target)=>{
+                    const eventElement = target instanceof Element ? target : null;
+                    const pointElement = document.elementFromPoint(x_0, y_0);
+                    const main = document.querySelector("main.testing");
+                    addTouchDebug(`${kind} x=${Math.round(x_0)} y=${Math.round(y_0)} ` + `event:${describeElement(eventElement)} ` + `hit:${describeElement(pointElement)} ` + `inert=${main?.hasAttribute("inert") ?? "no-main"} ` + `phase=${phase} stage=${stage} exiting=${isExiting} ` + `submitting=${isSubmitting} preparing=${isPreparing}`);
+                }
+            }["TestingPage.useEffect.logPoint"];
+            const onPointerDown = {
+                "TestingPage.useEffect.onPointerDown": (event)=>{
+                    logPoint(`pointerdown/${event.pointerType}`, event.clientX, event.clientY, event.target);
+                }
+            }["TestingPage.useEffect.onPointerDown"];
+            const onPointerUp = {
+                "TestingPage.useEffect.onPointerUp": (event_0)=>{
+                    logPoint(`pointerup/${event_0.pointerType}`, event_0.clientX, event_0.clientY, event_0.target);
+                }
+            }["TestingPage.useEffect.onPointerUp"];
+            const onTouchStart = {
+                "TestingPage.useEffect.onTouchStart": (event_1)=>{
+                    const touch = event_1.changedTouches[0];
+                    if (touch) logPoint("touchstart", touch.clientX, touch.clientY, event_1.target);
+                }
+            }["TestingPage.useEffect.onTouchStart"];
+            const onClick = {
+                "TestingPage.useEffect.onClick": (event_2)=>{
+                    logPoint(`click/detail-${event_2.detail}`, event_2.clientX, event_2.clientY, event_2.target);
+                }
+            }["TestingPage.useEffect.onClick"];
+            document.addEventListener("pointerdown", onPointerDown, true);
+            document.addEventListener("pointerup", onPointerUp, true);
+            document.addEventListener("touchstart", onTouchStart, true);
+            document.addEventListener("click", onClick, true);
+            return ({
+                "TestingPage.useEffect": ()=>{
+                    document.removeEventListener("pointerdown", onPointerDown, true);
+                    document.removeEventListener("pointerup", onPointerUp, true);
+                    document.removeEventListener("touchstart", onTouchStart, true);
+                    document.removeEventListener("click", onClick, true);
+                }
+            })["TestingPage.useEffect"];
+        }
+    }["TestingPage.useEffect"], [
+        phase,
+        stage,
+        isExiting,
+        isSubmitting,
+        isPreparing,
+        addTouchDebug
+    ]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "TestingPage.useEffect": ()=>{
+            addTouchDebug(`RENDER phase=${phase} stage=${stage}`);
+        }
+    }["TestingPage.useEffect"], [
+        phase,
+        stage,
+        addTouchDebug
+    ]);
     const degrees = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"])({
         type: "continuous",
         speed: isPreparing || cameraStage === "loading" ? 8 : 2 // Degrees per second
@@ -1520,7 +1520,7 @@ function TestingPage() {
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("pre", {
                 "aria-live": "polite",
                 className: "fixed left-2 right-2 top-2 z-[99999] max-h-44 overflow-hidden whitespace-pre-wrap break-words rounded bg-black/90 p-2 text-[9px] leading-3 text-white shadow-xl pointer-events-none",
-                children: touchDebugLines.join("\\n") || "Touch diagnostics: waiting for events..."
+                children: touchDebugLines.join("\n") || "Touch diagnostics: waiting for events..."
             }, void 0, false, {
                 fileName: "[project]/src/app/testing/page.tsx",
                 lineNumber: 986,
@@ -1957,7 +1957,7 @@ function TestingPage() {
         columnNumber: 10
     }, this);
 }
-_s1(TestingPage, "qBLfldMgi/DQRrslen19rHyyH5s=", false, function() {
+_s1(TestingPage, "4Mxu4Lm/bPIJ2KOV2Zhz2pWYe0o=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$AnalysisContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAnalysis"],
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useTransition"],
