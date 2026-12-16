@@ -13,6 +13,7 @@ import {
     useTransition,
     type FormEvent,
     type ChangeEvent,
+    type ReactNode,
 } from "react";
 import DottedBorderBox from "@/components/ui/DottedBorderBox";
 import useAnimationController from "@/lib/animation controller/AnimationController";
@@ -25,15 +26,26 @@ const API_ENDPOINT =
 type InputStage = "name" | "location" | "complete";
 type CameraStage = "idle" | "permission" | "loading" | "live" | "captured";
 
-function CameraTips({ captured = false }: { captured?: boolean }) {
+// A stationary mask clips the translated text without changing its layout.
+function TextReveal({ offset, children }: { offset: number; children: ReactNode }) {
+    return (
+        <span className="block overflow-hidden">
+            <span className="block" style={{ transform: `translateY(${offset}%)` }}>
+                {children}
+            </span>
+        </span>
+    );
+}
+
+function CameraTips({ captured = false, offset }: { captured?: boolean; offset: number }) {
     return (
         <div className={`absolute bottom-[12%] inset-x-4 flex flex-col items-center gap-4 text-center text-[11px] tracking-tight ${captured ? "text-white" : "text-current"}`}>
-            <p>TO GET BETTER RESULTS MAKE SURE TO HAVE</p>
+            <p><TextReveal offset={offset}>TO GET BETTER RESULTS MAKE SURE TO HAVE</TextReveal></p>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
                 {["NEUTRAL EXPRESSION", "FRONTAL POSE", "ADEQUATE LIGHTING"].map(tip => (
                     <span key={tip} className="flex items-center gap-2">
                         <span aria-hidden="true" className={`size-[6px] rotate-45 border border-current ${captured ? "bg-current" : ""}`} />
-                        {tip}
+                        <TextReveal offset={offset}>{tip}</TextReveal>
                     </span>
                 ))}
             </div>
@@ -111,15 +123,90 @@ export default function TestingPage() {
     const [phase, setPhase] = useState<number>(1);
     const isPreparing = phase === 3 || isAnalyzing || isNavigating;
     const analysisRequestRef = useRef<AbortController | null>(null);
+
+    // The same normalized reveal drives every text mask on this page.
+    // Only one transition may be pending, including rapid double clicks.
+    const [textVisible, setTextVisible] = useState(false);
+    const [isExiting, setIsExiting] = useState(false);
+    const pendingExitRef = useRef<{
+        action: () => void;
+        leavePage: boolean;
+        finishEntrance: boolean;
+    } | null>(null);
+    const leavingPageRef = useRef(false);
+
+    const [routeAnim] = useAnimationController({
+        type: "easeOut",
+        reverseType: "easeIn",
+        duration: 800,
+        reverse: !textVisible,
+        endCoords: [1],
+        strength: 5,
+    });
+    const textOffset = (1 - Math.min(1, Math.max(0, routeAnim))) * 110;
+
+    const runAfterTextExit = useCallback((
+        action: () => void,
+        leavePage = false,
+        finishEntrance = false,
+    ) => {
+        if (pendingExitRef.current || leavingPageRef.current) return false;
+        pendingExitRef.current = { action, leavePage, finishEntrance };
+        setIsExiting(true);
+        if (!finishEntrance) setTextVisible(false);
+        return true;
+    }, []);
+
+    // Camera failures must be able to interrupt a pending visual transition.
+    const cancelTextExit = useCallback(() => {
+        pendingExitRef.current = null;
+        setIsExiting(false);
+        setTextVisible(true);
+    }, []);
+
+    useEffect(() => {
+        const frame = requestAnimationFrame(() => {
+            if (!pendingExitRef.current && !leavingPageRef.current) setTextVisible(true);
+        });
+        return () => cancelAnimationFrame(frame);
+    }, []);
+
+    useEffect(() => {
+        const pending = pendingExitRef.current;
+        if (!pending) return;
+        if (textVisible) {
+            // Fast API/camera responses may arrive before the loading label
+            // has appeared. Let its entrance finish before reversing it.
+            if (pending.finishEntrance && routeAnim >= 0.999) {
+                setTextVisible(false);
+            }
+            return;
+        }
+        if (routeAnim > 0.001) return;
+
+        pendingExitRef.current = null;
+        if (pending.leavePage) {
+            leavingPageRef.current = true;
+            // Keep the outgoing text hidden until the route actually unmounts.
+        } else {
+            // React batches the next screen and the new entrance together.
+            setIsExiting(false);
+            setTextVisible(true);
+        }
+        pending.action();
+    }, [routeAnim, textVisible, isExiting]);
     
     const [imageDataUrl, setImageDataUrl] = useState<string | null>(null);
     const [imageError, setImageError] = useState("");
 
     const [cameraStage, setCameraStage] = useState<CameraStage>("idle");
     const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
+    // Freeze the captured frame while the live-screen labels exit.
+    const [capturePending, setCapturePending] = useState(false);
     const cameraOpen = cameraStage !== "idle";
     const showCameraScreen = cameraStage === "loading" || cameraStage === "live" || cameraStage === "captured";
 
+    const hasVideo = phase === 2 && showCameraScreen && cameraStage !== "captured";
     const fileInputRef = useRef<HTMLInputElement>(null);
     const videoRef = useRef<HTMLVideoElement>(null);
     const cameraScreenRef = useRef<HTMLElement>(null);
@@ -149,8 +236,8 @@ export default function TestingPage() {
 
         function sampleContrast() {
             if (!screen || !context) return;
-            const video = cameraStage === "live" ? videoRef.current : null;
-            const photo = cameraStage === "captured"
+            const video = cameraStage === "live" && !capturePending ? videoRef.current : null;
+            const photo = cameraStage === "captured" || capturePending
                 ? screen.querySelector<HTMLImageElement>("[data-camera-photo]")
                 : null;
             const source = video ?? photo;
@@ -235,7 +322,7 @@ export default function TestingPage() {
         sampleContrast();
         const timer = window.setInterval(sampleContrast, 125);
         return () => window.clearInterval(timer);
-    }, [phase, cameraStage, imageDataUrl]);
+    }, [phase, cameraStage, imageDataUrl, capturePending]);
 
     // Extract the raw Base64 string without the data URL prefix.
     const imageBase64 = imageDataUrl
@@ -305,6 +392,14 @@ export default function TestingPage() {
         strength: 4,
     });
 
+    function requestImageAnalysis() {
+        if (phase !== 2 || !imageBase64 || isPreparing || isExiting || analysisRequestRef.current) return;
+        if (cameraStage !== "idle" && cameraStage !== "captured") return;
+        // Stop any in-flight gallery read from changing the selected image.
+        galleryReadRef.current++;
+        runAfterTextExit(() => { void submitImage(); });
+    }
+
     async function submitImage() {
         if (phase !== 2 || !imageBase64 || isPreparing || analysisRequestRef.current) return;
         if (cameraStage !== "idle" && cameraStage !== "captured") return;
@@ -353,9 +448,9 @@ export default function TestingPage() {
             // The API returns simulated demographic scores.
             // Save them before starting navigation to the results route.
             setAnalysisData(result.data);
-            startNavigation(() => {
-                router.push("/analysis");
-            });
+            runAfterTextExit(() => {
+                startNavigation(() => router.push("/analysis"));
+            }, true, true);
 
         } catch (error) {
             if (request.signal.aborted) return;
@@ -364,7 +459,7 @@ export default function TestingPage() {
             setImageError(
                 "Unable to process your image. Please try again."
             );
-            setPhase(2); // Restore image selection so the user can retry.
+            runAfterTextExit(() => setPhase(2)); // Reveal the previous screen on failure.
         } finally {
             if (analysisRequestRef.current === request) {
                 analysisRequestRef.current = null;
@@ -377,7 +472,7 @@ export default function TestingPage() {
     }
 
     function handleGalleryClick() {
-        if (isPreparing || cameraStage !== "idle") return;
+        if (isPreparing || isExiting || cameraStage !== "idle") return;
         setImageError("");
         fileInputRef.current?.click();
     }
@@ -416,7 +511,7 @@ export default function TestingPage() {
 
     // Opening the custom permission prompt does not access the camera.
     function handleCameraClick() {
-        if (isPreparing || cameraStage !== "idle") return;
+        if (isPreparing || isExiting || cameraStage !== "idle") return;
         galleryReadRef.current++;
         setImageError("");
         setGalleryHovered(false);
@@ -435,15 +530,29 @@ export default function TestingPage() {
 
     const closeCamera = useCallback(() => {
         stopCamera();
+        cancelTextExit();
+        setCapturePending(false);
         setCameraStage("idle");
         setCameraHovered(false);
         setGalleryHovered(false);
-    }, [stopCamera]);
+    }, [stopCamera, cancelTextExit]);
+
+    function handleCameraBack() {
+        if (isExiting || pendingExitRef.current) return;
+        // Release camera hardware immediately, even while the labels exit.
+        stopCamera();
+        runAfterTextExit(() => {
+            setCapturePending(false);
+            setCameraStage("idle");
+            setCameraHovered(false);
+            setGalleryHovered(false);
+        });
+    }
 
     // Called only by the custom ALLOW button (or by RETAKE).
     // The browser still enforces its own permission requirement.
     async function startCamera() {
-        if (isPreparing || (cameraStage !== "permission" && cameraStage !== "captured")) return;
+        if (isPreparing || isExiting || pendingExitRef.current || (cameraStage !== "permission" && cameraStage !== "captured")) return;
         stopCamera();
         setImageError("");
         if (!navigator.mediaDevices?.getUserMedia) {
@@ -453,7 +562,12 @@ export default function TestingPage() {
         }
 
         const requestId = ++cameraRequestRef.current;
-        setCameraStage("loading");
+        // Request permission on the actual ALLOW click, not after a timer.
+        // The setup screen replaces the current screen when its text is hidden.
+        runAfterTextExit(() => {
+            if (cameraStage === "captured") setImageDataUrl(null);
+            setCameraStage("loading");
+        });
 
         try {
             const stream = await navigator.mediaDevices.getUserMedia({
@@ -505,7 +619,7 @@ export default function TestingPage() {
             video.removeEventListener("error", handleVideoFailure);
             if (video.srcObject === cameraStream) video.srcObject = null;
         };
-    }, [cameraStream, closeCamera]);
+    }, [cameraStream, closeCamera, hasVideo]);
 
     useEffect(() => {
         return () => {
@@ -520,7 +634,7 @@ export default function TestingPage() {
 
     function handleCapture() {
         const video = videoRef.current;
-        if (cameraStage !== "live" || !video || !video.videoWidth || !video.videoHeight) return;
+        if (cameraStage !== "live" || isExiting || pendingExitRef.current || !video || !video.videoWidth || !video.videoHeight) return;
 
         const canvas = document.createElement("canvas");
         canvas.width = video.videoWidth;
@@ -539,8 +653,12 @@ export default function TestingPage() {
             const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
             setImageDataUrl(dataUrl);
             setImageError("");
+            setCapturePending(true);
             stopCamera();
-            setCameraStage("captured");
+            runAfterTextExit(() => {
+                setCameraStage("captured");
+                setCapturePending(false);
+            });
         } catch (error) {
             console.error(error);
             setImageError("Unable to capture the image. Please try again.");
@@ -548,21 +666,25 @@ export default function TestingPage() {
     }
 
     function handleRetake() {
-        setImageDataUrl(null);
+        if (isExiting || pendingExitRef.current) return;
+        // Keep the previous photo visible until the setup screen replaces it.
         void startCamera();
     }
 
     function handleBack() {
+        if (isExiting || isSubmitting || isPreparing) return;
         if (phase === 1) {
-            router.push("/");
+            runAfterTextExit(() => router.push("/"), true);
             return;
         }
 
-        setPhase(previous => previous - 1);
+        galleryReadRef.current++;
+        runAfterTextExit(() => setPhase(previous => previous - 1));
     }
-    
+
     function handleNext() {
-        setPhase(previous => previous + 1);
+        if (isExiting || isSubmitting || stage !== "complete" || phase !== 1) return;
+        runAfterTextExit(() => setPhase(2));
     }
 
     async function submitData() {
@@ -591,14 +713,14 @@ export default function TestingPage() {
 
             console.log("API Response:", data);
 
-            setStage("complete");
-
-            // Navigate to your next page here if needed.
+            runAfterTextExit(() => {
+                setStage("complete");
+                setIsSubmitting(false);
+            });
 
         } catch (error) {
             console.error(error);
             setError("Unable to submit your information. Please try again.");
-        } finally {
             setIsSubmitting(false);
         }
     }
@@ -606,12 +728,12 @@ export default function TestingPage() {
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
-        if (isSubmitting || stage === "complete") return;
+        if (isSubmitting || isExiting || pendingExitRef.current || stage === "complete") return;
 
         if (stage === "name") {
             if (!name.trim()) return;
 
-            setStage("location");
+            runAfterTextExit(() => setStage("location"));
             return;
         }
 
@@ -633,11 +755,11 @@ export default function TestingPage() {
     {(phase === 1 || (phase === 2 && !showCameraScreen)) && (
         <main
             className="relative min-h-dvh w-full overflow-hidden font-roobert flex select-none"
-            aria-busy={isPreparing}
-            inert={isPreparing}
+            aria-busy={isPreparing || isExiting}
+            inert={isPreparing || isExiting}
         >
             <div className="absolute left-8 top-20 text-[16px] font-semibold">
-                TO START ANALYSIS
+                <TextReveal offset={textOffset}>TO START ANALYSIS</TextReveal>
             </div>
             { phase === 1
         ? <>
@@ -667,54 +789,59 @@ export default function TestingPage() {
                 className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
             >
                 <div className="text-gray-500 text-[20px]">
-                    {isSubmitting
-                        ? "PROCESSING"
-                        : stage === "complete"
-                            ? "SUCCESS"
-                            : "CLICK TO TYPE"}
+                    <TextReveal offset={textOffset}>
+                        {isSubmitting
+                            ? "PROCESSING"
+                            : stage === "complete"
+                                ? "SUCCESS"
+                                : "CLICK TO TYPE"}
+                    </TextReveal>
                 </div>
 
-                {stage !== "complete" ? (
-                    <input
-                        type="text"
-                        aria-label={
-                            stage === "name"
-                                ? "Your name"
-                                : "Your location"
-                        }
-                        placeholder={
-                            stage === "name"
-                                ? "Introduce Yourself"
-                                : "Where are you from?"
-                        }
-                        autoFocus
-                        disabled={isSubmitting}
-                        value={stage === "name" ? name : location}
-                        onChange={(e) => {
-                            if (stage === "name") {
-                                setName(e.target.value);
-                            } else {
-                                setLocation(e.target.value);
+                <TextReveal offset={textOffset}>
+                    {stage !== "complete" ? (
+                        <input
+                            key={stage}
+                            type="text"
+                            aria-label={
+                                stage === "name"
+                                    ? "Your name"
+                                    : "Your location"
                             }
-                        }}
-                        className="
-                            w-full
-                            text-center
-                            placeholder-gray-900
-                            tracking-tighter
-                            font-normal
-                            text-[70px]
-                            outline-none
-                            caret-black
-                            bg-transparent
-                            select-text
-                        "
-                    />
-                ) : (
-                    <div className="text-[70px] tracking-tighter whitespace-nowrap">
-                        Thank you!
-                    </div>
-                )}
+                            placeholder={
+                                stage === "name"
+                                    ? "Introduce Yourself"
+                                    : "Where are you from?"
+                            }
+                            autoFocus
+                            disabled={isSubmitting || isExiting}
+                            value={stage === "name" ? name : location}
+                            onChange={(e) => {
+                                if (stage === "name") {
+                                    setName(e.target.value);
+                                } else {
+                                    setLocation(e.target.value);
+                                }
+                            }}
+                            className="
+                                w-full
+                                text-center
+                                placeholder-gray-900
+                                tracking-tighter
+                                font-normal
+                                text-[70px]
+                                outline-none
+                                caret-black
+                                bg-transparent
+                                select-text
+                            "
+                        />
+                    ) : (
+                        <span className="block text-[70px] tracking-tighter whitespace-nowrap">
+                            Thank you!
+                        </span>
+                    )}
+                </TextReveal>
 
                 <div className="h-px w-[30dvw] bg-black" />
 
@@ -814,8 +941,10 @@ export default function TestingPage() {
                                 pointer-events-none
                             "
                         >
-                            ALLOW A.I. TO SCAN<br />
-                            YOUR FACE
+                            <TextReveal offset={textOffset}>
+                                ALLOW A.I. TO SCAN<br />
+                                YOUR FACE
+                            </TextReveal>
                         </div>
 
                         {/* In-app inquiry, before requesting browser permission. */}
@@ -826,7 +955,7 @@ export default function TestingPage() {
                                 className="absolute left-[calc(100%+24px)] top-1/2 -translate-y-1/2 z-30 w-[min(340px,45vw)] bg-[#292929] text-white cursor-default shadow-md max-sm:left-1/2 max-sm:top-[calc(100%+16px)] max-sm:translate-y-0 max-sm:w-[85vw] max-sm:-translate-x-1/2"
                             >
                                 <div id="camera-inquiry-title" className="min-h-[92px] px-4 py-4 text-[13px] font-semibold">
-                                    ALLOW A.I. TO ACCESS YOUR CAMERA
+                                    <TextReveal offset={textOffset}>ALLOW A.I. TO ACCESS YOUR CAMERA</TextReveal>
                                 </div>
                                 <div className="flex justify-end border-t border-white/40 text-[12px] font-medium">
                                     <button type="button" onClick={closeCamera} className="px-5 py-3 cursor-pointer hover:bg-white/10 focus-visible:outline">DENY</button>
@@ -913,8 +1042,10 @@ export default function TestingPage() {
                                 pointer-events-none
                             "
                         >
-                            ALLOW A.I. TO<br />
-                            ACCESS GALLERY
+                            <TextReveal offset={textOffset}>
+                                ALLOW A.I. TO<br />
+                                ACCESS GALLERY
+                            </TextReveal>
                         </div>
                     </div>
                     {[
@@ -939,6 +1070,20 @@ export default function TestingPage() {
                 </div>
             </div>
 
+            {!cameraOpen && (
+                <DiscoverDiamond
+                    hovered={hovered}
+                    setHovered={setHovered}
+                    useDottedBorderBox={false}
+                    text="BACK"
+                    color="#1A1B1C"
+                    onClick={() => {
+                        setHovered(null);
+                        handleBack();
+                    }}
+                />
+            )}
+
             {phase === 2 && imageBase64 && !isPreparing && !cameraOpen && (
                 <TestDiamond
                     hovered={hovered}
@@ -947,7 +1092,7 @@ export default function TestingPage() {
                     text="PROCEED"
                     onClick={() => {
                         setHovered(null);
-                        void submitImage();
+                        requestImageAnalysis();
                     }}
                 />
             )}
@@ -979,7 +1124,7 @@ export default function TestingPage() {
 
     {/* The setup, live preview, and captured image are full-screen views. */}
     {phase === 2 && showCameraScreen && (
-        <main ref={cameraScreenRef} className="fixed inset-0 z-[200] overflow-hidden bg-white font-roobert select-none">
+        <main ref={cameraScreenRef} className="fixed inset-0 z-[200] overflow-hidden bg-white font-roobert select-none" inert={isExiting} aria-busy={isExiting}>
             {/* Recolor the whole original button, preserving its geometry and alpha. */}
             <style>{`
                 [data-camera-diamond] button {
@@ -999,10 +1144,12 @@ export default function TestingPage() {
                     onPlaying={event => {
                         const video = event.currentTarget;
                         if (video.srcObject === streamRef.current && streamRef.current && video.videoWidth > 0) {
-                            setCameraStage(previous => previous === "loading" ? "live" : previous);
+                            if (cameraStage === "loading") {
+                                runAfterTextExit(() => setCameraStage("live"), false, true);
+                            }
                         }
                     }}
-                    className={`absolute inset-0 size-full object-cover -scale-x-100 ${cameraStage === "loading" ? "opacity-0" : ""}`}
+                    className={`absolute inset-0 size-full object-cover -scale-x-100 ${cameraStage === "loading" || capturePending ? "opacity-0" : ""}`}
                 />
             )}
 
@@ -1027,15 +1174,15 @@ export default function TestingPage() {
                         ))}
                         <div className="col-start-1 row-start-1 z-10 relative grid place-items-center">
                             <Image src={camera} width={120} height={120} alt="" className="size-[min(15dvh,120px)]" />
-                            <p className="absolute top-full mt-5 whitespace-nowrap text-[13px] font-medium">SETTING UP CAMERA ...</p>
+                            <p className="absolute top-full mt-5 whitespace-nowrap text-[13px] font-medium"><TextReveal offset={textOffset}>SETTING UP CAMERA ...</TextReveal></p>
                         </div>
-                        <CameraTips />
+                        <CameraTips offset={textOffset} />
                     </div>
-                    <CameraDiamond key="setup-back" text="BACK" direction="left" onClick={closeCamera} adaptiveContrast={false} />
+                    <CameraDiamond key="setup-back" text="BACK" direction="left" onClick={handleCameraBack} adaptiveContrast={false} />
                 </>
             ) : (
                 <>
-                    {cameraStage === "captured" && imageDataUrl && (
+                    {(cameraStage === "captured" || capturePending) && imageDataUrl && (
                         <Image
                             src={imageDataUrl}
                             alt="Your captured photo"
@@ -1050,8 +1197,8 @@ export default function TestingPage() {
                     <div className="absolute inset-0 pointer-events-none bg-linear-to-b from-black/25 via-transparent to-black/30" />
                     <div className="absolute inset-0 text-white [text-shadow:0_1px_5px_rgba(0,0,0,0.65)]">
                         <div className="absolute top-5 left-8 flex items-center gap-4 text-[12px] font-semibold">
-                            <span>SKINSTRIC</span>
-                            <span className="font-normal">[ {cameraStage === "captured" ? "ANALYSIS" : "INTRO"} ]</span>
+                            <TextReveal offset={textOffset}>SKINSTRIC</TextReveal>
+                            <span className="font-normal"><TextReveal offset={textOffset}>[ {cameraStage === "captured" ? "ANALYSIS" : "INTRO"} ]</TextReveal></span>
                         </div>
 
                         {cameraStage === "live" ? (
@@ -1063,7 +1210,7 @@ export default function TestingPage() {
                                     style={cameraControlStyle}
                                     className="absolute right-8 top-1/2 -translate-y-1/2 flex items-center gap-4 text-[12px] font-semibold cursor-pointer focus-visible:outline focus-visible:outline-offset-4"
                                 >
-                                    TAKE PICTURE
+                                    <TextReveal offset={textOffset}>TAKE PICTURE</TextReveal>
                                     <span className="size-16 rounded-full border border-current grid place-items-center" style={{ backgroundColor: "color-mix(in srgb, currentColor 12%, transparent)" }} aria-hidden="true">
                                         <span className="size-12 rounded-full border border-current grid place-items-center" style={{ backgroundColor: "color-mix(in srgb, currentColor 12%, transparent)" }}>
                                             <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -1073,18 +1220,18 @@ export default function TestingPage() {
                                         </span>
                                     </span>
                                 </button>
-                                <CameraDiamond key="live-back" text="BACK" direction="left" onClick={closeCamera} />
+                                <CameraDiamond key="live-back" text="BACK" direction="left" onClick={handleCameraBack} />
                             </>
                         ) : (
                             <>
-                                <p role="status" className="absolute top-[28%] inset-x-0 text-center text-[14px] font-semibold">GREAT SHOT!</p>
+                                <p role="status" className="absolute top-[28%] inset-x-0 text-center text-[14px] font-semibold"><TextReveal offset={textOffset}>GREAT SHOT!</TextReveal></p>
                                 <CameraDiamond key="captured-retake" text="RETAKE" direction="left" onClick={handleRetake} />
                                 {imageBase64 && !isPreparing && (
-                                    <CameraDiamond key="captured-proceed" text="PROCEED" direction="right" onClick={() => void submitImage()} />
+                                    <CameraDiamond key="captured-proceed" text="PROCEED" direction="right" onClick={requestImageAnalysis} />
                                 )}
                             </>
                         )}
-                        <CameraTips captured={cameraStage === "captured"} />
+                        <CameraTips captured={cameraStage === "captured"} offset={textOffset} />
                         {imageError && <p role="alert" className="absolute bottom-24 inset-x-4 text-center text-sm bg-black/70 rounded px-3 py-2 mx-auto w-fit">{imageError}</p>}
                     </div>
                 </>
@@ -1112,7 +1259,7 @@ export default function TestingPage() {
                 />
             ))}
             <div className="col-start-1 row-start-1 z-10 text-[14px] font-medium tracking-tight text-[#1A1B1C] whitespace-nowrap">
-                PREPARING YOUR ANALYSIS ...
+                <TextReveal offset={textOffset}>PREPARING YOUR ANALYSIS ...</TextReveal>
             </div>
         </main>
     )}
