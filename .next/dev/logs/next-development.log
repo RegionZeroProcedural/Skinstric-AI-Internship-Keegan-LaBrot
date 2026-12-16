@@ -1,20 +1,9 @@
-{"timestamp":"00:00:01.498","source":"Server","level":"LOG","message":"- Cache Components enabled"}
-{"timestamp":"00:00:01.498","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
-{"timestamp":"00:00:01.499","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:11.050","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:13.598","source":"Server","level":"WARN","message":"Route / is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev"}
-{"timestamp":"00:00:14.009","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:26.935","source":"Browser","level":"LOG","message":"API Response: {\"message\":\"Added l from l\",\"success\":true}"}
-{"timestamp":"00:05:39.526","source":"Server","level":"LOG","message":"✓ Compiled in 623ms"}
-{"timestamp":"00:34:18.586","source":"Server","level":"LOG","message":"✓ Compiled in 690ms"}
-{"timestamp":"00:37:12.963","source":"Server","level":"LOG","message":"✓ Compiled in 290ms"}
-{"timestamp":"00:51:56.833","source":"Server","level":"LOG","message":"✓ Compiled in 128ms"}
-{"timestamp":"00:52:04.698","source":"Server","level":"LOG","message":"✓ Compiled in 110ms"}
-{"timestamp":"00:52:19.887","source":"Server","level":"LOG","message":"✓ Compiled in 223ms"}
-{"timestamp":"00:54:12.974","source":"Server","level":"LOG","message":"✓ Compiled in 291ms"}
-{"timestamp":"01:06:31.668","source":"Server","level":"LOG","message":"✓ Compiled in 272ms"}
-{"timestamp":"01:14:28.073","source":"Server","level":"LOG","message":"✓ Compiled in 328ms"}
-{"timestamp":"01:18:48.245","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
-{"timestamp":"01:18:48.649","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
-{"timestamp":"01:18:48.836","source":"Server","level":"LOG","message":"✓ Compiled in 479ms"}
-{"timestamp":"01:18:49.252","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:01.539","source":"Server","level":"LOG","message":"- Cache Components enabled"}
+{"timestamp":"00:00:01.539","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
+{"timestamp":"00:00:01.539","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:13.193","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:19.423","source":"Browser","level":"LOG","message":"API Response: {\"message\":\"Added ll from l\",\"success\":true}"}
+{"timestamp":"00:00:46.629","source":"Server","level":"LOG","message":"✓ Compiled in 318ms"}
+{"timestamp":"00:00:54.713","source":"Server","level":"LOG","message":"✓ Compiled in 354ms"}
+{"timestamp":"00:01:03.288","source":"Server","level":"LOG","message":"✓ Compiled in 194ms"}
+{"timestamp":"00:01:17.173","source":"Browser","level":"LOG","message":"API Response: {\"message\":\"Added u from u\",\"success\":true}"}

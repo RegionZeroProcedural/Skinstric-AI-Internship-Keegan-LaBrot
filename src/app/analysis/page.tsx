@@ -316,7 +316,7 @@ export default function AnalysisPage() {
                                     text="GET SUMMARY"
                                     onClick={() => {
                                         setHovered(null);
-                                        // Next analysis action
+                                        handleDemographics()
                                     }}
                                 />
                             )}
