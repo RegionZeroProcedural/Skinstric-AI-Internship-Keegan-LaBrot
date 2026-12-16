@@ -672,7 +672,12 @@ export default function TestingPage() {
     }
 
     function handleBack() {
-        if (isExiting || isSubmitting || isPreparing) return;
+        if (
+            isSubmitting ||
+            isPreparing ||
+            pendingExitRef.current ||
+            leavingPageRef.current
+        ) return;
         if (phase === 1) {
             runAfterTextExit(() => router.push("/"), true);
             return;
@@ -683,7 +688,14 @@ export default function TestingPage() {
     }
 
     function handleNext() {
-        if (isExiting || isSubmitting || stage !== "complete" || phase !== 1) return;
+        if (
+            isSubmitting ||
+            isPreparing ||
+            pendingExitRef.current ||
+            leavingPageRef.current ||
+            stage !== "complete" ||
+            phase !== 1
+        ) return;
         runAfterTextExit(() => setPhase(2));
     }
 
@@ -755,8 +767,8 @@ export default function TestingPage() {
     {(phase === 1 || (phase === 2 && !showCameraScreen)) && (
         <main
             className="relative testing min-h-dvh w-full overflow-hidden font-roobert flex select-none"
-            aria-busy={isPreparing || isExiting}
-            inert={isPreparing || isExiting}
+            aria-busy={isPreparing || pendingExitRef.current !== null || leavingPageRef.current}
+            inert={isPreparing || pendingExitRef.current !== null || leavingPageRef.current}
         >
             <div className="absolute left-8 max-lg:left-5 top-20 text-[16px] font-semibold">
                 <TextReveal offset={textOffset}>TO START ANALYSIS</TextReveal>
@@ -786,7 +798,9 @@ export default function TestingPage() {
             </div>
             <form
                 onSubmit={handleSubmit}
-                className="max-lg:w-[90%] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
+                className={`max-lg:w-[90%] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center ${
+                    stage === "complete" ? "pointer-events-none" : ""
+                }`}
             >
                 <div className="text-gray-500 text-[20px]">
                     <TextReveal offset={textOffset}>
@@ -1213,5 +1227,6 @@ export default function TestingPage() {
         </main>
     )}
     </>
+    /*merge conflicts diff*/
     );
 }
