@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/Bob%20Rozz/Documents/0000%20work/Skinstric%20Internship/skinstric-ai-internship/src/app/analysis/page.tsx"],"sourcesContent":["\"use client\";\n\nimport { useAnalysis } from \"@/context/AnalysisContext\";\nimport { useEffect } from \"react\";\nimport { useLayout } from \"@/context/LayoutContext\"\n\nexport default function AnalysisPage() {\n    const { analysisData } = useAnalysis();\n\n    const { setPageTitle } = useLayout();\n    \n    useEffect(() => {\n        setPageTitle(\"ANALYSIS\");\n    },[setPageTitle]);\n\n    return (\n        <main className=\"relative min-h-dvh w-full grid place-items-center font-roobert\">\n            {analysisData ? (\n                <div>\n                    \n                </div>\n            ) : (\n                <div>NO ANALYSIS DATA AVAILABLE</div>\n            )}\n        </main>\n    );\n}"],"names":["AnalysisPage","analysisData","setPageTitle","className"],"mappings":";;;;;AAEA;AACA;AACA;AAJA;;;;;AAMe,SAASA;IACpB,MAAM,EAAEC,YAAY,EAAE,GAAG,IAAA,iJAAW;IAEpC,MAAM,EAAEC,YAAY,EAAE,GAAG,IAAA,6IAAS;IAElC,IAAA,kNAAS,EAAC;QACNA,aAAa;IACjB,GAAE;QAACA;KAAa;IAEhB,qBACI,8OAAC;QAAKC,WAAU;kBACXF,6BACG,8OAAC;;;;iCAID,8OAAC;sBAAI;;;;;;;;;;;AAIrB"}}]
-}

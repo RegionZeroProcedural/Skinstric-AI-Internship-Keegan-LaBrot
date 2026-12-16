@@ -1,28 +1,14 @@
-{"timestamp":"00:00:01.362","source":"Server","level":"LOG","message":"- Cache Components enabled"}
-{"timestamp":"00:00:01.362","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
-{"timestamp":"00:00:01.363","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:03.348","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:08.697","source":"Browser","level":"LOG","message":"API Response: {\"message\":\"Added j from j\",\"success\":true}"}
-{"timestamp":"00:00:15.434","source":"Browser","level":"ERROR","message":"Uncaught ReferenceError: rightText is not defined\n    at DetailsPanel (file://C:/Users/Bob Rozz/Documents/0000 work/Skinstric Internship/skinstric-ai-internship/.next/dev/static/chunks/_0zx_q40dl1_5v._.js:1069:39)\n    at AnalysisPage (file://C:/Users/Bob Rozz/Documents/0000 work/Skinstric Internship/skinstric-ai-internship/.next/dev/static/chunks/_0zx_q40dl1_5v._.js:446:237)"}
-{"timestamp":"00:00:15.435","source":"Server","level":"ERROR","message":"[browser] \"\\u001b[31mUncaught ReferenceError: rightText is not defined\\u001b[39m\\n\\u001b[31m    at DetailsPanel (file://C:/Users/Bob Rozz/Documents/0000 work/Skinstric Internship/skinstric-ai-internship/.next/dev/static/chunks/_0zx_q40dl1_5v._.js:1069:39)\\n    at AnalysisPage (file://C:/Users/Bob Rozz/Documents/0000 work/Skinstric Internship/skinstric-ai-internship/.next/dev/static/chunks/_0zx_q40dl1_5v._.js:446:237)\\u001b[39m\""}
-{"timestamp":"00:02:46.361","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
-{"timestamp":"00:02:46.364","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
-{"timestamp":"00:02:46.438","source":"Server","level":"LOG","message":"✓ Compiled in 288ms"}
-{"timestamp":"00:02:46.595","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:02:53.102","source":"Browser","level":"LOG","message":"API Response: {\"message\":\"Added d from d\",\"success\":true}"}
-{"timestamp":"00:05:10.782","source":"Server","level":"LOG","message":"✓ Compiled in 67ms"}
-{"timestamp":"00:07:47.058","source":"Server","level":"LOG","message":"✓ Compiled in 292ms"}
-{"timestamp":"00:08:55.536","source":"Server","level":"LOG","message":"✓ Compiled in 115ms"}
-{"timestamp":"00:13:10.626","source":"Server","level":"WARN","message":"Route / is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev"}
-{"timestamp":"00:14:42.952","source":"Server","level":"LOG","message":"✓ Compiled in 153ms"}
-{"timestamp":"00:17:53.689","source":"Server","level":"ERROR","message":"⨯ ReferenceError: DemographicCard is not defined"}
-{"timestamp":"00:17:53.708","source":"Server","level":"LOG","message":"✓ Compiled in 69ms"}
-{"timestamp":"00:17:53.870","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:17:57.010","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
-{"timestamp":"00:17:57.023","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
-{"timestamp":"00:17:57.024","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload when ./src/components/ui/DemographicCard.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload"}
-{"timestamp":"00:17:57.024","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
-{"timestamp":"00:17:57.083","source":"Server","level":"LOG","message":"✓ Compiled in 82ms"}
-{"timestamp":"00:17:57.157","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:18:36.563","source":"Server","level":"LOG","message":"✓ Compiled in 218ms"}
-{"timestamp":"00:18:50.072","source":"Browser","level":"LOG","message":"API Response: {\"message\":\"Added k from k\",\"success\":true}"}
+{"timestamp":"00:00:01.768","source":"Server","level":"LOG","message":"- Cache Components enabled"}
+{"timestamp":"00:00:01.769","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
+{"timestamp":"00:00:01.769","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:01.773","source":"Server","level":"WARN","message":"⚠ Slow filesystem detected. The benchmark took 242ms. If \\\\?\\C:\\Users\\Bob Rozz\\Documents\\0000 work\\Skinstric Internship\\skinstric-ai-internship\\.next\\dev is a network drive, consider moving it to a local folder.\nSee more: https://nextjs.org/docs/app/guides/local-development"}
+{"timestamp":"00:00:06.747","source":"Server","level":"LOG","message":"○ Compiling / ..."}
+{"timestamp":"00:00:07.460","source":"Server","level":"WARN","message":"Route / is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev"}
+{"timestamp":"00:00:07.783","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:13.806","source":"Browser","level":"LOG","message":"API Response: {\"message\":\"Added l from l\",\"success\":true}"}
+{"timestamp":"00:03:21.958","source":"Server","level":"LOG","message":"✓ Compiled in 349ms"}
+{"timestamp":"00:03:35.587","source":"Server","level":"WARN","message":"Route /testing is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev"}
+{"timestamp":"00:03:35.996","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:03:38.452","source":"Browser","level":"LOG","message":"API Response: {\"message\":\"Added j from j\",\"success\":true}"}
+{"timestamp":"00:04:44.648","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:04:48.549","source":"Browser","level":"LOG","message":"API Response: {\"message\":\"Added f from f\",\"success\":true}"}
