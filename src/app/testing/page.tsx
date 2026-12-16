@@ -155,6 +155,15 @@ export default function TestingPage() {
     });
     const textOffset = (1 - Math.min(1, Math.max(0, routeAnim))) * 110;
 
+    // TEMPORARY TOUCH DIAGNOSTICS: records the actual DOM target and handler path.
+    const [touchDebugLines, setTouchDebugLines] = useState<string[]>([]);
+    const addTouchDebug = useCallback((message: string) => {
+        const stamp = new Date().toLocaleTimeString();
+        setTouchDebugLines(previous => [...previous.slice(-7), `${stamp} ${message}`]);
+    }, []);
+
+
+
     const runAfterTextExit = useCallback((
         action: () => void,
         leavePage = false,
@@ -356,6 +365,61 @@ export default function TestingPage() {
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState("");
+
+    useEffect(() => {
+        const describeElement = (element: Element | null) => {
+            if (!element) return "none";
+            const button = element.closest("button");
+            const label = button?.textContent?.trim().replace(/\s+/g, " ");
+            return `${element.tagName.toLowerCase()}.${String(element.className || "")
+                .toString().split(/\s+/).filter(Boolean).slice(0, 2).join(".")}` +
+                (button ? ` button="${label}"` : " no-button");
+        };
+
+        const logPoint = (kind: string, x: number, y: number, target: EventTarget | null) => {
+            const eventElement = target instanceof Element ? target : null;
+            const pointElement = document.elementFromPoint(x, y);
+            const main = document.querySelector("main.testing");
+            addTouchDebug(
+                `${kind} x=${Math.round(x)} y=${Math.round(y)} ` +
+                `event:${describeElement(eventElement)} ` +
+                `hit:${describeElement(pointElement)} ` +
+                `inert=${main?.hasAttribute("inert") ?? "no-main"} ` +
+                `phase=${phase} stage=${stage} exiting=${isExiting} ` +
+                `submitting=${isSubmitting} preparing=${isPreparing}`
+            );
+        };
+
+        const onPointerDown = (event: PointerEvent) => {
+            logPoint(`pointerdown/${event.pointerType}`, event.clientX, event.clientY, event.target);
+        };
+        const onPointerUp = (event: PointerEvent) => {
+            logPoint(`pointerup/${event.pointerType}`, event.clientX, event.clientY, event.target);
+        };
+        const onTouchStart = (event: TouchEvent) => {
+            const touch = event.changedTouches[0];
+            if (touch) logPoint("touchstart", touch.clientX, touch.clientY, event.target);
+        };
+        const onClick = (event: MouseEvent) => {
+            logPoint(`click/detail-${event.detail}`, event.clientX, event.clientY, event.target);
+        };
+
+        document.addEventListener("pointerdown", onPointerDown, true);
+        document.addEventListener("pointerup", onPointerUp, true);
+        document.addEventListener("touchstart", onTouchStart, true);
+        document.addEventListener("click", onClick, true);
+
+        return () => {
+            document.removeEventListener("pointerdown", onPointerDown, true);
+            document.removeEventListener("pointerup", onPointerUp, true);
+            document.removeEventListener("touchstart", onTouchStart, true);
+            document.removeEventListener("click", onClick, true);
+        };
+    }, [phase, stage, isExiting, isSubmitting, isPreparing, addTouchDebug]);
+
+    useEffect(() => {
+        addTouchDebug(`RENDER phase=${phase} stage=${stage}`);
+    }, [phase, stage, addTouchDebug]);
 
     const degrees = useAnimationController({
         type: "continuous",
@@ -692,8 +756,24 @@ export default function TestingPage() {
     }
 
     function handleNext() {
-        if (isExiting || isSubmitting || stage !== "complete" || phase !== 1) return;
-        runAfterTextExit(() => setPhase(2));
+        const blocked = [
+            isExiting && "isExiting",
+            isSubmitting && "isSubmitting",
+            stage !== "complete" && `stage=${stage}`,
+            phase !== 1 && `phase=${phase}`,
+        ].filter(Boolean);
+
+        if (blocked.length) {
+            addTouchDebug(`handleNext BLOCKED: ${blocked.join(", ")}`);
+            return;
+        }
+
+        addTouchDebug("handleNext PASSED guard");
+        const accepted = runAfterTextExit(() => {
+            addTouchDebug("phase 2 action executed");
+            setPhase(2);
+        });
+        addTouchDebug(`runAfterTextExit accepted=${accepted}`);
     }
 
     async function submitData() {
@@ -871,6 +951,7 @@ export default function TestingPage() {
                     text="PROCEED"
                     color = "#1A1B1C"
                     onClick={() => {
+                        addTouchDebug("PROCEED React onClick reached");
                         setHovered(null);
                         handleNext();
                     }}
@@ -1079,6 +1160,13 @@ export default function TestingPage() {
         )}
         </main>
     )}
+
+    <pre
+        aria-live="polite"
+        className="fixed left-2 right-2 top-2 z-[99999] max-h-44 overflow-hidden whitespace-pre-wrap break-words rounded bg-black/90 p-2 text-[9px] leading-3 text-white shadow-xl pointer-events-none"
+    >
+        {touchDebugLines.join("\n") || "Touch diagnostics: waiting for events..."}
+    </pre>
 
     {/* The setup, live preview, and captured image are full-screen views. */}
     {phase === 2 && showCameraScreen && (
