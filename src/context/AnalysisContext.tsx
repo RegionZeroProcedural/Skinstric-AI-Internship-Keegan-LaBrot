@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import {
     createContext,
     useContext,
@@ -25,6 +26,11 @@ interface AnalysisContextValue {
 const AnalysisContext = createContext<AnalysisContextValue | null>(null);
 
 export function AnalysisProvider({ children }: { children: ReactNode }) {
+    const pathname = usePathname();
+    return <AnalysisSession key={pathname === "/" ? "home" : "assessment"}>{children}</AnalysisSession>;
+}
+
+function AnalysisSession({ children }: { children: ReactNode }) {
     const [analysisData, setAnalysisData] = useState<AnalysisData | null>(null);
 
     const value = useMemo(() => ({

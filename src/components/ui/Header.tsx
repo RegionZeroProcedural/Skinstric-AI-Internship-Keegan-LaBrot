@@ -23,7 +23,7 @@ export default function Header() {
     const { pageTitle } = useLayout();
 
     return (
-        <header className="absolute top-0 left-0 z-50 font-roobert flex h-16 w-full items-center justify-between px-8">
+        <header className="absolute top-0 left-0 z-50 font-roobert flex h-16 w-full items-center justify-between px-8 max-lg:px-5">
 
             <div className="flex items-center gap-4 text-[14px] select-none">
 
@@ -56,16 +56,7 @@ export default function Header() {
                 onMouseLeave={() => setHovered(false)}
                 onMouseDown={() => setBorder(true)}
                 onMouseUp={() => setBorder(false)}
-                className="
-                    relative
-                    overflow-hidden
-                    tracking-tight
-                    text-[12px]
-                    w-26.75
-                    h-9
-                    cursor-pointer
-                    select-none
-                "
+                className="relative overflow-hidden tracking-tight text-[12px] w-26.75 h-9 cursor-pointer select-none"
                 style={{
                     backgroundColor: hovered ? "white" : "black",
                     transition: "all 0.3s ease-in-out",

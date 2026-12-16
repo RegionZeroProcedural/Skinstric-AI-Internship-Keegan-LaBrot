@@ -37,13 +37,7 @@ export default function DemographicCard({
 
     return (
         <div
-            className="
-                flex flex-col justify-between
-                w-[12dvw] h-[12dvh]
-                px-4 py-3 font-semibold
-                border-t-[1.5px] border-t-black
-                cursor-pointer
-            "
+            className="flex flex-col justify-between w-[12dvw] h-[12dvh] px-4 py-3 font-semibold border-t-[1.5px] border-t-black cursor-pointer"
             onMouseEnter={() => {setHovered(true)}}
             onMouseLeave={() => {setHovered(false)}}
             onClick={onClick}

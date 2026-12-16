@@ -58,12 +58,7 @@ function DetailsRow({
         <button
             type="button"
             aria-pressed={selected}
-            className="
-                flex flex-row justify-between
-                items-center px-4 py-3
-                text-[14px] cursor-pointer
-                w-full text-left
-            "
+            className="flex flex-row justify-between items-center px-4 py-3 text-[14px] cursor-pointer w-full text-left"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onClick={onClick}
@@ -75,12 +70,7 @@ function DetailsRow({
             <div className="flex items-center gap-3">
 
                 {/* Diamond indicator */}
-                <div className="
-                    size-[8px] rotate-45
-                    border border-current
-                    grid place-items-center
-                    shrink-0
-                ">
+                <div className="size-[8px] rotate-45 border border-current grid place-items-center shrink-0">
                     <div
                         className="size-[4px] bg-current"
                         style={{
@@ -114,12 +104,7 @@ export default function DetailsPanel({
     );
 
     return (
-        <div className="
-            w-[28dvw] h-[55dvh]
-            bg-gray-100
-            border-t-[1.5px] border-black
-            flex flex-col
-        ">
+        <div className="w-[28dvw] h-[55dvh] bg-gray-100 border-t-[1.5px] border-black flex flex-col">
             {/* Column headers */}
             <div className="flex justify-between px-4 py-3 text-[14px]">
                 <div>{category}</div>
