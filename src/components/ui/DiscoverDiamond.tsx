@@ -75,7 +75,7 @@ export default function DiscoverDiamond({
             <div
                 className={`absolute flex flex-row items-center select-none ${useDottedBorderBox
                         ? "left-13 max-lg:left-5 top-1/2 -translate-y-1/2"
-                        : "left-13 max-lg:left-5 bottom-10"
+                        : "left-13 max-lg:left-5 bottom-10 max-lg:z-20"
                     }`}
                 style={{
                     transform: `translateX(${-push * 175}%)`,
@@ -83,9 +83,13 @@ export default function DiscoverDiamond({
             >
                 <button
                     className="relative flex flex-row items-center gap-5 max-lg:gap-3 max-lg:min-h-11 discover--container cursor-pointer"
-                    onMouseEnter={() => setHovered("discover")}
-                    onMouseLeave={() => setHovered(null)}
-                    onFocus={() => setHovered("discover")}
+                    onPointerEnter={event => {
+                        if (event.pointerType === "mouse") setHovered("discover");
+                    }}
+                    onPointerLeave={() => setHovered(null)}
+                    onFocus={event => {
+                        if (event.currentTarget.matches(":focus-visible")) setHovered("discover");
+                    }}
                     onBlur={() => setHovered(null)}
                     onClick={onClick}
                     type="button"

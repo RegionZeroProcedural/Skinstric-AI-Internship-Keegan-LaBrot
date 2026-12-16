@@ -85,8 +85,20 @@
         font-size: .8rem;
         line-height: 1.25;
     }
+
+    /* Keep the phase-one dotted frame large enough to read on narrow screens. */
+    .testing-phase-frame {
+        width: min(90vw, 75dvh);
+        height: min(90vw, 75dvh);
+    }
+
+    /* The image-selection frames were previously reduced to only 26vw. */
+    .testing-option-frame {
+        width: min(55vw, 38dvh);
+        height: min(55vw, 38dvh);
+    }
+
     .image-options .size-\[150px\] { width: 6rem; height: 6rem; }
-    .image-options > div > .pointer-events-none { width: min(26vw, 26dvh); height: min(26vw, 26dvh); }
     .image-options [role="dialog"] {
         left: 50%; top: 50%; width: min(82vw, 20rem); translate: -50% -50%;
     }
@@ -114,5 +126,16 @@
 @media (max-width: 40rem) {
     .prediction-summary { grid-template-columns: minmax(0, 1fr); }
     .image-options { grid-template-columns: 1fr; gap: 4rem; padding-block: 8rem; }
-    .image-options > div > .pointer-events-none { width: 7rem; height: 7rem; }
+
+    /* Give the selection frames more breathing room around the camera/gallery icons. */
+    .testing-option-frame {
+        width: min(62vw, 42dvh);
+        height: min(62vw, 42dvh);
+    }
+
+    /* Slightly enlarge the phase-one frame again on phone-sized viewports. */
+    .testing-phase-frame {
+        width: min(96vw, 80dvh);
+        height: min(96vw, 80dvh);
+    }
 }
