@@ -26,11 +26,11 @@ var _s = __turbopack_context__.k.signature();
 function Home() {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(42);
-    if ($[0] !== "06691ee9aec23db4f9c0cd8d473a6eb1f1619c72effaa732b5679661597df8f6") {
+    if ($[0] !== "b26774b650de211facce0add4fe7ffed7882e1f82895dab794c274263bb32620") {
         for(let $i = 0; $i < 42; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "06691ee9aec23db4f9c0cd8d473a6eb1f1619c72effaa732b5679661597df8f6";
+        $[0] = "b26774b650de211facce0add4fe7ffed7882e1f82895dab794c274263bb32620";
     }
     const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"])();
     const [hovered, setHovered] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
@@ -204,6 +204,7 @@ function Home() {
         t17 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DiscoverDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             hovered: hovered,
             setHovered: setHovered,
+            text: "DISCOVER A.I.",
             onClick: _HomeDiscoverDiamondOnClick
         }, void 0, false, {
             fileName: "[project]/src/app/page.tsx",
@@ -300,6 +301,7 @@ function Home() {
         t26 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$TestDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             hovered: hovered,
             setHovered: handleHover,
+            text: "TAKE TEST",
             onClick: t25
         }, void 0, false, {
             fileName: "[project]/src/app/page.tsx",
@@ -408,14 +410,14 @@ var _s = __turbopack_context__.k.signature();
 ;
 function DiscoverDiamond(t0) {
     _s();
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(51);
-    if ($[0] !== "3fd741801e0559a2620751a7a4604a8581a147e2ef60176a5ab7ffdac577101d") {
-        for(let $i = 0; $i < 51; $i += 1){
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(53);
+    if ($[0] !== "d7946e6c8b1dac1a5a0d224d152abc449be853b05f6b10851e8de266e9c72ba6") {
+        for(let $i = 0; $i < 53; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "3fd741801e0559a2620751a7a4604a8581a147e2ef60176a5ab7ffdac577101d";
+        $[0] = "d7946e6c8b1dac1a5a0d224d152abc449be853b05f6b10851e8de266e9c72ba6";
     }
-    const { hovered, setHovered, onClick, useDottedBorderBox: t1 } = t0;
+    const { hovered, setHovered, onClick, useDottedBorderBox: t1, text } = t0;
     const useDottedBorderBox = t1 === undefined ? true : t1;
     const t2 = hovered !== "discover";
     let t3;
@@ -485,7 +487,7 @@ function DiscoverDiamond(t0) {
                     scale: 1
                 }, void 0, false, {
                     fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-                    lineNumber: 72,
+                    lineNumber: 73,
                     columnNumber: 8
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DottedBorderBox$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -500,7 +502,7 @@ function DiscoverDiamond(t0) {
                     }
                 }, void 0, false, {
                     fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-                    lineNumber: 72,
+                    lineNumber: 73,
                     columnNumber: 160
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DottedBorderBox$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -515,13 +517,13 @@ function DiscoverDiamond(t0) {
                     }
                 }, void 0, false, {
                     fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-                    lineNumber: 74,
+                    lineNumber: 75,
                     columnNumber: 12
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 70,
+            lineNumber: 71,
             columnNumber: 32
         }, this);
         $[7] = push;
@@ -595,7 +597,7 @@ function DiscoverDiamond(t0) {
             }
         }, void 0, false, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 141,
+            lineNumber: 142,
             columnNumber: 11
         }, this);
         $[20] = t18;
@@ -611,7 +613,7 @@ function DiscoverDiamond(t0) {
             children: t19
         }, void 0, false, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 151,
+            lineNumber: 152,
             columnNumber: 11
         }, this);
         $[22] = t17;
@@ -643,7 +645,7 @@ function DiscoverDiamond(t0) {
             style: t22
         }, void 0, false, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 171,
+            lineNumber: 172,
             columnNumber: 11
         }, this);
         $[27] = t21;
@@ -662,7 +664,7 @@ function DiscoverDiamond(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 180,
+            lineNumber: 181,
             columnNumber: 11
         }, this);
         $[30] = t20;
@@ -671,50 +673,37 @@ function DiscoverDiamond(t0) {
     } else {
         t24 = $[32];
     }
-    let t25;
-    if ($[33] !== useDottedBorderBox || $[34] !== x) {
-        t25 = useDottedBorderBox ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
-            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "text-gray-500 tracking-tight font-semibold text-[12.5px] pointer-events-none",
-                style: {
-                    transform: `translateX(${x * 30}px)`
-                },
-                children: "DISCOVER A.I."
-            }, void 0, false, {
-                fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-                lineNumber: 189,
-                columnNumber: 34
-            }, this)
-        }, void 0, false, {
-            fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 189,
-            columnNumber: 32
-        }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
-            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "text-gray-500 tracking-tight font-semibold text-[12.5px] pointer-events-none",
-                style: {
-                    transform: `translateX(${x * 30}px)`
-                },
-                children: "BACK"
-            }, void 0, false, {
-                fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-                lineNumber: 191,
-                columnNumber: 37
-            }, this)
-        }, void 0, false, {
-            fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 191,
-            columnNumber: 35
-        }, this);
-        $[33] = useDottedBorderBox;
-        $[34] = x;
-        $[35] = t25;
-    } else {
-        t25 = $[35];
-    }
+    const t25 = `translateX(${x * 30}px)`;
     let t26;
-    if ($[36] !== onClick || $[37] !== t12 || $[38] !== t13 || $[39] !== t14 || $[40] !== t15 || $[41] !== t24 || $[42] !== t25) {
-        t26 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+    if ($[33] !== t25) {
+        t26 = {
+            transform: t25
+        };
+        $[33] = t25;
+        $[34] = t26;
+    } else {
+        t26 = $[34];
+    }
+    let t27;
+    if ($[35] !== t26 || $[36] !== text) {
+        t27 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "text-gray-500 tracking-tight font-semibold text-[12.5px] pointer-events-none",
+            style: t26,
+            children: text
+        }, void 0, false, {
+            fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
+            lineNumber: 201,
+            columnNumber: 11
+        }, this);
+        $[35] = t26;
+        $[36] = text;
+        $[37] = t27;
+    } else {
+        t27 = $[37];
+    }
+    let t28;
+    if ($[38] !== onClick || $[39] !== t12 || $[40] !== t13 || $[41] !== t14 || $[42] !== t15 || $[43] !== t24 || $[44] !== t27) {
+        t28 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
             className: "relative flex flex-row items-center gap-5 discover--container cursor-pointer",
             onMouseEnter: t12,
             onMouseLeave: t13,
@@ -724,61 +713,61 @@ function DiscoverDiamond(t0) {
             type: "button",
             children: [
                 t24,
-                t25
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 202,
-            columnNumber: 11
-        }, this);
-        $[36] = onClick;
-        $[37] = t12;
-        $[38] = t13;
-        $[39] = t14;
-        $[40] = t15;
-        $[41] = t24;
-        $[42] = t25;
-        $[43] = t26;
-    } else {
-        t26 = $[43];
-    }
-    let t27;
-    if ($[44] !== t11 || $[45] !== t26 || $[46] !== t9) {
-        t27 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: t9,
-            style: t11,
-            children: t26
-        }, void 0, false, {
-            fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 216,
-            columnNumber: 11
-        }, this);
-        $[44] = t11;
-        $[45] = t26;
-        $[46] = t9;
-        $[47] = t27;
-    } else {
-        t27 = $[47];
-    }
-    let t28;
-    if ($[48] !== t27 || $[49] !== t8) {
-        t28 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
-            children: [
-                t8,
                 t27
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
-            lineNumber: 226,
+            lineNumber: 210,
             columnNumber: 11
         }, this);
-        $[48] = t27;
-        $[49] = t8;
-        $[50] = t28;
+        $[38] = onClick;
+        $[39] = t12;
+        $[40] = t13;
+        $[41] = t14;
+        $[42] = t15;
+        $[43] = t24;
+        $[44] = t27;
+        $[45] = t28;
     } else {
-        t28 = $[50];
+        t28 = $[45];
     }
-    return t28;
+    let t29;
+    if ($[46] !== t11 || $[47] !== t28 || $[48] !== t9) {
+        t29 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: t9,
+            style: t11,
+            children: t28
+        }, void 0, false, {
+            fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
+            lineNumber: 224,
+            columnNumber: 11
+        }, this);
+        $[46] = t11;
+        $[47] = t28;
+        $[48] = t9;
+        $[49] = t29;
+    } else {
+        t29 = $[49];
+    }
+    let t30;
+    if ($[50] !== t29 || $[51] !== t8) {
+        t30 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+            children: [
+                t8,
+                t29
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/components/ui/DiscoverDiamond.tsx",
+            lineNumber: 234,
+            columnNumber: 11
+        }, this);
+        $[50] = t29;
+        $[51] = t8;
+        $[52] = t30;
+    } else {
+        t30 = $[52];
+    }
+    return t30;
 }
 _s(DiscoverDiamond, "kLQNyAWiPkMKDhV0y5uzWoWpjqs=", false, function() {
     return [
@@ -1100,13 +1089,13 @@ var _s = __turbopack_context__.k.signature();
 function TestDiamond(t0) {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(53);
-    if ($[0] !== "702b5dc031346795db9e8554c3c6a8c3fc7b88f3355b9312f6983275e750e681") {
+    if ($[0] !== "d1fdd9f7805840fa02616428c0424aa7d49f166da152a39336f636e5ad4c79f4") {
         for(let $i = 0; $i < 53; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "702b5dc031346795db9e8554c3c6a8c3fc7b88f3355b9312f6983275e750e681";
+        $[0] = "d1fdd9f7805840fa02616428c0424aa7d49f166da152a39336f636e5ad4c79f4";
     }
-    const { hovered, setHovered, onClick, useDottedBorderBox: t1 } = t0;
+    const { hovered, setHovered, onClick, useDottedBorderBox: t1, text } = t0;
     const useDottedBorderBox = t1 === undefined ? true : t1;
     const t2 = hovered !== "test";
     let t3;
@@ -1176,7 +1165,7 @@ function TestDiamond(t0) {
                     scale: 1
                 }, void 0, false, {
                     fileName: "[project]/src/components/ui/TestDiamond.tsx",
-                    lineNumber: 72,
+                    lineNumber: 73,
                     columnNumber: 8
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DottedBorderBox$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1191,7 +1180,7 @@ function TestDiamond(t0) {
                     }
                 }, void 0, false, {
                     fileName: "[project]/src/components/ui/TestDiamond.tsx",
-                    lineNumber: 72,
+                    lineNumber: 73,
                     columnNumber: 160
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DottedBorderBox$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1206,13 +1195,13 @@ function TestDiamond(t0) {
                     }
                 }, void 0, false, {
                     fileName: "[project]/src/components/ui/TestDiamond.tsx",
-                    lineNumber: 74,
+                    lineNumber: 75,
                     columnNumber: 12
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
-            lineNumber: 70,
+            lineNumber: 71,
             columnNumber: 32
         }, this);
         $[7] = push;
@@ -1276,124 +1265,123 @@ function TestDiamond(t0) {
     } else {
         t17 = $[19];
     }
-    const t18 = useDottedBorderBox ? "TAKE TEST" : "PROCEED";
-    let t19;
-    if ($[20] !== t17 || $[21] !== t18) {
-        t19 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t18;
+    if ($[20] !== t17 || $[21] !== text) {
+        t18 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "text-gray-500 tracking-tight font-semibold text-[12.5px] pointer-events-none",
             style: t17,
-            children: t18
+            children: text
         }, void 0, false, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
             lineNumber: 141,
             columnNumber: 11
         }, this);
         $[20] = t17;
-        $[21] = t18;
-        $[22] = t19;
+        $[21] = text;
+        $[22] = t18;
     } else {
-        t19 = $[22];
+        t18 = $[22];
     }
-    const t20 = 1 + x;
-    let t21;
-    if ($[23] !== t20) {
-        t21 = {
-            scale: t20
+    const t19 = 1 + x;
+    let t20;
+    if ($[23] !== t19) {
+        t20 = {
+            scale: t19
         };
-        $[23] = t20;
-        $[24] = t21;
+        $[23] = t19;
+        $[24] = t20;
     } else {
-        t21 = $[24];
+        t20 = $[24];
     }
-    const t22 = 1 - y;
-    let t23;
-    if ($[25] !== t22) {
-        t23 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    const t21 = 1 - y;
+    let t22;
+    if ($[25] !== t21) {
+        t22 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "\n                                    w-0 h-0\n                                    border-t-[5px] border-t-transparent\n                                    border-b-[5px] border-b-transparent\n                                    border-l-[8px] border-l-black\n                                    -rotate-45\n                                ",
             style: {
-                scale: t22
+                scale: t21
             }
         }, void 0, false, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
             lineNumber: 162,
             columnNumber: 11
         }, this);
-        $[25] = t22;
-        $[26] = t23;
+        $[25] = t21;
+        $[26] = t22;
     } else {
-        t23 = $[26];
+        t22 = $[26];
     }
-    let t24;
-    if ($[27] !== t21 || $[28] !== t23) {
-        t24 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t23;
+    if ($[27] !== t20 || $[28] !== t22) {
+        t23 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "col-start-1 row-start-1 size-8 border border-black rotate-45 flex items-center justify-center",
-            style: t21,
-            children: t23
+            style: t20,
+            children: t22
         }, void 0, false, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
             lineNumber: 172,
             columnNumber: 11
         }, this);
-        $[27] = t21;
-        $[28] = t23;
-        $[29] = t24;
+        $[27] = t20;
+        $[28] = t22;
+        $[29] = t23;
     } else {
-        t24 = $[29];
+        t23 = $[29];
     }
-    const t25 = 1 + x * 0.4;
-    let t26;
+    const t24 = 1 + x * 0.4;
+    let t25;
     if ($[30] !== x) {
-        t26 = {
+        t25 = {
             opacity: x
         };
         $[30] = x;
-        $[31] = t26;
+        $[31] = t25;
     } else {
-        t26 = $[31];
+        t25 = $[31];
     }
-    let t27;
-    if ($[32] !== t25 || $[33] !== t26) {
-        t27 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DottedBorderBox$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+    let t26;
+    if ($[32] !== t24 || $[33] !== t25) {
+        t26 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DottedBorderBox$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             className: "col-start-1 row-start-1 size-8 rotate-45",
             spacing: 4,
             dotSize: 1.5,
             color: "#999999",
             radius: 0,
-            scale: t25,
-            style: t26
+            scale: t24,
+            style: t25
         }, void 0, false, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
             lineNumber: 192,
             columnNumber: 11
         }, this);
-        $[32] = t25;
-        $[33] = t26;
-        $[34] = t27;
+        $[32] = t24;
+        $[33] = t25;
+        $[34] = t26;
     } else {
-        t27 = $[34];
+        t26 = $[34];
     }
-    let t28;
-    if ($[35] !== t24 || $[36] !== t27) {
-        t28 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t27;
+    if ($[35] !== t23 || $[36] !== t26) {
+        t27 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "relative size-8 shrink-0 grid place-items-center pointer-events-none",
             children: [
-                t24,
-                t27
+                t23,
+                t26
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
             lineNumber: 201,
             columnNumber: 11
         }, this);
-        $[35] = t24;
-        $[36] = t27;
-        $[37] = t28;
+        $[35] = t23;
+        $[36] = t26;
+        $[37] = t27;
     } else {
-        t28 = $[37];
+        t27 = $[37];
     }
-    let t29;
-    if ($[38] !== onClick || $[39] !== t12 || $[40] !== t13 || $[41] !== t14 || $[42] !== t15 || $[43] !== t19 || $[44] !== t28) {
-        t29 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+    let t28;
+    if ($[38] !== onClick || $[39] !== t12 || $[40] !== t13 || $[41] !== t14 || $[42] !== t15 || $[43] !== t18 || $[44] !== t27) {
+        t28 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
             className: "relative flex flex-row items-center gap-5 test--container cursor-pointer",
             onMouseEnter: t12,
             onMouseLeave: t13,
@@ -1402,8 +1390,8 @@ function TestDiamond(t0) {
             onClick: onClick,
             type: "button",
             children: [
-                t19,
-                t28
+                t18,
+                t27
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
@@ -1415,49 +1403,49 @@ function TestDiamond(t0) {
         $[40] = t13;
         $[41] = t14;
         $[42] = t15;
-        $[43] = t19;
-        $[44] = t28;
-        $[45] = t29;
+        $[43] = t18;
+        $[44] = t27;
+        $[45] = t28;
     } else {
-        t29 = $[45];
+        t28 = $[45];
     }
-    let t30;
-    if ($[46] !== t11 || $[47] !== t29 || $[48] !== t9) {
-        t30 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+    let t29;
+    if ($[46] !== t11 || $[47] !== t28 || $[48] !== t9) {
+        t29 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: t9,
             style: t11,
-            children: t29
+            children: t28
         }, void 0, false, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
             lineNumber: 224,
             columnNumber: 11
         }, this);
         $[46] = t11;
-        $[47] = t29;
+        $[47] = t28;
         $[48] = t9;
-        $[49] = t30;
+        $[49] = t29;
     } else {
-        t30 = $[49];
+        t29 = $[49];
     }
-    let t31;
-    if ($[50] !== t30 || $[51] !== t8) {
-        t31 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+    let t30;
+    if ($[50] !== t29 || $[51] !== t8) {
+        t30 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
             children: [
                 t8,
-                t30
+                t29
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ui/TestDiamond.tsx",
             lineNumber: 234,
             columnNumber: 11
         }, this);
-        $[50] = t30;
+        $[50] = t29;
         $[51] = t8;
-        $[52] = t31;
+        $[52] = t30;
     } else {
-        t31 = $[52];
+        t30 = $[52];
     }
-    return t31;
+    return t30;
 }
 _s(TestDiamond, "kLQNyAWiPkMKDhV0y5uzWoWpjqs=", false, function() {
     return [

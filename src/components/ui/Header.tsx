@@ -25,7 +25,7 @@ export default function Header() {
     return (
         <header className="absolute top-0 left-0 z-50 font-roobert flex h-16 w-full items-center justify-between px-8">
 
-            <div className="flex items-center gap-4 text-[14px]">
+            <div className="flex items-center gap-4 text-[14px] select-none">
 
                 <Link href="/" className="font-semibold select-none">
                     SKINSTRIC

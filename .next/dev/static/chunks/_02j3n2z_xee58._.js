@@ -29,12 +29,12 @@ var _s = __turbopack_context__.k.signature();
 ;
 function AnalysisPage() {
     _s();
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(25);
-    if ($[0] !== "fa5dce6086ca1b685f6fd00f1265424ed3f7dca24e74a2e1d86d67d415a6c640") {
-        for(let $i = 0; $i < 25; $i += 1){
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(29);
+    if ($[0] !== "a6fb8e33e52476554c493491f619dcb2e496a9731d6b05d8c399093879b4e933") {
+        for(let $i = 0; $i < 29; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "fa5dce6086ca1b685f6fd00f1265424ed3f7dca24e74a2e1d86d67d415a6c640";
+        $[0] = "a6fb8e33e52476554c493491f619dcb2e496a9731d6b05d8c399093879b4e933";
     }
     const { analysisData } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$AnalysisContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAnalysis"])();
     const { setPageTitle } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LayoutContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLayout"])();
@@ -332,17 +332,95 @@ function AnalysisPage() {
         case "DEMOGRAPHICS":
             {
                 let t4;
+                let t5;
+                let t6;
                 if ($[24] === Symbol.for("react.memo_cache_sentinel")) {
-                    t4 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {}, void 0, false, {
+                    t4 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "font-semibold",
+                        children: "A.I. ANALYSIS"
+                    }, void 0, false, {
                         fileName: "[project]/src/app/analysis/page.tsx",
-                        lineNumber: 187,
+                        lineNumber: 189,
+                        columnNumber: 16
+                    }, this);
+                    t5 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "font-normal text-[52px] translate-x-[-4px]",
+                        children: "DEMOGRAPHICS"
+                    }, void 0, false, {
+                        fileName: "[project]/src/app/analysis/page.tsx",
+                        lineNumber: 190,
+                        columnNumber: 16
+                    }, this);
+                    t6 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "font-normal text-[15px] translate-x-[-1px]",
+                        children: "PREDICTED RACE & AGE"
+                    }, void 0, false, {
+                        fileName: "[project]/src/app/analysis/page.tsx",
+                        lineNumber: 191,
                         columnNumber: 16
                     }, this);
                     $[24] = t4;
+                    $[25] = t5;
+                    $[26] = t6;
                 } else {
                     t4 = $[24];
+                    t5 = $[25];
+                    t6 = $[26];
                 }
-                return t4;
+                let t7;
+                if ($[27] !== analysisData) {
+                    t7 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
+                            className: "relative min-h-dvh w-full grid place-items-center font-roobert overflow-hidden select-none",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "absolute left-8 top-20 z-20 text-[14px] tracking-tight",
+                                children: [
+                                    t4,
+                                    t5,
+                                    t6,
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "flex flex-row",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex flex-col",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(DemographicCard, {
+                                                topText: analysisData
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/app/analysis/page.tsx",
+                                                lineNumber: 202,
+                                                columnNumber: 273
+                                            }, this)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/app/analysis/page.tsx",
+                                            lineNumber: 202,
+                                            columnNumber: 242
+                                        }, this)
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/app/analysis/page.tsx",
+                                        lineNumber: 202,
+                                        columnNumber: 211
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/app/analysis/page.tsx",
+                                lineNumber: 202,
+                                columnNumber: 127
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/src/app/analysis/page.tsx",
+                            lineNumber: 202,
+                            columnNumber: 18
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/app/analysis/page.tsx",
+                        lineNumber: 202,
+                        columnNumber: 16
+                    }, this);
+                    $[27] = analysisData;
+                    $[28] = t7;
+                } else {
+                    t7 = $[28];
+                }
+                return t7;
             }
     }
 }

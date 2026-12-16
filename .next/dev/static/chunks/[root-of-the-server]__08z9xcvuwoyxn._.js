@@ -2527,11 +2527,11 @@ var _s = __turbopack_context__.k.signature();
 function Header() {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(36);
-    if ($[0] !== "97b9ee83b319fcc772ef2290023696f3e67485229a3089451afeb329190949dd") {
+    if ($[0] !== "3d8ee243f973759ff7945994fe495ca13d2c9b53c7833ab3cbb143164a6f4278") {
         for(let $i = 0; $i < 36; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "97b9ee83b319fcc772ef2290023696f3e67485229a3089451afeb329190949dd";
+        $[0] = "3d8ee243f973759ff7945994fe495ca13d2c9b53c7833ab3cbb143164a6f4278";
     }
     const [hovered, setHovered] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [border, setBorder] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
@@ -2618,7 +2618,7 @@ function Header() {
     let t6;
     if ($[9] !== t4 || $[10] !== t5) {
         t6 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "flex items-center gap-4 text-[14px]",
+            className: "flex items-center gap-4 text-[14px] select-none",
             children: [
                 t3,
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2632,12 +2632,12 @@ function Header() {
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/Header.tsx",
                         lineNumber: 72,
-                        columnNumber: 124
+                        columnNumber: 136
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/ui/Header.tsx",
                     lineNumber: 72,
-                    columnNumber: 67
+                    columnNumber: 79
                 }, this)
             ]
         }, void 0, true, {

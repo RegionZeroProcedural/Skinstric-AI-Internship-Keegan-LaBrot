@@ -8,26 +8,34 @@ import useAnimationController from "@/lib/animation controller/AnimationControll
 import TestDiamond from "@/components/ui/TestDiamond";
 import DiscoverDiamond from "@/components/ui/DiscoverDiamond";
 import { useRouter } from "next/navigation";
+import DemographicCard from "@/components/ui/DemographicCard";
+import DemographicsPanel from "@/components/ui/DemographicsPanel";
 
 import type { HoverState } from "@/types/Diamond";
+import DetailsPanel from "@/components/ui/DetailsPanel";
 
 type AnalysisPhase =
     | "ANALYSIS"
     | "DEMOGRAPHICS"
     | "SUMMARY";
+    
 
-export default function AnalysisPage() {
-    const { analysisData } = useAnalysis();
-    const { setPageTitle } = useLayout();
-    const router = useRouter();
+    type DemographicCategory = "RACE" | "AGE" | "SEX";
     
-    const [hovered, setHovered] = useState<HoverState>(null);
-    
-    useEffect(() => {
-        setPageTitle("ANALYSIS");
-    }, [setPageTitle]);
-    const [phase, setPhase] = useState<AnalysisPhase>('ANALYSIS')
-    
+    export default function AnalysisPage() {
+        const [selectedCard, setSelectedCard] =
+        useState<DemographicCategory>("RACE");
+        const { analysisData } = useAnalysis();
+        const { setPageTitle } = useLayout();
+        const router = useRouter();
+        
+        const [hovered, setHovered] = useState<HoverState>(null);
+
+        useEffect(() => {
+            setPageTitle("ANALYSIS");
+        }, [setPageTitle]);
+        const [phase, setPhase] = useState<AnalysisPhase>('ANALYSIS')
+        
     const [degrees] = useAnimationController({
         type: "continuous",
         speed: 2,
@@ -37,6 +45,51 @@ export default function AnalysisPage() {
         setHovered(null);
         setPhase("DEMOGRAPHICS");
     }
+
+    const demographicScores = {
+        RACE: analysisData?.race,
+        AGE: analysisData?.age,
+        SEX: analysisData?.gender,
+    };
+
+    const [selectedDetails, setSelectedDetails] = useState<
+        Partial<Record<DemographicCategory, string>>
+    >({});
+
+function getSelectedDetail(category: DemographicCategory) {
+    const scores = demographicScores[category];
+    const override = selectedDetails[category];
+
+    if (override !== undefined && scores?.[override] !== undefined) {
+        return override;
+    }
+
+    return Object.entries(scores ?? {}).sort(
+        ([, a], [, b]) => b - a
+    )[0]?.[0];
+}
+
+const selectedScores = demographicScores[selectedCard];
+
+const selectedDetail = getSelectedDetail(selectedCard);
+
+const selectedPrediction =
+    selectedDetail?.toUpperCase() ?? "UNKNOWN";
+
+const selectedPercentage = Math.round(
+    100 * (
+        selectedDetail !== undefined
+            ? selectedScores?.[selectedDetail] ?? 0
+            : 0
+    )
+);
+
+function handleDetailSelection(label: string) {
+    setSelectedDetails(previous => ({
+        ...previous,
+        [selectedCard]: label,
+    }));
+}
 
     switch (phase) {
         case 'ANALYSIS':
@@ -159,7 +212,67 @@ export default function AnalysisPage() {
         case 'DEMOGRAPHICS' :
             return (
                 <>
+                <main className="relative min-h-dvh w-full grid place-items-center font-roobert overflow-hidden select-none">
+
+                    {/* Page description */}
+                    <div className="absolute left-8 top-20 z-20 text-[14px] tracking-tight">
+                        <div className="font-semibold">
+                            A.I. ANALYSIS
+                        </div>
+                        <div className="font-normal text-[52px] translate-x-[-4px]">
+                            DEMOGRAPHICS
+                        </div>
+                        <div className="font-normal text-[15px] translate-x-[-1px]">
+                            PREDICTED RACE & AGE
+                        </div>
+                        
+                        <div className="mb-20"/>
+                        <div className="relative flex flex-row gap-4">
+                            <div className="flex flex-col gap-2">
+                                {(["RACE", "AGE", "SEX"] as const).map(category => (
+                                    <DemographicCard
+                                        key={category}
+                                        topText={
+                                            getSelectedDetail(category)?.toUpperCase() ?? "UNKNOWN"
+                                        }
+                                        bottomText={category}
+                                        selected={selectedCard === category}
+                                        onClick={() => setSelectedCard(category)}
+                                    />
+                                ))}
+                            </div>
+                            <DemographicsPanel 
+                                selectedPrediction={selectedPrediction} 
+                                selectedPercentage={selectedPercentage}  
+                            />
+                            <DetailsPanel
+                                category={selectedCard}
+                                scores={selectedScores}
+                                selectedDetail={selectedDetail}
+                                onSelect={handleDetailSelection}
+                            />
+                        </div>
+                    </div>
+                </main>
                 </>
             )
+        }
     }
+
+function getHighestPrediction(
+    scores?: Record<string, number>
+): string {
+    if (!scores) return "UNKNOWN";
+
+    const highest = Object.entries(scores).sort(
+        ([, a], [, b]) => b - a
+    )[0];
+
+    return highest?.[0].toUpperCase() ?? "UNKNOWN";
+}
+
+function getHighestPredictionValue(
+    scores?: Record<string, number>
+): number {
+    return Math.round(100 * Math.max(0, ...Object.values(scores ?? {})));
 }
