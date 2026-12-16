@@ -1,7 +1,13 @@
 "use client";
 
 import { useAnalysis } from "@/context/AnalysisContext";
-import { useEffect, useState } from "react";
+import {
+    useCallback,
+    useEffect,
+    useRef,
+    useState,
+    type ReactNode,
+} from "react";
 import { useLayout } from "@/context/LayoutContext";
 import DottedBorderBox from "@/components/ui/DottedBorderBox";
 import useAnimationController from "@/lib/animation controller/AnimationController";
@@ -10,41 +16,141 @@ import DiscoverDiamond from "@/components/ui/DiscoverDiamond";
 import { useRouter } from "next/navigation";
 import DemographicCard from "@/components/ui/DemographicCard";
 import DemographicsPanel from "@/components/ui/DemographicsPanel";
-
 import type { HoverState } from "@/types/Diamond";
 import DetailsPanel from "@/components/ui/DetailsPanel";
 
-type AnalysisPhase =
-    | "ANALYSIS"
-    | "DEMOGRAPHICS"
-    | "SUMMARY";
-    
+type AnalysisPhase = "ANALYSIS" | "DEMOGRAPHICS" | "SUMMARY";
 
-    type DemographicCategory = "RACE" | "AGE" | "SEX";
-    
-    export default function AnalysisPage() {
-        const [selectedCard, setSelectedCard] =
+type DemographicCategory = "RACE" | "AGE" | "SEX";
+
+interface PendingExit {
+    action: () => void;
+    leavePage: boolean;
+}
+
+// A stationary mask clips the translated content without changing its layout.
+function TextReveal({
+    offset,
+    children,
+}: {
+    offset: number;
+    children: ReactNode;
+}) {
+    return (
+        <span className="block overflow-hidden">
+            <span
+                className="block"
+                style={{ transform: `translateY(${offset}%)` }}
+            >
+                {children}
+            </span>
+        </span>
+    );
+}
+
+// A block-level version is used for compound UI that contains its own layout.
+function ContentReveal({
+    offset,
+    children,
+}: {
+    offset: number;
+    children: ReactNode;
+}) {
+    return (
+        <div className="overflow-hidden">
+            <div style={{ transform: `translateY(${offset}%)` }}>
+                {children}
+            </div>
+        </div>
+    );
+}
+
+export default function AnalysisPage() {
+    const [selectedCard, setSelectedCard] =
         useState<DemographicCategory>("RACE");
-        const { analysisData } = useAnalysis();
-        const { setPageTitle } = useLayout();
-        const router = useRouter();
-        
-        const [hovered, setHovered] = useState<HoverState>(null);
 
-        useEffect(() => {
-            setPageTitle("ANALYSIS");
-        }, [setPageTitle]);
-        const [phase, setPhase] = useState<AnalysisPhase>('ANALYSIS')
-        
+    const { analysisData } = useAnalysis();
+    const { setPageTitle } = useLayout();
+    const router = useRouter();
+
+    const [hovered, setHovered] = useState<HoverState>(null);
+    const [phase, setPhase] = useState<AnalysisPhase>("ANALYSIS");
+
+    // The same normalized reveal drives every text mask on this page.
+    // Only one transition may be pending, including rapid double clicks.
+    const [textVisible, setTextVisible] = useState(false);
+    const [isExiting, setIsExiting] = useState(false);
+
+    const pendingExitRef = useRef<PendingExit | null>(null);
+    const leavingPageRef = useRef(false);
+
+    const [routeAnim] = useAnimationController({
+        type: "easeOut",
+        reverseType: "easeIn",
+        duration: 800,
+        reverse: !textVisible,
+        endCoords: [1],
+        strength: 5,
+    });
+
+    const textOffset =
+        (1 - Math.min(1, Math.max(0, routeAnim))) * 110;
+
+    const runAfterTextExit = useCallback(
+        (action: () => void, leavePage = false) => {
+            if (pendingExitRef.current || leavingPageRef.current) {
+                return false;
+            }
+
+            pendingExitRef.current = { action, leavePage };
+            setIsExiting(true);
+            setTextVisible(false);
+
+            return true;
+        },
+        [],
+    );
+
+    // Reveal the page after its first frame so the entrance animation can run.
+    useEffect(() => {
+        const frame = requestAnimationFrame(() => {
+            if (!pendingExitRef.current && !leavingPageRef.current) {
+                setTextVisible(true);
+            }
+        });
+
+        return () => cancelAnimationFrame(frame);
+    }, []);
+
+    // Wait for the outgoing text to finish before changing phase or route.
+    useEffect(() => {
+        const pending = pendingExitRef.current;
+        if (!pending) return;
+        if (textVisible) return;
+        if (routeAnim > 0.001) return;
+
+        pendingExitRef.current = null;
+
+        if (pending.leavePage) {
+            leavingPageRef.current = true;
+            // Keep the outgoing text hidden until the route actually unmounts.
+        } else {
+            // The next phase and its entrance are committed together.
+            setIsExiting(false);
+            setTextVisible(true);
+        }
+
+        pending.action();
+    }, [routeAnim, textVisible, isExiting]);
+
+    useEffect(() => {
+        setPageTitle("ANALYSIS");
+    }, [setPageTitle]);
+
     const [degrees] = useAnimationController({
         type: "continuous",
         speed: 2,
     });
-
-    function handleDemographics() {
-        setHovered(null);
-        setPhase("DEMOGRAPHICS");
-    }
 
     const demographicScores = {
         RACE: analysisData?.race,
@@ -56,72 +162,94 @@ type AnalysisPhase =
         Partial<Record<DemographicCategory, string>>
     >({});
 
-function getSelectedDetail(category: DemographicCategory) {
-    const scores = demographicScores[category];
-    const override = selectedDetails[category];
+    function getSelectedDetail(category: DemographicCategory) {
+        const scores = demographicScores[category];
+        const override = selectedDetails[category];
 
-    if (override !== undefined && scores?.[override] !== undefined) {
-        return override;
+        if (override !== undefined && scores?.[override] !== undefined) {
+            return override;
+        }
+
+        return Object.entries(scores ?? {}).sort(
+            ([, a], [, b]) => b - a,
+        )[0]?.[0];
     }
 
-    return Object.entries(scores ?? {}).sort(
-        ([, a], [, b]) => b - a
-    )[0]?.[0];
-}
+    const selectedScores = demographicScores[selectedCard];
+    const selectedDetail = getSelectedDetail(selectedCard);
 
-const selectedScores = demographicScores[selectedCard];
+    const selectedPrediction =
+        selectedDetail?.toUpperCase() ?? "UNKNOWN";
 
-const selectedDetail = getSelectedDetail(selectedCard);
+    const selectedPercentage = Math.round(
+        100 *
+            (selectedDetail !== undefined
+                ? selectedScores?.[selectedDetail] ?? 0
+                : 0),
+    );
 
-const selectedPrediction =
-    selectedDetail?.toUpperCase() ?? "UNKNOWN";
+    function handleDetailSelection(label: string) {
+        setSelectedDetails(previous => ({
+            ...previous,
+            [selectedCard]: label,
+        }));
+    }
 
-const selectedPercentage = Math.round(
-    100 * (
-        selectedDetail !== undefined
-            ? selectedScores?.[selectedDetail] ?? 0
-            : 0
-    )
-);
+    function handleDemographics() {
+        if (isExiting) return;
 
-function handleDetailSelection(label: string) {
-    setSelectedDetails(previous => ({
-        ...previous,
-        [selectedCard]: label,
-    }));
-}
+        setHovered(null);
+        runAfterTextExit(() => setPhase("DEMOGRAPHICS"));
+    }
+
+    function handleBackToTesting() {
+        if (isExiting) return;
+
+        setHovered(null);
+        runAfterTextExit(() => router.push("/testing"), true);
+    }
 
     switch (phase) {
-        case 'ANALYSIS':
+        case "ANALYSIS":
             return (
-                <main className="relative min-h-dvh w-full grid place-items-center font-roobert overflow-hidden select-none">
-
+                <main
+                    className="relative min-h-dvh w-full grid place-items-center font-roobert overflow-hidden select-none"
+                    aria-busy={isExiting}
+                    inert={isExiting}
+                >
                     {/* Page description */}
                     <div className="absolute left-8 top-20 z-20 text-[14px] tracking-tight">
-                        <div className="font-semibold">
-                            A.I. ANALYSIS
-                        </div>
+                        <TextReveal offset={textOffset}>
+                            <span className="block font-semibold">
+                                A.I. ANALYSIS
+                            </span>
+                        </TextReveal>
 
-                        <div className="font-normal">
-                            A.I. HAS ESTIMATED THE FOLLOWING.
-                        </div>
+                        <TextReveal offset={textOffset}>
+                            <span className="block font-normal">
+                                A.I. HAS ESTIMATED THE FOLLOWING.
+                            </span>
+                        </TextReveal>
 
-                        <div className="font-normal">
-                            FIX ESTIMATED INFORMATION IF NEEDED.
-                        </div>
+                        <TextReveal offset={textOffset}>
+                            <span className="block font-normal">
+                                FIX ESTIMATED INFORMATION IF NEEDED.
+                            </span>
+                        </TextReveal>
                     </div>
 
                     {analysisData ? (
                         <div className="absolute inset-0 grid place-items-center pointer-events-none">
-
                             {/* Analysis category grid */}
-                            <div className="
-                                col-start-1 row-start-1
-                                grid grid-cols-2 grid-rows-2
-                                size-[min(35dvh,65dvw)]
-                                gap-2 z-10 rotate-45
-                                pointer-events-auto
-                            ">
+                            <div
+                                className="
+                                    col-start-1 row-start-1
+                                    grid grid-cols-2 grid-rows-2
+                                    size-[min(35dvh,65dvw)]
+                                    gap-2 z-10 rotate-45
+                                    pointer-events-auto
+                                "
+                            >
                                 {[
                                     { text: "DEMOGRAPHICS" },
                                     { text: "COSMETIC\nCONCERNS" },
@@ -143,10 +271,16 @@ function handleDetailSelection(label: string) {
                                             hover:bg-gray-200
                                             transition-colors
                                         "
-                                        onClick={text === "DEMOGRAPHICS" ? handleDemographics : undefined}
+                                        onClick={
+                                            text === "DEMOGRAPHICS"
+                                                ? handleDemographics
+                                                : undefined
+                                        }
                                     >
                                         <span className="-rotate-45">
-                                            {text}
+                                            <TextReveal offset={textOffset}>
+                                                {text}
+                                            </TextReveal>
                                         </span>
                                     </button>
                                 ))}
@@ -172,10 +306,13 @@ function handleDetailSelection(label: string) {
                                     }}
                                 />
                             ))}
-
                         </div>
                     ) : (
-                        <div>NO ANALYSIS DATA AVAILABLE</div>
+                        <div>
+                            <TextReveal offset={textOffset}>
+                                NO ANALYSIS DATA AVAILABLE
+                            </TextReveal>
+                        </div>
                     )}
 
                     {/* Navigation */}
@@ -185,11 +322,8 @@ function handleDetailSelection(label: string) {
                                 hovered={hovered}
                                 setHovered={setHovered}
                                 useDottedBorderBox={false}
-                                text='BACK'
-                                onClick={() => {
-                                    setHovered(null);
-                                    router.push("/testing");
-                                }}
+                                text="BACK"
+                                onClick={handleBackToTesting}
                             />
 
                             {analysisData && (
@@ -197,7 +331,7 @@ function handleDetailSelection(label: string) {
                                     hovered={hovered}
                                     setHovered={setHovered}
                                     useDottedBorderBox={false}
-                                    text='GET SUMMARY'
+                                    text="GET SUMMARY"
                                     onClick={() => {
                                         setHovered(null);
                                         // Next analysis action
@@ -206,73 +340,77 @@ function handleDetailSelection(label: string) {
                             )}
                         </div>
                     </div>
-
                 </main>
             );
-        case 'DEMOGRAPHICS' :
-            return (
-                <>
-                <main className="relative min-h-dvh w-full grid place-items-center font-roobert overflow-hidden select-none">
 
+        case "DEMOGRAPHICS":
+            return (
+                <main
+                    className="relative min-h-dvh w-full grid place-items-center font-roobert overflow-hidden select-none"
+                    aria-busy={isExiting}
+                    inert={isExiting}
+                >
                     {/* Page description */}
                     <div className="absolute left-8 top-20 z-20 text-[14px] tracking-tight">
-                        <div className="font-semibold">
-                            A.I. ANALYSIS
-                        </div>
-                        <div className="font-normal text-[52px] translate-x-[-4px]">
-                            DEMOGRAPHICS
-                        </div>
-                        <div className="font-normal text-[15px] translate-x-[-1px]">
-                            PREDICTED RACE & AGE
-                        </div>
-                        
-                        <div className="mb-20"/>
-                        <div className="relative flex flex-row gap-4">
-                            <div className="flex flex-col gap-2">
-                                {(["RACE", "AGE", "SEX"] as const).map(category => (
-                                    <DemographicCard
-                                        key={category}
-                                        topText={
-                                            getSelectedDetail(category)?.toUpperCase() ?? "UNKNOWN"
-                                        }
-                                        bottomText={category}
-                                        selected={selectedCard === category}
-                                        onClick={() => setSelectedCard(category)}
-                                    />
-                                ))}
+                        <TextReveal offset={textOffset}>
+                            <span className="block font-semibold">
+                                A.I. ANALYSIS
+                            </span>
+                        </TextReveal>
+
+                        <TextReveal offset={textOffset}>
+                            <span className="block font-normal text-[52px] translate-x-[-4px]">
+                                DEMOGRAPHICS
+                            </span>
+                        </TextReveal>
+
+                        <TextReveal offset={textOffset}>
+                            <span className="block font-normal text-[15px] translate-x-[-1px]">
+                                PREDICTED RACE &amp; AGE
+                            </span>
+                        </TextReveal>
+
+                        <div className="mb-20" />
+
+                        {/* The cards and their detail panels enter and exit together. */}
+                        <ContentReveal offset={textOffset}>
+                            <div className="relative flex flex-row gap-4">
+                                <div className="flex flex-col gap-2">
+                                    {(
+                                        ["RACE", "AGE", "SEX"] as const
+                                    ).map(category => (
+                                        <DemographicCard
+                                            key={category}
+                                            topText={
+                                                getSelectedDetail(category)?.toUpperCase() ??
+                                                "UNKNOWN"
+                                            }
+                                            bottomText={category}
+                                            selected={selectedCard === category}
+                                            onClick={() =>
+                                                setSelectedCard(category)
+                                            }
+                                        />
+                                    ))}
+                                </div>
+
+                                <DemographicsPanel
+                                    selectedPrediction={selectedPrediction}
+                                    selectedPercentage={selectedPercentage}
+                                />
+
+                                <DetailsPanel
+                                    category={selectedCard}
+                                    scores={selectedScores}
+                                    selectedDetail={selectedDetail}
+                                    onSelect={handleDetailSelection}
+                                />
                             </div>
-                            <DemographicsPanel 
-                                selectedPrediction={selectedPrediction} 
-                                selectedPercentage={selectedPercentage}  
-                            />
-                            <DetailsPanel
-                                category={selectedCard}
-                                scores={selectedScores}
-                                selectedDetail={selectedDetail}
-                                onSelect={handleDetailSelection}
-                            />
-                        </div>
+                        </ContentReveal>
                     </div>
                 </main>
-                </>
-            )
-        }
+            );
     }
 
-function getHighestPrediction(
-    scores?: Record<string, number>
-): string {
-    if (!scores) return "UNKNOWN";
-
-    const highest = Object.entries(scores).sort(
-        ([, a], [, b]) => b - a
-    )[0];
-
-    return highest?.[0].toUpperCase() ?? "UNKNOWN";
-}
-
-function getHighestPredictionValue(
-    scores?: Record<string, number>
-): number {
-    return Math.round(100 * Math.max(0, ...Object.values(scores ?? {})));
+    return null;
 }

@@ -25,15 +25,20 @@ var _s = __turbopack_context__.k.signature();
 ;
 function Home() {
     _s();
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(42);
-    if ($[0] !== "b26774b650de211facce0add4fe7ffed7882e1f82895dab794c274263bb32620") {
-        for(let $i = 0; $i < 42; $i += 1){
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(62);
+    if ($[0] !== "d8d4f26c1bf5f3e5b041b53e403da47409312636291dc81ef979db0e18a20498") {
+        for(let $i = 0; $i < 62; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "b26774b650de211facce0add4fe7ffed7882e1f82895dab794c274263bb32620";
+        $[0] = "d8d4f26c1bf5f3e5b041b53e403da47409312636291dc81ef979db0e18a20498";
     }
     const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"])();
+    const pathname = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["usePathname"])();
+    const { setPageTitle } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LayoutContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLayout"])();
     const [hovered, setHovered] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    const [textVisible, setTextVisible] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [pendingRoute, setPendingRoute] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    const isNavigating = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(false);
     const t0 = hovered !== "discover";
     let t1;
     if ($[1] === Symbol.for("react.memo_cache_sentinel")) {
@@ -136,24 +141,65 @@ function Home() {
         t11 = $[12];
     }
     const [alignLeft] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"])(t11);
-    const pathname = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["usePathname"])();
-    const isNavigating = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(false);
-    let t12;
+    const t12 = !textVisible;
+    let t13;
     if ($[13] === Symbol.for("react.memo_cache_sentinel")) {
-        t12 = function handleHover(value) {
+        t13 = [
+            1
+        ];
+        $[13] = t13;
+    } else {
+        t13 = $[13];
+    }
+    let t14;
+    if ($[14] !== t12) {
+        t14 = {
+            type: "easeOut",
+            reverseType: "easeIn",
+            duration: 800,
+            reverse: t12,
+            endCoords: t13,
+            strength: 5
+        };
+        $[14] = t12;
+        $[15] = t14;
+    } else {
+        t14 = $[15];
+    }
+    const [routeAnim] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"])(t14);
+    const alignment = 50 + alignRight + alignLeft;
+    const textOffset = (1 - routeAnim) * 110;
+    let t15;
+    if ($[16] === Symbol.for("react.memo_cache_sentinel")) {
+        t15 = function handleHover(value) {
             if (!isNavigating.current) {
                 setHovered(value);
             }
         };
-        $[13] = t12;
+        $[16] = t15;
     } else {
-        t12 = $[13];
+        t15 = $[16];
     }
-    const handleHover = t12;
-    let t13;
-    let t14;
-    if ($[14] !== pathname) {
-        t13 = ({
+    const handleHover = t15;
+    let t16;
+    if ($[17] === Symbol.for("react.memo_cache_sentinel")) {
+        t16 = function handleNavigation(route) {
+            if (isNavigating.current) {
+                return;
+            }
+            isNavigating.current = true;
+            setPendingRoute(route);
+            setTextVisible(false);
+        };
+        $[17] = t16;
+    } else {
+        t16 = $[17];
+    }
+    const handleNavigation = t16;
+    let t17;
+    let t18;
+    if ($[18] !== pathname) {
+        t17 = ({
             "Home[useEffect()]": ()=>{
                 if (pathname !== "/") {
                     return;
@@ -162,226 +208,328 @@ function Home() {
                     "Home[useEffect() > requestAnimationFrame()]": ()=>{
                         isNavigating.current = false;
                         setHovered(null);
+                        setPendingRoute(null);
+                        setTextVisible(true);
                     }
                 }["Home[useEffect() > requestAnimationFrame()]"]);
                 return ()=>cancelAnimationFrame(frameId);
             }
         })["Home[useEffect()]"];
-        t14 = [
+        t18 = [
             pathname
         ];
-        $[14] = pathname;
-        $[15] = t13;
-        $[16] = t14;
+        $[18] = pathname;
+        $[19] = t17;
+        $[20] = t18;
     } else {
-        t13 = $[15];
-        t14 = $[16];
+        t17 = $[19];
+        t18 = $[20];
     }
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])(t13, t14);
-    const { setPageTitle } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LayoutContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLayout"])();
-    let t15;
-    let t16;
-    if ($[17] !== setPageTitle) {
-        t15 = ({
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])(t17, t18);
+    let t19;
+    let t20;
+    if ($[21] !== pendingRoute || $[22] !== routeAnim || $[23] !== router || $[24] !== textVisible) {
+        t19 = ({
+            "Home[useEffect()]": ()=>{
+                if (!pendingRoute || textVisible || routeAnim > 0.001) {
+                    return;
+                }
+                const destination = pendingRoute;
+                setPendingRoute(null);
+                router.push(destination);
+            }
+        })["Home[useEffect()]"];
+        t20 = [
+            routeAnim,
+            pendingRoute,
+            textVisible,
+            router
+        ];
+        $[21] = pendingRoute;
+        $[22] = routeAnim;
+        $[23] = router;
+        $[24] = textVisible;
+        $[25] = t19;
+        $[26] = t20;
+    } else {
+        t19 = $[25];
+        t20 = $[26];
+    }
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])(t19, t20);
+    let t21;
+    let t22;
+    if ($[27] !== setPageTitle) {
+        t21 = ({
             "Home[useEffect()]": ()=>{
                 setPageTitle("INTRO");
             }
         })["Home[useEffect()]"];
-        t16 = [
+        t22 = [
             setPageTitle
         ];
-        $[17] = setPageTitle;
-        $[18] = t15;
-        $[19] = t16;
+        $[27] = setPageTitle;
+        $[28] = t21;
+        $[29] = t22;
     } else {
-        t15 = $[18];
-        t16 = $[19];
+        t21 = $[28];
+        t22 = $[29];
     }
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])(t15, t16);
-    const alignment = 50 + alignRight + alignLeft;
-    let t17;
-    if ($[20] !== hovered) {
-        t17 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DiscoverDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])(t21, t22);
+    let t23;
+    if ($[30] !== hovered) {
+        t23 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DiscoverDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             hovered: hovered,
-            setHovered: setHovered,
+            setHovered: handleHover,
             text: "DISCOVER A.I.",
             onClick: _HomeDiscoverDiamondOnClick
         }, void 0, false, {
             fileName: "[project]/src/app/page.tsx",
-            lineNumber: 178,
+            lineNumber: 247,
             columnNumber: 11
         }, this);
-        $[20] = hovered;
-        $[21] = t17;
+        $[30] = hovered;
+        $[31] = t23;
     } else {
-        t17 = $[21];
+        t23 = $[31];
     }
-    const t18 = `translateX(${discoverOffset + testOffset}vw)`;
-    let t19;
-    if ($[22] !== t18) {
-        t19 = {
-            transform: t18
+    const t24 = `translateX(${discoverOffset + testOffset}vw)`;
+    let t25;
+    if ($[32] !== t24) {
+        t25 = {
+            transform: t24
         };
-        $[22] = t18;
-        $[23] = t19;
+        $[32] = t24;
+        $[33] = t25;
     } else {
-        t19 = $[23];
+        t25 = $[33];
     }
-    let t20;
-    if ($[24] === Symbol.for("react.memo_cache_sentinel")) {
-        t20 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-            className: "block",
-            children: "Sophisticated"
+    const t26 = `translateY(${textOffset}%)`;
+    let t27;
+    if ($[34] !== t26) {
+        t27 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+            className: "block overflow-hidden",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                className: "block",
+                style: {
+                    transform: t26
+                },
+                children: "Sophisticated"
+            }, void 0, false, {
+                fileName: "[project]/src/app/page.tsx",
+                lineNumber: 267,
+                columnNumber: 51
+            }, this)
         }, void 0, false, {
             fileName: "[project]/src/app/page.tsx",
-            lineNumber: 197,
+            lineNumber: 267,
             columnNumber: 11
         }, this);
-        $[24] = t20;
+        $[34] = t26;
+        $[35] = t27;
     } else {
-        t20 = $[24];
+        t27 = $[35];
     }
-    const t21 = `${alignment}%`;
-    const t22 = `translateX(${-alignment}%)`;
-    let t23;
-    if ($[25] !== t21 || $[26] !== t22) {
-        t23 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-            className: "relative block w-max",
+    const t28 = `${alignment}%`;
+    const t29 = `translateX(${-alignment}%)`;
+    let t30;
+    if ($[36] !== t28 || $[37] !== t29) {
+        t30 = {
+            left: t28,
+            transform: t29
+        };
+        $[36] = t28;
+        $[37] = t29;
+        $[38] = t30;
+    } else {
+        t30 = $[38];
+    }
+    const t31 = `translateY(${textOffset}%)`;
+    let t32;
+    if ($[39] !== t31) {
+        t32 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+            className: "block",
             style: {
-                left: t21,
-                transform: t22
+                transform: t31
             },
             children: "skincare"
         }, void 0, false, {
             fileName: "[project]/src/app/page.tsx",
-            lineNumber: 206,
+            lineNumber: 292,
             columnNumber: 11
         }, this);
-        $[25] = t21;
-        $[26] = t22;
-        $[27] = t23;
+        $[39] = t31;
+        $[40] = t32;
     } else {
-        t23 = $[27];
+        t32 = $[40];
     }
-    let t24;
-    if ($[28] !== t19 || $[29] !== t23) {
-        t24 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-            className: "\n                  absolute\n                  left-1/2\n                  top-1/2\n                  -translate-x-1/2\n                  -translate-y-45\n                  font-normal\n                  text-[6.6667vw]\n                  leading-[0.9375]\n                  tracking-[-0.07em]\n                  text-[#1A1B1C]\n                  select-none\n                  whitespace-nowrap\n                  pointer-events-none\n                  w-max\n              ",
-            style: t19,
+    let t33;
+    if ($[41] !== t30 || $[42] !== t32) {
+        t33 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+            className: "relative block w-max overflow-hidden",
+            style: t30,
+            children: t32
+        }, void 0, false, {
+            fileName: "[project]/src/app/page.tsx",
+            lineNumber: 302,
+            columnNumber: 11
+        }, this);
+        $[41] = t30;
+        $[42] = t32;
+        $[43] = t33;
+    } else {
+        t33 = $[43];
+    }
+    let t34;
+    if ($[44] !== t25 || $[45] !== t27 || $[46] !== t33) {
+        t34 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
+            className: "\n                    absolute\n                    left-1/2\n                    top-1/2\n                    -translate-x-1/2\n                    -translate-y-45\n                    font-normal\n                    text-[6.6667vw]\n                    leading-[0.9375]\n                    tracking-[-0.07em]\n                    text-[#1A1B1C]\n                    select-none\n                    whitespace-nowrap\n                    pointer-events-none\n                    w-max\n                ",
+            style: t25,
             children: [
-                t20,
-                t23
+                t27,
+                t33
             ]
         }, void 0, true, {
             fileName: "[project]/src/app/page.tsx",
-            lineNumber: 218,
+            lineNumber: 311,
             columnNumber: 11
         }, this);
-        $[28] = t19;
-        $[29] = t23;
-        $[30] = t24;
+        $[44] = t25;
+        $[45] = t27;
+        $[46] = t33;
+        $[47] = t34;
     } else {
-        t24 = $[30];
+        t34 = $[47];
     }
-    let t25;
-    if ($[31] !== router) {
-        t25 = ({
-            "Home[<TestDiamond>.onClick]": ()=>{
-                isNavigating.current = true;
-                router.push("/testing");
-            }
+    let t35;
+    if ($[48] === Symbol.for("react.memo_cache_sentinel")) {
+        t35 = ({
+            "Home[<TestDiamond>.onClick]": ()=>handleNavigation("/testing")
         })["Home[<TestDiamond>.onClick]"];
-        $[31] = router;
-        $[32] = t25;
+        $[48] = t35;
     } else {
-        t25 = $[32];
+        t35 = $[48];
     }
-    let t26;
-    if ($[33] !== hovered || $[34] !== t25) {
-        t26 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$TestDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+    let t36;
+    if ($[49] !== hovered) {
+        t36 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$TestDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             hovered: hovered,
             setHovered: handleHover,
             text: "TAKE TEST",
-            onClick: t25
+            onClick: t35
         }, void 0, false, {
             fileName: "[project]/src/app/page.tsx",
-            lineNumber: 240,
+            lineNumber: 330,
             columnNumber: 11
         }, this);
-        $[33] = hovered;
-        $[34] = t25;
-        $[35] = t26;
+        $[49] = hovered;
+        $[50] = t36;
     } else {
-        t26 = $[35];
+        t36 = $[50];
     }
-    let t27;
-    if ($[36] === Symbol.for("react.memo_cache_sentinel")) {
-        t27 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
+    const t37 = `translateY(${textOffset}%)`;
+    let t38;
+    if ($[51] !== t37) {
+        t38 = {
+            transform: t37
+        };
+        $[51] = t37;
+        $[52] = t38;
+    } else {
+        t38 = $[52];
+    }
+    let t39;
+    if ($[53] === Symbol.for("react.memo_cache_sentinel")) {
+        t39 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
             fileName: "[project]/src/app/page.tsx",
-            lineNumber: 249,
+            lineNumber: 349,
             columnNumber: 11
         }, this);
-        $[36] = t27;
+        $[53] = t39;
     } else {
-        t27 = $[36];
+        t39 = $[53];
     }
-    let t28;
-    if ($[37] === Symbol.for("react.memo_cache_sentinel")) {
-        t28 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
-            className: "\n                absolute\n                left-0\n                bottom-0\n                p-8\n                font-medium\n                text-[14px]\n                text-gray-700\n                leading-6\n                select-none\n            ",
-            children: [
-                "SKINSTRIC DEVELOPED AN A.I. THAT CREATES A",
-                t27,
-                "HIGHLY-PERSONALIZED ROUTINE TAILORED TO",
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
+    let t40;
+    if ($[54] === Symbol.for("react.memo_cache_sentinel")) {
+        t40 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
+            fileName: "[project]/src/app/page.tsx",
+            lineNumber: 356,
+            columnNumber: 11
+        }, this);
+        $[54] = t40;
+    } else {
+        t40 = $[54];
+    }
+    let t41;
+    if ($[55] !== t38) {
+        t41 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
+            className: "\n                    absolute\n                    left-0\n                    bottom-0\n                    p-8\n                    font-medium\n                    text-[14px]\n                    text-gray-700\n                    leading-6\n                    select-none\n                ",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                className: "block overflow-hidden",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                    className: "block",
+                    style: t38,
+                    children: [
+                        "SKINSTRIC DEVELOPED AN A.I. THAT CREATES A",
+                        t39,
+                        "HIGHLY-PERSONALIZED ROUTINE TAILORED TO",
+                        t40,
+                        "WHAT YOUR SKIN NEEDS."
+                    ]
+                }, void 0, true, {
                     fileName: "[project]/src/app/page.tsx",
-                    lineNumber: 256,
-                    columnNumber: 372
-                }, this),
-                "WHAT YOUR SKIN NEEDS."
-            ]
-        }, void 0, true, {
+                    lineNumber: 363,
+                    columnNumber: 366
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/src/app/page.tsx",
+                lineNumber: 363,
+                columnNumber: 326
+            }, this)
+        }, void 0, false, {
             fileName: "[project]/src/app/page.tsx",
-            lineNumber: 256,
+            lineNumber: 363,
             columnNumber: 11
         }, this);
-        $[37] = t28;
+        $[55] = t38;
+        $[56] = t41;
     } else {
-        t28 = $[37];
+        t41 = $[56];
     }
-    let t29;
-    if ($[38] !== t17 || $[39] !== t24 || $[40] !== t26) {
-        t29 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
+    let t42;
+    if ($[57] !== t23 || $[58] !== t34 || $[59] !== t36 || $[60] !== t41) {
+        t42 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
             className: "relative min-h-dvh w-full overflow-hidden font-roobert",
             children: [
-                t17,
-                t24,
-                t26,
-                t28
+                t23,
+                t34,
+                t36,
+                t41
             ]
         }, void 0, true, {
             fileName: "[project]/src/app/page.tsx",
-            lineNumber: 263,
+            lineNumber: 371,
             columnNumber: 11
         }, this);
-        $[38] = t17;
-        $[39] = t24;
-        $[40] = t26;
-        $[41] = t29;
+        $[57] = t23;
+        $[58] = t34;
+        $[59] = t36;
+        $[60] = t41;
+        $[61] = t42;
     } else {
-        t29 = $[41];
+        t42 = $[61];
     }
-    return t29;
+    return t42;
 }
-_s(Home, "LpPmeKHKu5bEWalXYAIoWfqIELI=", false, function() {
+_s(Home, "O6d7Mos24QIDKEWr4iFDelkW39w=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"],
-        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"],
-        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"],
-        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"],
-        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"],
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["usePathname"],
-        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LayoutContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLayout"]
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LayoutContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLayout"],
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"],
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"],
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"],
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"],
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"]
     ];
 });
 _c = Home;

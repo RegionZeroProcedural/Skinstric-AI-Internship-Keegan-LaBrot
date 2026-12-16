@@ -30,43 +30,99 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
 ;
 ;
 const API_ENDPOINT = "https://us-central1-api-skinstric-ai.cloudfunctions.net/skinstricPhaseOne";
-function CameraTips(t0) {
-    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(8);
-    if ($[0] !== "2e87e704491edd429a901a88639a3526efcabcaba5b22fe68c466625a7810018") {
-        for(let $i = 0; $i < 8; $i += 1){
+// A stationary mask clips the translated text without changing its layout.
+function TextReveal(t0) {
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(6);
+    if ($[0] !== "c6e6d76ae12240813f2fba87bb0e7ae8f03e6ee9cd5194c649639744e4ce7af6") {
+        for(let $i = 0; $i < 6; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "2e87e704491edd429a901a88639a3526efcabcaba5b22fe68c466625a7810018";
+        $[0] = "c6e6d76ae12240813f2fba87bb0e7ae8f03e6ee9cd5194c649639744e4ce7af6";
     }
-    const { captured: t1 } = t0;
+    const { offset, children } = t0;
+    const t1 = `translateY(${offset}%)`;
+    let t2;
+    if ($[1] !== t1) {
+        t2 = {
+            transform: t1
+        };
+        $[1] = t1;
+        $[2] = t2;
+    } else {
+        t2 = $[2];
+    }
+    let t3;
+    if ($[3] !== children || $[4] !== t2) {
+        t3 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+            className: "block overflow-hidden",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                className: "block",
+                style: t2,
+                children: children
+            }, void 0, false, {
+                fileName: "[project]/src/app/testing/page.tsx",
+                lineNumber: 44,
+                columnNumber: 50
+            }, this)
+        }, void 0, false, {
+            fileName: "[project]/src/app/testing/page.tsx",
+            lineNumber: 44,
+            columnNumber: 10
+        }, this);
+        $[3] = children;
+        $[4] = t2;
+        $[5] = t3;
+    } else {
+        t3 = $[5];
+    }
+    return t3;
+}
+_c = TextReveal;
+function CameraTips(t0) {
+    const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(11);
+    if ($[0] !== "c6e6d76ae12240813f2fba87bb0e7ae8f03e6ee9cd5194c649639744e4ce7af6") {
+        for(let $i = 0; $i < 11; $i += 1){
+            $[$i] = Symbol.for("react.memo_cache_sentinel");
+        }
+        $[0] = "c6e6d76ae12240813f2fba87bb0e7ae8f03e6ee9cd5194c649639744e4ce7af6";
+    }
+    const { captured: t1, offset } = t0;
     const captured = t1 === undefined ? false : t1;
     const t2 = `absolute bottom-[12%] inset-x-4 flex flex-col items-center gap-4 text-center text-[11px] tracking-tight ${captured ? "text-white" : "text-current"}`;
     let t3;
-    if ($[1] === Symbol.for("react.memo_cache_sentinel")) {
+    if ($[1] !== offset) {
         t3 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-            children: "TO GET BETTER RESULTS MAKE SURE TO HAVE"
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                offset: offset,
+                children: "TO GET BETTER RESULTS MAKE SURE TO HAVE"
+            }, void 0, false, {
+                fileName: "[project]/src/app/testing/page.tsx",
+                lineNumber: 69,
+                columnNumber: 13
+            }, this)
         }, void 0, false, {
             fileName: "[project]/src/app/testing/page.tsx",
-            lineNumber: 32,
+            lineNumber: 69,
             columnNumber: 10
         }, this);
-        $[1] = t3;
+        $[1] = offset;
+        $[2] = t3;
     } else {
-        t3 = $[1];
+        t3 = $[2];
     }
     let t4;
-    if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
+    if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
         t4 = [
             "NEUTRAL EXPRESSION",
             "FRONTAL POSE",
             "ADEQUATE LIGHTING"
         ];
-        $[2] = t4;
+        $[3] = t4;
     } else {
-        t4 = $[2];
+        t4 = $[3];
     }
     let t5;
-    if ($[3] !== captured) {
+    if ($[4] !== captured || $[5] !== offset) {
         t5 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "flex flex-wrap justify-center gap-x-6 gap-y-2",
             children: t4.map({
@@ -78,29 +134,37 @@ function CameraTips(t0) {
                                 className: `size-[6px] rotate-45 border border-current ${captured ? "bg-current" : ""}`
                             }, void 0, false, {
                                 fileName: "[project]/src/app/testing/page.tsx",
-                                lineNumber: 47,
+                                lineNumber: 85,
                                 columnNumber: 97
                             }, this),
-                            tip
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                                offset: offset,
+                                children: tip
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/testing/page.tsx",
+                                lineNumber: 85,
+                                columnNumber: 213
+                            }, this)
                         ]
                     }, tip, true, {
                         fileName: "[project]/src/app/testing/page.tsx",
-                        lineNumber: 47,
+                        lineNumber: 85,
                         columnNumber: 45
                     }, this)
             }["CameraTips[(anonymous)()]"])
         }, void 0, false, {
             fileName: "[project]/src/app/testing/page.tsx",
-            lineNumber: 46,
+            lineNumber: 84,
             columnNumber: 10
         }, this);
-        $[3] = captured;
-        $[4] = t5;
+        $[4] = captured;
+        $[5] = offset;
+        $[6] = t5;
     } else {
-        t5 = $[4];
+        t5 = $[6];
     }
     let t6;
-    if ($[5] !== t2 || $[6] !== t5) {
+    if ($[7] !== t2 || $[8] !== t3 || $[9] !== t5) {
         t6 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: t2,
             children: [
@@ -109,18 +173,19 @@ function CameraTips(t0) {
             ]
         }, void 0, true, {
             fileName: "[project]/src/app/testing/page.tsx",
-            lineNumber: 56,
+            lineNumber: 95,
             columnNumber: 10
         }, this);
-        $[5] = t2;
-        $[6] = t5;
-        $[7] = t6;
+        $[7] = t2;
+        $[8] = t3;
+        $[9] = t5;
+        $[10] = t6;
     } else {
-        t6 = $[7];
+        t6 = $[10];
     }
     return t6;
 }
-_c = CameraTips;
+_c1 = CameraTips;
 // All parts of an adaptive control inherit the same foreground color.
 // A small opposite-color halo helps on busy or mixed-brightness backgrounds.
 const cameraControlStyle = {
@@ -133,11 +198,11 @@ const cameraControlStyle = {
 function CameraDiamond(t0) {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(11);
-    if ($[0] !== "2e87e704491edd429a901a88639a3526efcabcaba5b22fe68c466625a7810018") {
+    if ($[0] !== "c6e6d76ae12240813f2fba87bb0e7ae8f03e6ee9cd5194c649639744e4ce7af6") {
         for(let $i = 0; $i < 11; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "2e87e704491edd429a901a88639a3526efcabcaba5b22fe68c466625a7810018";
+        $[0] = "c6e6d76ae12240813f2fba87bb0e7ae8f03e6ee9cd5194c649639744e4ce7af6";
     }
     const { direction, text, onClick, adaptiveContrast: t1 } = t0;
     const adaptiveContrast = t1 === undefined ? true : t1;
@@ -167,7 +232,7 @@ function CameraDiamond(t0) {
             onClick: t3
         }, void 0, false, {
             fileName: "[project]/src/app/testing/page.tsx",
-            lineNumber: 109,
+            lineNumber: 149,
             columnNumber: 10
         }, this);
         $[3] = Diamond;
@@ -186,7 +251,7 @@ function CameraDiamond(t0) {
             children: t4
         }, void 0, false, {
             fileName: "[project]/src/app/testing/page.tsx",
-            lineNumber: 120,
+            lineNumber: 160,
             columnNumber: 10
         }, this);
         $[8] = t2;
@@ -198,7 +263,7 @@ function CameraDiamond(t0) {
     return t5;
 }
 _s(CameraDiamond, "mEhKvegbaT+HE5gyL2KiZdVDWeQ=");
-_c1 = CameraDiamond;
+_c2 = CameraDiamond;
 const camera = '/camera.svg';
 const gallery = '/gallery.svg';
 const PHASE_TWO_ENDPOINT = "https://us-central1-api-skinstric-ai.cloudfunctions.net/skinstricPhaseTwo";
@@ -220,12 +285,94 @@ function TestingPage() {
     const [phase, setPhase] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(1);
     const isPreparing = phase === 3 || isAnalyzing || isNavigating;
     const analysisRequestRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    // The same normalized reveal drives every text mask on this page.
+    // Only one transition may be pending, including rapid double clicks.
+    const [textVisible, setTextVisible] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [isExiting, setIsExiting] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const pendingExitRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const leavingPageRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(false);
+    const [routeAnim] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"])({
+        type: "easeOut",
+        reverseType: "easeIn",
+        duration: 800,
+        reverse: !textVisible,
+        endCoords: [
+            1
+        ],
+        strength: 5
+    });
+    const textOffset = (1 - Math.min(1, Math.max(0, routeAnim))) * 110;
+    const runAfterTextExit = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "TestingPage.useCallback[runAfterTextExit]": (action, leavePage = false, finishEntrance = false)=>{
+            if (pendingExitRef.current || leavingPageRef.current) return false;
+            pendingExitRef.current = {
+                action,
+                leavePage,
+                finishEntrance
+            };
+            setIsExiting(true);
+            if (!finishEntrance) setTextVisible(false);
+            return true;
+        }
+    }["TestingPage.useCallback[runAfterTextExit]"], []);
+    // Camera failures must be able to interrupt a pending visual transition.
+    const cancelTextExit = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "TestingPage.useCallback[cancelTextExit]": ()=>{
+            pendingExitRef.current = null;
+            setIsExiting(false);
+            setTextVisible(true);
+        }
+    }["TestingPage.useCallback[cancelTextExit]"], []);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "TestingPage.useEffect": ()=>{
+            const frame = requestAnimationFrame({
+                "TestingPage.useEffect.frame": ()=>{
+                    if (!pendingExitRef.current && !leavingPageRef.current) setTextVisible(true);
+                }
+            }["TestingPage.useEffect.frame"]);
+            return ({
+                "TestingPage.useEffect": ()=>cancelAnimationFrame(frame)
+            })["TestingPage.useEffect"];
+        }
+    }["TestingPage.useEffect"], []);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "TestingPage.useEffect": ()=>{
+            const pending = pendingExitRef.current;
+            if (!pending) return;
+            if (textVisible) {
+                // Fast API/camera responses may arrive before the loading label
+                // has appeared. Let its entrance finish before reversing it.
+                if (pending.finishEntrance && routeAnim >= 0.999) {
+                    setTextVisible(false);
+                }
+                return;
+            }
+            if (routeAnim > 0.001) return;
+            pendingExitRef.current = null;
+            if (pending.leavePage) {
+                leavingPageRef.current = true;
+            // Keep the outgoing text hidden until the route actually unmounts.
+            } else {
+                // React batches the next screen and the new entrance together.
+                setIsExiting(false);
+                setTextVisible(true);
+            }
+            pending.action();
+        }
+    }["TestingPage.useEffect"], [
+        routeAnim,
+        textVisible,
+        isExiting
+    ]);
     const [imageDataUrl, setImageDataUrl] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
     const [imageError, setImageError] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
     const [cameraStage, setCameraStage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("idle");
     const [cameraStream, setCameraStream] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    // Freeze the captured frame while the live-screen labels exit.
+    const [capturePending, setCapturePending] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const cameraOpen = cameraStage !== "idle";
     const showCameraScreen = cameraStage === "loading" || cameraStage === "live" || cameraStage === "captured";
+    const hasVideo = phase === 2 && showCameraScreen && cameraStage !== "captured";
     const fileInputRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const videoRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const cameraScreenRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
@@ -256,8 +403,8 @@ function TestingPage() {
             }["TestingPage.useEffect.linear"]);
             function sampleContrast() {
                 if (!screen || !context) return;
-                const video = cameraStage === "live" ? videoRef.current : null;
-                const photo = cameraStage === "captured" ? screen.querySelector("[data-camera-photo]") : null;
+                const video = cameraStage === "live" && !capturePending ? videoRef.current : null;
+                const photo = cameraStage === "captured" || capturePending ? screen.querySelector("[data-camera-photo]") : null;
                 const source = video ?? photo;
                 if (!source || video && video.readyState < 2) return;
                 const sourceWidth = video?.videoWidth ?? photo?.naturalWidth ?? 0;
@@ -334,7 +481,8 @@ function TestingPage() {
     }["TestingPage.useEffect"], [
         phase,
         cameraStage,
-        imageDataUrl
+        imageDataUrl,
+        capturePending
     ]);
     // Extract the raw Base64 string without the data URL prefix.
     const imageBase64 = imageDataUrl ? imageDataUrl.split(",")[1] : null;
@@ -401,6 +549,15 @@ function TestingPage() {
         ],
         strength: 4
     });
+    function requestImageAnalysis() {
+        if (phase !== 2 || !imageBase64 || isPreparing || isExiting || analysisRequestRef.current) return;
+        if (cameraStage !== "idle" && cameraStage !== "captured") return;
+        // Stop any in-flight gallery read from changing the selected image.
+        galleryReadRef.current++;
+        runAfterTextExit(()=>{
+            void submitImage();
+        });
+    }
     async function submitImage() {
         if (phase !== 2 || !imageBase64 || isPreparing || analysisRequestRef.current) return;
         if (cameraStage !== "idle" && cameraStage !== "captured") return;
@@ -436,14 +593,14 @@ function TestingPage() {
             // The API returns simulated demographic scores.
             // Save them before starting navigation to the results route.
             setAnalysisData(result.data);
-            startNavigation(()=>{
-                router.push("/analysis");
-            });
+            runAfterTextExit(()=>{
+                startNavigation(()=>router.push("/analysis"));
+            }, true, true);
         } catch (error_0) {
             if (request.signal.aborted) return;
             console.error(error_0);
             setImageError("Unable to process your image. Please try again.");
-            setPhase(2); // Restore image selection so the user can retry.
+            runAfterTextExit(()=>setPhase(2)); // Reveal the previous screen on failure.
         } finally{
             if (analysisRequestRef.current === request) {
                 analysisRequestRef.current = null;
@@ -454,7 +611,7 @@ function TestingPage() {
         }
     }
     function handleGalleryClick() {
-        if (isPreparing || cameraStage !== "idle") return;
+        if (isPreparing || isExiting || cameraStage !== "idle") return;
         setImageError("");
         fileInputRef.current?.click();
     }
@@ -484,7 +641,7 @@ function TestingPage() {
     }
     // Opening the custom permission prompt does not access the camera.
     function handleCameraClick() {
-        if (isPreparing || cameraStage !== "idle") return;
+        if (isPreparing || isExiting || cameraStage !== "idle") return;
         galleryReadRef.current++;
         setImageError("");
         setGalleryHovered(false);
@@ -506,17 +663,31 @@ function TestingPage() {
     const closeCamera = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "TestingPage.useCallback[closeCamera]": ()=>{
             stopCamera();
+            cancelTextExit();
+            setCapturePending(false);
             setCameraStage("idle");
             setCameraHovered(false);
             setGalleryHovered(false);
         }
     }["TestingPage.useCallback[closeCamera]"], [
-        stopCamera
+        stopCamera,
+        cancelTextExit
     ]);
+    function handleCameraBack() {
+        if (isExiting || pendingExitRef.current) return;
+        // Release camera hardware immediately, even while the labels exit.
+        stopCamera();
+        runAfterTextExit(()=>{
+            setCapturePending(false);
+            setCameraStage("idle");
+            setCameraHovered(false);
+            setGalleryHovered(false);
+        });
+    }
     // Called only by the custom ALLOW button (or by RETAKE).
     // The browser still enforces its own permission requirement.
     async function startCamera() {
-        if (isPreparing || cameraStage !== "permission" && cameraStage !== "captured") return;
+        if (isPreparing || isExiting || pendingExitRef.current || cameraStage !== "permission" && cameraStage !== "captured") return;
         stopCamera();
         setImageError("");
         if (!navigator.mediaDevices?.getUserMedia) {
@@ -525,7 +696,12 @@ function TestingPage() {
             return;
         }
         const requestId = ++cameraRequestRef.current;
-        setCameraStage("loading");
+        // Request permission on the actual ALLOW click, not after a timer.
+        // The setup screen replaces the current screen when its text is hidden.
+        runAfterTextExit(()=>{
+            if (cameraStage === "captured") setImageDataUrl(null);
+            setCameraStage("loading");
+        });
         try {
             const stream_0 = await navigator.mediaDevices.getUserMedia({
                 video: {
@@ -588,7 +764,8 @@ function TestingPage() {
         }
     }["TestingPage.useEffect"], [
         cameraStream,
-        closeCamera
+        closeCamera,
+        hasVideo
     ]);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "TestingPage.useEffect": ()=>{
@@ -608,7 +785,7 @@ function TestingPage() {
     }["TestingPage.useEffect"], []);
     function handleCapture() {
         const video_1 = videoRef.current;
-        if (cameraStage !== "live" || !video_1 || !video_1.videoWidth || !video_1.videoHeight) return;
+        if (cameraStage !== "live" || isExiting || pendingExitRef.current || !video_1 || !video_1.videoWidth || !video_1.videoHeight) return;
         const canvas_0 = document.createElement("canvas");
         canvas_0.width = video_1.videoWidth;
         canvas_0.height = video_1.videoHeight;
@@ -625,26 +802,34 @@ function TestingPage() {
             const dataUrl = canvas_0.toDataURL("image/jpeg", 0.9);
             setImageDataUrl(dataUrl);
             setImageError("");
+            setCapturePending(true);
             stopCamera();
-            setCameraStage("captured");
+            runAfterTextExit(()=>{
+                setCameraStage("captured");
+                setCapturePending(false);
+            });
         } catch (error_2) {
             console.error(error_2);
             setImageError("Unable to capture the image. Please try again.");
         }
     }
     function handleRetake() {
-        setImageDataUrl(null);
+        if (isExiting || pendingExitRef.current) return;
+        // Keep the previous photo visible until the setup screen replaces it.
         void startCamera();
     }
     function handleBack() {
+        if (isExiting || isSubmitting || isPreparing) return;
         if (phase === 1) {
-            router.push("/");
+            runAfterTextExit(()=>router.push("/"), true);
             return;
         }
-        setPhase((previous_0)=>previous_0 - 1);
+        galleryReadRef.current++;
+        runAfterTextExit(()=>setPhase((previous_0)=>previous_0 - 1));
     }
     function handleNext() {
-        setPhase((previous_1)=>previous_1 + 1);
+        if (isExiting || isSubmitting || stage !== "complete" || phase !== 1) return;
+        runAfterTextExit(()=>setPhase(2));
     }
     async function submitData() {
         setIsSubmitting(true);
@@ -665,21 +850,22 @@ function TestingPage() {
             }
             const data = await response_0.json();
             console.log("API Response:", data);
-            setStage("complete");
-        // Navigate to your next page here if needed.
+            runAfterTextExit(()=>{
+                setStage("complete");
+                setIsSubmitting(false);
+            });
         } catch (error_3) {
             console.error(error_3);
             setError("Unable to submit your information. Please try again.");
-        } finally{
             setIsSubmitting(false);
         }
     }
     async function handleSubmit(e_0) {
         e_0.preventDefault();
-        if (isSubmitting || stage === "complete") return;
+        if (isSubmitting || isExiting || pendingExitRef.current || stage === "complete") return;
         if (stage === "name") {
             if (!name.trim()) return;
-            setStage("location");
+            runAfterTextExit(()=>setStage("location"));
             return;
         }
         if (stage === "location") {
@@ -699,15 +885,22 @@ function TestingPage() {
         children: [
             (phase === 1 || phase === 2 && !showCameraScreen) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
                 className: "relative min-h-dvh w-full overflow-hidden font-roobert flex select-none",
-                "aria-busy": isPreparing,
-                inert: isPreparing,
+                "aria-busy": isPreparing || isExiting,
+                inert: isPreparing || isExiting,
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "absolute left-8 top-20 text-[16px] font-semibold",
-                        children: "TO START ANALYSIS"
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                            offset: textOffset,
+                            children: "TO START ANALYSIS"
+                        }, void 0, false, {
+                            fileName: "[project]/src/app/testing/page.tsx",
+                            lineNumber: 739,
+                            columnNumber: 17
+                        }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/app/testing/page.tsx",
-                        lineNumber: 593,
+                        lineNumber: 738,
                         columnNumber: 13
                     }, this),
                     phase === 1 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -743,12 +936,12 @@ function TestingPage() {
                                         }
                                     }, speed, false, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 614,
+                                        lineNumber: 759,
                                         columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/app/testing/page.tsx",
-                                lineNumber: 597,
+                                lineNumber: 742,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -757,44 +950,58 @@ function TestingPage() {
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "text-gray-500 text-[20px]",
-                                        children: isSubmitting ? "PROCESSING" : stage === "complete" ? "SUCCESS" : "CLICK TO TYPE"
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                                            offset: textOffset,
+                                            children: isSubmitting ? "PROCESSING" : stage === "complete" ? "SUCCESS" : "CLICK TO TYPE"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/app/testing/page.tsx",
+                                            lineNumber: 766,
+                                            columnNumber: 21
+                                        }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 620,
+                                        lineNumber: 765,
                                         columnNumber: 17
                                     }, this),
-                                    stage !== "complete" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                        type: "text",
-                                        "aria-label": stage === "name" ? "Your name" : "Your location",
-                                        placeholder: stage === "name" ? "Introduce Yourself" : "Where are you from?",
-                                        autoFocus: true,
-                                        disabled: isSubmitting,
-                                        value: stage === "name" ? name : location,
-                                        onChange: (e_1)=>{
-                                            if (stage === "name") {
-                                                setName(e_1.target.value);
-                                            } else {
-                                                setLocation(e_1.target.value);
-                                            }
-                                        },
-                                        className: "\n                            w-full\n                            text-center\n                            placeholder-gray-900\n                            tracking-tighter\n                            font-normal\n                            text-[70px]\n                            outline-none\n                            caret-black\n                            bg-transparent\n                            select-text\n                        "
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                                        offset: textOffset,
+                                        children: stage !== "complete" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                            type: "text",
+                                            "aria-label": stage === "name" ? "Your name" : "Your location",
+                                            placeholder: stage === "name" ? "Introduce Yourself" : "Where are you from?",
+                                            autoFocus: true,
+                                            disabled: isSubmitting || isExiting,
+                                            value: stage === "name" ? name : location,
+                                            onChange: (e_1)=>{
+                                                if (stage === "name") {
+                                                    setName(e_1.target.value);
+                                                } else {
+                                                    setLocation(e_1.target.value);
+                                                }
+                                            },
+                                            className: "\n                                w-full\n                                text-center\n                                placeholder-gray-900\n                                tracking-tighter\n                                font-normal\n                                text-[70px]\n                                outline-none\n                                caret-black\n                                bg-transparent\n                                select-text\n                            "
+                                        }, stage, false, {
+                                            fileName: "[project]/src/app/testing/page.tsx",
+                                            lineNumber: 772,
+                                            columnNumber: 45
+                                        }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "block text-[70px] tracking-tighter whitespace-nowrap",
+                                            children: "Thank you!"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/app/testing/page.tsx",
+                                            lineNumber: 789,
+                                            columnNumber: 36
+                                        }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 624,
-                                        columnNumber: 41
-                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "text-[70px] tracking-tighter whitespace-nowrap",
-                                        children: "Thank you!"
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 641,
-                                        columnNumber: 32
+                                        lineNumber: 771,
+                                        columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "h-px w-[30dvw] bg-black"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 645,
+                                        lineNumber: 794,
                                         columnNumber: 17
                                     }, this),
                                     error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -803,13 +1010,13 @@ function TestingPage() {
                                         children: error
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 647,
+                                        lineNumber: 796,
                                         columnNumber: 27
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/testing/page.tsx",
-                                lineNumber: 619,
+                                lineNumber: 764,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DiscoverDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -824,7 +1031,7 @@ function TestingPage() {
                                 }
                             }, void 0, false, {
                                 fileName: "[project]/src/app/testing/page.tsx",
-                                lineNumber: 653,
+                                lineNumber: 802,
                                 columnNumber: 13
                             }, this),
                             stage === "complete" && !isSubmitting && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$TestDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -839,13 +1046,13 @@ function TestingPage() {
                                 }
                             }, void 0, false, {
                                 fileName: "[project]/src/app/testing/page.tsx",
-                                lineNumber: 658,
+                                lineNumber: 807,
                                 columnNumber: 55
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/testing/page.tsx",
-                        lineNumber: 596,
+                        lineNumber: 741,
                         columnNumber: 28
                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                         children: [
@@ -879,35 +1086,42 @@ function TestingPage() {
                                                             }
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/app/testing/page.tsx",
-                                                            lineNumber: 667,
+                                                            lineNumber: 816,
                                                             columnNumber: 29
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/testing/page.tsx",
-                                                        lineNumber: 666,
+                                                        lineNumber: 815,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "\n                                absolute\n                                left-[115px]\n                                top-[20px]\n                                w-[90px]\n                                h-px\n                                bg-[#1A1B1C]\n                                origin-left\n                                -rotate-45\n                                pointer-events-none\n                            "
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/testing/page.tsx",
-                                                        lineNumber: 675,
+                                                        lineNumber: 824,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "\n                                absolute\n                                left-[185px]\n                                top-[-85px]\n                                text-[14px]\n                                font-normal\n                                leading-6\n                                tracking-tight\n                                whitespace-nowrap\n                                text-[#1A1B1C]\n                                pointer-events-none\n                            ",
-                                                        children: [
-                                                            "ALLOW A.I. TO SCAN",
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
-                                                                fileName: "[project]/src/app/testing/page.tsx",
-                                                                lineNumber: 700,
-                                                                columnNumber: 47
-                                                            }, this),
-                                                            "YOUR FACE"
-                                                        ]
-                                                    }, void 0, true, {
+                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                                                            offset: textOffset,
+                                                            children: [
+                                                                "ALLOW A.I. TO SCAN",
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
+                                                                    fileName: "[project]/src/app/testing/page.tsx",
+                                                                    lineNumber: 850,
+                                                                    columnNumber: 51
+                                                                }, this),
+                                                                "YOUR FACE"
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/src/app/testing/page.tsx",
+                                                            lineNumber: 849,
+                                                            columnNumber: 29
+                                                        }, this)
+                                                    }, void 0, false, {
                                                         fileName: "[project]/src/app/testing/page.tsx",
-                                                        lineNumber: 688,
+                                                        lineNumber: 837,
                                                         columnNumber: 25
                                                     }, this),
                                                     cameraStage === "permission" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -918,10 +1132,17 @@ function TestingPage() {
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                 id: "camera-inquiry-title",
                                                                 className: "min-h-[92px] px-4 py-4 text-[13px] font-semibold",
-                                                                children: "ALLOW A.I. TO ACCESS YOUR CAMERA"
+                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                                                                    offset: textOffset,
+                                                                    children: "ALLOW A.I. TO ACCESS YOUR CAMERA"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/app/testing/page.tsx",
+                                                                    lineNumber: 858,
+                                                                    columnNumber: 37
+                                                                }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                                lineNumber: 706,
+                                                                lineNumber: 857,
                                                                 columnNumber: 33
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -934,7 +1155,7 @@ function TestingPage() {
                                                                         children: "DENY"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/app/testing/page.tsx",
-                                                                        lineNumber: 710,
+                                                                        lineNumber: 861,
                                                                         columnNumber: 37
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -944,25 +1165,25 @@ function TestingPage() {
                                                                         children: "ALLOW"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/app/testing/page.tsx",
-                                                                        lineNumber: 711,
+                                                                        lineNumber: 862,
                                                                         columnNumber: 37
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                                lineNumber: 709,
+                                                                lineNumber: 860,
                                                                 columnNumber: 33
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/app/testing/page.tsx",
-                                                        lineNumber: 705,
+                                                        lineNumber: 856,
                                                         columnNumber: 58
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                lineNumber: 665,
+                                                lineNumber: 814,
                                                 columnNumber: 21
                                             }, this),
                                             [
@@ -994,13 +1215,13 @@ function TestingPage() {
                                                     }
                                                 }, speed_0, false, {
                                                     fileName: "[project]/src/app/testing/page.tsx",
-                                                    lineNumber: 731,
+                                                    lineNumber: 882,
                                                     columnNumber: 19
                                                 }, this))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 664,
+                                        lineNumber: 813,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1033,41 +1254,48 @@ function TestingPage() {
                                                             }
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/app/testing/page.tsx",
-                                                            lineNumber: 741,
+                                                            lineNumber: 892,
                                                             columnNumber: 29
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/testing/page.tsx",
-                                                        lineNumber: 740,
+                                                        lineNumber: 891,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "\n                                absolute\n                                left-[20px]\n                                bottom-[20px]\n                                w-[90px]\n                                h-px\n                                bg-[#1A1B1C]\n                                origin-left\n                                rotate-[135deg]\n                                pointer-events-none\n                            "
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/testing/page.tsx",
-                                                        lineNumber: 749,
+                                                        lineNumber: 900,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "\n                                absolute\n                                right-[190px]\n                                bottom-[-75px]\n                                text-[14px]\n                                font-normal\n                                leading-6\n                                tracking-tight\n                                whitespace-nowrap\n                                text-[#1A1B1C]\n                                pointer-events-none\n                            ",
-                                                        children: [
-                                                            "ALLOW A.I. TO",
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
-                                                                fileName: "[project]/src/app/testing/page.tsx",
-                                                                lineNumber: 774,
-                                                                columnNumber: 42
-                                                            }, this),
-                                                            "ACCESS GALLERY"
-                                                        ]
-                                                    }, void 0, true, {
+                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                                                            offset: textOffset,
+                                                            children: [
+                                                                "ALLOW A.I. TO",
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
+                                                                    fileName: "[project]/src/app/testing/page.tsx",
+                                                                    lineNumber: 926,
+                                                                    columnNumber: 46
+                                                                }, this),
+                                                                "ACCESS GALLERY"
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/src/app/testing/page.tsx",
+                                                            lineNumber: 925,
+                                                            columnNumber: 29
+                                                        }, this)
+                                                    }, void 0, false, {
                                                         fileName: "[project]/src/app/testing/page.tsx",
-                                                        lineNumber: 762,
+                                                        lineNumber: 913,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                lineNumber: 739,
+                                                lineNumber: 890,
                                                 columnNumber: 21
                                             }, this),
                                             [
@@ -1099,20 +1327,35 @@ function TestingPage() {
                                                     }
                                                 }, speed_1, false, {
                                                     fileName: "[project]/src/app/testing/page.tsx",
-                                                    lineNumber: 794,
+                                                    lineNumber: 947,
                                                     columnNumber: 19
                                                 }, this))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 736,
+                                        lineNumber: 887,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/testing/page.tsx",
-                                lineNumber: 663,
+                                lineNumber: 812,
                                 columnNumber: 13
+                            }, this),
+                            !cameraOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$DiscoverDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                hovered: hovered,
+                                setHovered: setHovered,
+                                useDottedBorderBox: false,
+                                text: "BACK",
+                                color: "#1A1B1C",
+                                onClick: ()=>{
+                                    setHovered(null);
+                                    handleBack();
+                                }
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/testing/page.tsx",
+                                lineNumber: 954,
+                                columnNumber: 29
                             }, this),
                             phase === 2 && imageBase64 && !isPreparing && !cameraOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$TestDiamond$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                 hovered: hovered,
@@ -1121,17 +1364,17 @@ function TestingPage() {
                                 text: "PROCEED",
                                 onClick: ()=>{
                                     setHovered(null);
-                                    void submitImage();
+                                    requestImageAnalysis();
                                 }
                             }, void 0, false, {
                                 fileName: "[project]/src/app/testing/page.tsx",
-                                lineNumber: 801,
+                                lineNumber: 959,
                                 columnNumber: 75
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/testing/page.tsx",
-                        lineNumber: 662,
+                        lineNumber: 811,
                         columnNumber: 15
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1140,7 +1383,7 @@ function TestingPage() {
                         children: imageBase64 ? "Image ready for analysis." : ""
                     }, void 0, false, {
                         fileName: "[project]/src/app/testing/page.tsx",
-                        lineNumber: 806,
+                        lineNumber: 964,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1151,7 +1394,7 @@ function TestingPage() {
                         className: "hidden"
                     }, void 0, false, {
                         fileName: "[project]/src/app/testing/page.tsx",
-                        lineNumber: 811,
+                        lineNumber: 969,
                         columnNumber: 9
                     }, this),
                     imageError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1160,18 +1403,20 @@ function TestingPage() {
                         children: imageError
                     }, void 0, false, {
                         fileName: "[project]/src/app/testing/page.tsx",
-                        lineNumber: 813,
+                        lineNumber: 971,
                         columnNumber: 24
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/testing/page.tsx",
-                lineNumber: 592,
+                lineNumber: 737,
                 columnNumber: 59
             }, this),
             phase === 2 && showCameraScreen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
                 ref: cameraScreenRef,
                 className: "fixed inset-0 z-[200] overflow-hidden bg-white font-roobert select-none",
+                inert: isExiting,
+                "aria-busy": isExiting,
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("style", {
                         children: `
@@ -1183,7 +1428,7 @@ function TestingPage() {
             `
                     }, void 0, false, {
                         fileName: "[project]/src/app/testing/page.tsx",
-                        lineNumber: 821,
+                        lineNumber: 979,
                         columnNumber: 13
                     }, this),
                     cameraStage !== "captured" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("video", {
@@ -1195,13 +1440,15 @@ function TestingPage() {
                         onPlaying: (event)=>{
                             const video_2 = event.currentTarget;
                             if (video_2.srcObject === streamRef.current && streamRef.current && video_2.videoWidth > 0) {
-                                setCameraStage((previous_2)=>previous_2 === "loading" ? "live" : previous_2);
+                                if (cameraStage === "loading") {
+                                    runAfterTextExit(()=>setCameraStage("live"), false, true);
+                                }
                             }
                         },
-                        className: `absolute inset-0 size-full object-cover -scale-x-100 ${cameraStage === "loading" ? "opacity-0" : ""}`
+                        className: `absolute inset-0 size-full object-cover -scale-x-100 ${cameraStage === "loading" || capturePending ? "opacity-0" : ""}`
                     }, void 0, false, {
                         fileName: "[project]/src/app/testing/page.tsx",
-                        lineNumber: 829,
+                        lineNumber: 987,
                         columnNumber: 44
                     }, this),
                     cameraStage === "loading" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -1240,7 +1487,7 @@ function TestingPage() {
                                             }
                                         }, speed_2, false, {
                                             fileName: "[project]/src/app/testing/page.tsx",
-                                            lineNumber: 854,
+                                            lineNumber: 1014,
                                             columnNumber: 17
                                         }, this)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1254,52 +1501,61 @@ function TestingPage() {
                                                 className: "size-[min(15dvh,120px)]"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                lineNumber: 859,
+                                                lineNumber: 1019,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                 className: "absolute top-full mt-5 whitespace-nowrap text-[13px] font-medium",
-                                                children: "SETTING UP CAMERA ..."
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                                                    offset: textOffset,
+                                                    children: "SETTING UP CAMERA ..."
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/app/testing/page.tsx",
+                                                    lineNumber: 1020,
+                                                    columnNumber: 109
+                                                }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                lineNumber: 860,
+                                                lineNumber: 1020,
                                                 columnNumber: 29
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 858,
+                                        lineNumber: 1018,
                                         columnNumber: 25
                                     }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CameraTips, {}, void 0, false, {
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CameraTips, {
+                                        offset: textOffset
+                                    }, void 0, false, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 862,
+                                        lineNumber: 1022,
                                         columnNumber: 25
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/testing/page.tsx",
-                                lineNumber: 837,
+                                lineNumber: 997,
                                 columnNumber: 21
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CameraDiamond, {
                                 text: "BACK",
                                 direction: "left",
-                                onClick: closeCamera,
+                                onClick: handleCameraBack,
                                 adaptiveContrast: false
                             }, "setup-back", false, {
                                 fileName: "[project]/src/app/testing/page.tsx",
-                                lineNumber: 864,
+                                lineNumber: 1024,
                                 columnNumber: 21
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/testing/page.tsx",
-                        lineNumber: 836,
+                        lineNumber: 996,
                         columnNumber: 42
                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                         children: [
-                            cameraStage === "captured" && imageDataUrl && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__["default"], {
+                            (cameraStage === "captured" || capturePending) && imageDataUrl && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__["default"], {
                                 src: imageDataUrl,
                                 alt: "Your captured photo",
                                 "data-camera-photo": "",
@@ -1308,14 +1564,14 @@ function TestingPage() {
                                 className: "object-cover"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/testing/page.tsx",
-                                lineNumber: 866,
-                                columnNumber: 68
+                                lineNumber: 1026,
+                                columnNumber: 88
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "absolute inset-0 pointer-events-none bg-linear-to-b from-black/25 via-transparent to-black/30"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/testing/page.tsx",
-                                lineNumber: 869,
+                                lineNumber: 1029,
                                 columnNumber: 21
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1324,29 +1580,37 @@ function TestingPage() {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "absolute top-5 left-8 flex items-center gap-4 text-[12px] font-semibold",
                                         children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                                                offset: textOffset,
                                                 children: "SKINSTRIC"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                lineNumber: 872,
+                                                lineNumber: 1032,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: "font-normal",
-                                                children: [
-                                                    "[ ",
-                                                    cameraStage === "captured" ? "ANALYSIS" : "INTRO",
-                                                    " ]"
-                                                ]
-                                            }, void 0, true, {
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                                                    offset: textOffset,
+                                                    children: [
+                                                        "[ ",
+                                                        cameraStage === "captured" ? "ANALYSIS" : "INTRO",
+                                                        " ]"
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/src/app/testing/page.tsx",
+                                                    lineNumber: 1033,
+                                                    columnNumber: 59
+                                                }, this)
+                                            }, void 0, false, {
                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                lineNumber: 873,
+                                                lineNumber: 1033,
                                                 columnNumber: 29
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 871,
+                                        lineNumber: 1031,
                                         columnNumber: 25
                                     }, this),
                                     cameraStage === "live" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -1358,7 +1622,14 @@ function TestingPage() {
                                                 style: cameraControlStyle,
                                                 className: "absolute right-8 top-1/2 -translate-y-1/2 flex items-center gap-4 text-[12px] font-semibold cursor-pointer focus-visible:outline focus-visible:outline-offset-4",
                                                 children: [
-                                                    "TAKE PICTURE",
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                                                        offset: textOffset,
+                                                        children: "TAKE PICTURE"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/app/testing/page.tsx",
+                                                        lineNumber: 1038,
+                                                        columnNumber: 37
+                                                    }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         className: "size-16 rounded-full border border-current grid place-items-center",
                                                         style: {
@@ -1382,7 +1653,7 @@ function TestingPage() {
                                                                         d: "M4 7h4l2-3h4l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/app/testing/page.tsx",
-                                                                        lineNumber: 886,
+                                                                        lineNumber: 1046,
                                                                         columnNumber: 49
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -1391,54 +1662,61 @@ function TestingPage() {
                                                                         r: "4"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/app/testing/page.tsx",
-                                                                        lineNumber: 887,
+                                                                        lineNumber: 1047,
                                                                         columnNumber: 49
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                                lineNumber: 885,
+                                                                lineNumber: 1045,
                                                                 columnNumber: 45
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/app/testing/page.tsx",
-                                                            lineNumber: 882,
+                                                            lineNumber: 1042,
                                                             columnNumber: 41
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/testing/page.tsx",
-                                                        lineNumber: 879,
+                                                        lineNumber: 1039,
                                                         columnNumber: 37
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                lineNumber: 877,
+                                                lineNumber: 1037,
                                                 columnNumber: 33
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CameraDiamond, {
                                                 text: "BACK",
                                                 direction: "left",
-                                                onClick: closeCamera
+                                                onClick: handleCameraBack
                                             }, "live-back", false, {
                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                lineNumber: 892,
+                                                lineNumber: 1052,
                                                 columnNumber: 33
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 876,
+                                        lineNumber: 1036,
                                         columnNumber: 51
                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                 role: "status",
                                                 className: "absolute top-[28%] inset-x-0 text-center text-[14px] font-semibold",
-                                                children: "GREAT SHOT!"
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                                                    offset: textOffset,
+                                                    children: "GREAT SHOT!"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/app/testing/page.tsx",
+                                                    lineNumber: 1054,
+                                                    columnNumber: 129
+                                                }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                lineNumber: 894,
+                                                lineNumber: 1054,
                                                 columnNumber: 33
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CameraDiamond, {
@@ -1447,29 +1725,30 @@ function TestingPage() {
                                                 onClick: handleRetake
                                             }, "captured-retake", false, {
                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                lineNumber: 895,
+                                                lineNumber: 1055,
                                                 columnNumber: 33
                                             }, this),
                                             imageBase64 && !isPreparing && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CameraDiamond, {
                                                 text: "PROCEED",
                                                 direction: "right",
-                                                onClick: ()=>void submitImage()
+                                                onClick: requestImageAnalysis
                                             }, "captured-proceed", false, {
                                                 fileName: "[project]/src/app/testing/page.tsx",
-                                                lineNumber: 896,
+                                                lineNumber: 1056,
                                                 columnNumber: 65
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 893,
+                                        lineNumber: 1053,
                                         columnNumber: 35
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CameraTips, {
-                                        captured: cameraStage === "captured"
+                                        captured: cameraStage === "captured",
+                                        offset: textOffset
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 898,
+                                        lineNumber: 1058,
                                         columnNumber: 25
                                     }, this),
                                     imageError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1478,25 +1757,25 @@ function TestingPage() {
                                         children: imageError
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/testing/page.tsx",
-                                        lineNumber: 899,
+                                        lineNumber: 1059,
                                         columnNumber: 40
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/testing/page.tsx",
-                                lineNumber: 870,
+                                lineNumber: 1030,
                                 columnNumber: 21
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/testing/page.tsx",
-                        lineNumber: 865,
+                        lineNumber: 1025,
                         columnNumber: 23
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/testing/page.tsx",
-                lineNumber: 819,
+                lineNumber: 977,
                 columnNumber: 41
             }, this),
             phase === 3 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -1533,34 +1812,42 @@ function TestingPage() {
                             }
                         }, speed_3, false, {
                             fileName: "[project]/src/app/testing/page.tsx",
-                            lineNumber: 922,
+                            lineNumber: 1082,
                             columnNumber: 13
                         }, this)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "col-start-1 row-start-1 z-10 text-[14px] font-medium tracking-tight text-[#1A1B1C] whitespace-nowrap",
-                        children: "PREPARING YOUR ANALYSIS ..."
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TextReveal, {
+                            offset: textOffset,
+                            children: "PREPARING YOUR ANALYSIS ..."
+                        }, void 0, false, {
+                            fileName: "[project]/src/app/testing/page.tsx",
+                            lineNumber: 1087,
+                            columnNumber: 17
+                        }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/app/testing/page.tsx",
-                        lineNumber: 926,
+                        lineNumber: 1086,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/testing/page.tsx",
-                lineNumber: 905,
+                lineNumber: 1065,
                 columnNumber: 21
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/app/testing/page.tsx",
-        lineNumber: 591,
+        lineNumber: 736,
         columnNumber: 10
     }, this);
 }
-_s1(TestingPage, "cVAALab6GKpezV12vPaKca3AN4o=", false, function() {
+_s1(TestingPage, "KNYykP+hLcHURQ73wWqkOqZO5ZA=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$AnalysisContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAnalysis"],
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useTransition"],
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"],
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"],
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"],
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$animation__controller$2f$AnimationController$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"],
@@ -1571,11 +1858,12 @@ _s1(TestingPage, "cVAALab6GKpezV12vPaKca3AN4o=", false, function() {
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LayoutContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLayout"]
     ];
 });
-_c2 = TestingPage;
-var _c, _c1, _c2;
-__turbopack_context__.k.register(_c, "CameraTips");
-__turbopack_context__.k.register(_c1, "CameraDiamond");
-__turbopack_context__.k.register(_c2, "TestingPage");
+_c3 = TestingPage;
+var _c, _c1, _c2, _c3;
+__turbopack_context__.k.register(_c, "TextReveal");
+__turbopack_context__.k.register(_c1, "CameraTips");
+__turbopack_context__.k.register(_c2, "CameraDiamond");
+__turbopack_context__.k.register(_c3, "TestingPage");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }
