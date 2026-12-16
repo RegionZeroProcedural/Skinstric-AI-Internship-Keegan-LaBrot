@@ -128,6 +128,16 @@ export default function TestingPage() {
     // Only one transition may be pending, including rapid double clicks.
     const [textVisible, setTextVisible] = useState(false);
     const [isExiting, setIsExiting] = useState(false);
+    const [cameraStage, setCameraStage] = useState<CameraStage>("idle");
+    const permissionOpen = cameraStage === "permission" && !isExiting;
+    const [permissionOpacity] = useAnimationController({
+        type: "easeOut",
+        reverseType: "easeOut",
+        duration: 300,
+        reverse: !permissionOpen,
+        endCoords: [1],
+        strength: 4,
+    });
     const pendingExitRef = useRef<{
         action: () => void;
         leavePage: boolean;
@@ -182,7 +192,7 @@ export default function TestingPage() {
             }
             return;
         }
-        if (routeAnim > 0.001) return;
+        if (routeAnim > 0.001 || permissionOpacity > 0) return;
 
         pendingExitRef.current = null;
         if (pending.leavePage) {
@@ -194,12 +204,11 @@ export default function TestingPage() {
             setTextVisible(true);
         }
         pending.action();
-    }, [routeAnim, textVisible, isExiting]);
+    }, [routeAnim, textVisible, isExiting, permissionOpacity]);
     
     const [imageDataUrl, setImageDataUrl] = useState<string | null>(null);
     const [imageError, setImageError] = useState("");
 
-    const [cameraStage, setCameraStage] = useState<CameraStage>("idle");
     const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
     // Freeze the captured frame while the live-screen labels exit.
     const [capturePending, setCapturePending] = useState(false);
@@ -346,15 +355,6 @@ export default function TestingPage() {
 
     const [cameraHovered, setCameraHovered] = useState(false);
     const [galleryHovered, setGalleryHovered] = useState(false);
-
-    const [galleryDim] = useAnimationController({
-        type: "easeOut",
-        reverseType: "easeOut",
-        duration: 300,
-        reverse: cameraStage !== "permission",
-        endCoords: [0.8],
-        strength: 4,
-    });
 
     const [cameraScale] = useAnimationController({
         type: "easeOut",
@@ -884,7 +884,7 @@ export default function TestingPage() {
                             onMouseLeave={() => setCameraHovered(false)}
                             onClick={handleCameraClick}
                             disabled={isPreparing || cameraOpen}
-                            aria-expanded={cameraStage === "permission"}
+                            aria-expanded={permissionOpen}
                         >
                             <Image
                                 src={camera}
@@ -916,9 +916,11 @@ export default function TestingPage() {
                         </div>
 
                         {/* In-app inquiry, before requesting browser permission. */}
-                        {cameraStage === "permission" && (
+                        {(permissionOpen || permissionOpacity > 0) && (
                             <div
                                 role="dialog"
+                                inert={!permissionOpen}
+                                style={{ opacity: permissionOpacity }}
                                 aria-labelledby="camera-inquiry-title"
                                 className="absolute left-[calc(100%+24px)] top-1/2 -translate-y-1/2 z-30 w-[min(340px,45vw)] bg-[#292929] text-white cursor-default shadow-md max-sm:left-1/2 max-sm:top-[calc(100%+16px)] max-sm:translate-y-0 max-sm:w-[85vw] max-sm:-translate-x-1/2"
                             >
@@ -952,7 +954,7 @@ export default function TestingPage() {
                         />
                     ))}
                 </div>
-                <div className="grid place-items-center" style={{ opacity: 1 - galleryDim }} inert={cameraStage === "permission"}>
+                <div className="grid place-items-center" style={{ opacity: 1 - 0.8 * permissionOpacity }} inert={cameraStage === "permission"}>
                     <div
                         className="relative col-start-1 row-start-1 z-10 size-[150px] cursor-pointer"
                         onMouseEnter={() => setGalleryHovered(true)}
