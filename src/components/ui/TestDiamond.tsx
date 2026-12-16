@@ -9,6 +9,7 @@ export default function TestDiamond({
     setHovered,
     onClick,
     useDottedBorderBox = true,
+    text
 }: DiamondProps) {
 
     const [x, y] = useAnimationController({
@@ -98,7 +99,7 @@ export default function TestDiamond({
                             transform: `translateX(${-x * 30}px)`,
                         }}
                     >
-                        {useDottedBorderBox ? "TAKE TEST" : "PROCEED"}
+                        {text}
                     </div>
 
                     <div className="relative size-8 shrink-0 grid place-items-center pointer-events-none">

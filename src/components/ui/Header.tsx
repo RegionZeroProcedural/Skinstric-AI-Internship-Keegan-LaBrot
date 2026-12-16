@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import useAnimationController from "@/lib/animation controller/AnimationController";
+import { useLayout } from "@/context/LayoutContext";
 
 export default function Header() {
 
     const [hovered, setHovered] = useState(false);
     const [border, setBorder] = useState(false);
+
 
     const [progress] = useAnimationController({
         type: "easeOut",
@@ -18,10 +20,12 @@ export default function Header() {
         strength: 5,
     });
 
+    const { pageTitle } = useLayout();
+
     return (
         <header className="absolute top-0 left-0 z-50 font-roobert flex h-16 w-full items-center justify-between px-8">
 
-            <div className="flex items-center gap-4 text-[14px]">
+            <div className="flex items-center gap-4 text-[14px] select-none">
 
                 <Link href="/" className="font-semibold select-none">
                     SKINSTRIC
@@ -29,11 +33,15 @@ export default function Header() {
 
                 <div className="flex items-center text-black opacity-60">
                     <div className="relative flex items-center justify-center border-[1.5px] h-4.25 rounded-[3px] px-2">
-
-                        <div className="absolute bg-white w-13.25 h-5 pointer-events-none" />
-
+                        {
+                            pageTitle === "INTRO"
+                            ? <div className="absolute bg-white w-13.25 h-5 pointer-events-none" />
+                            : pageTitle === "ANALYSIS"
+                            ?<div className="absolute bg-white w-[75] h-5 pointer-events-none translate-x-[1px]" style={{transform: `translateX(-1.3px)`,}}/>
+                            : null
+                        }
                         <span className="relative z-10 font-bold select-none">
-                            INTRO
+                            {pageTitle}
                         </span>
 
                     </div>

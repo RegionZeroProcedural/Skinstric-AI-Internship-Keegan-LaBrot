@@ -6,6 +6,7 @@ import useAnimationController from "@/lib/animation controller/AnimationControll
 import type { HoverState } from "@/types/Diamond";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useLayout } from "@/context/LayoutContext";
 
 export default function Home() {
     const router = useRouter();
@@ -65,6 +66,12 @@ useEffect(() => {
     return () => cancelAnimationFrame(frameId);
 }, [pathname]);
 
+const { setPageTitle } = useLayout();
+
+useEffect(() => {
+  setPageTitle("INTRO");
+},[setPageTitle]);
+
 const alignment = 50 + alignRight + alignLeft;
 
     return (
@@ -73,6 +80,7 @@ const alignment = 50 + alignRight + alignLeft;
             <DiscoverDiamond
                 hovered={hovered}
                 setHovered={setHovered}
+                text='DISCOVER A.I.'
                 onClick={() => {
                     null;
                 }}
@@ -117,6 +125,7 @@ const alignment = 50 + alignRight + alignLeft;
             <TestDiamond
                 hovered={hovered}
                 setHovered={handleHover}
+                text='TAKE TEST'
                 onClick={() => {
                     isNavigating.current = true;
                     router.push("/testing");

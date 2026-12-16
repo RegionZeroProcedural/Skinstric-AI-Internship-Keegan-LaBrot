@@ -1,0 +1,14 @@
+{"timestamp":"00:00:01.768","source":"Server","level":"LOG","message":"- Cache Components enabled"}
+{"timestamp":"00:00:01.769","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
+{"timestamp":"00:00:01.769","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:01.773","source":"Server","level":"WARN","message":"⚠ Slow filesystem detected. The benchmark took 242ms. If \\\\?\\C:\\Users\\Bob Rozz\\Documents\\0000 work\\Skinstric Internship\\skinstric-ai-internship\\.next\\dev is a network drive, consider moving it to a local folder.\nSee more: https://nextjs.org/docs/app/guides/local-development"}
+{"timestamp":"00:00:06.747","source":"Server","level":"LOG","message":"○ Compiling / ..."}
+{"timestamp":"00:00:07.460","source":"Server","level":"WARN","message":"Route / is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev"}
+{"timestamp":"00:00:07.783","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:13.806","source":"Browser","level":"LOG","message":"API Response: {\"message\":\"Added l from l\",\"success\":true}"}
+{"timestamp":"00:03:21.958","source":"Server","level":"LOG","message":"✓ Compiled in 349ms"}
+{"timestamp":"00:03:35.587","source":"Server","level":"WARN","message":"Route /testing is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev"}
+{"timestamp":"00:03:35.996","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:03:38.452","source":"Browser","level":"LOG","message":"API Response: {\"message\":\"Added j from j\",\"success\":true}"}
+{"timestamp":"00:04:44.648","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:04:48.549","source":"Browser","level":"LOG","message":"API Response: {\"message\":\"Added f from f\",\"success\":true}"}

@@ -1,7 +1,12 @@
+"use client";
+
 import Header from "@/components/ui/Header";
+import { AnalysisProvider } from "@/context/AnalysisContext";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ReactNode } from "react";
+import { LayoutProvider } from "@/context/LayoutContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,12 +18,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Sophisticated Skincare | Skinstric",
-  description: "Skinstric developed an A.I. that creates a highly-personalised routine tailored to what your skin needs.",
-};
+export default function RootLayout({
+    children,
+}: {
+    children: ReactNode;
+}) {
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html
             lang="en"
@@ -36,8 +41,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </head>
 
             <body>
-              <Header />
-              {children}
+              <LayoutProvider >
+                <AnalysisProvider>
+                  <Header />
+                  {children}
+                </AnalysisProvider>
+              </LayoutProvider>
             </body>
         </html>
     );
