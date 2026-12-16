@@ -1450,12 +1450,20 @@
   }
 
   @media not (min-width: 64rem) {
+    .max-lg\:pointer-events-auto {
+      pointer-events: auto;
+    }
+
     .max-lg\:right-5 {
       right: calc(var(--spacing) * 5);
     }
 
     .max-lg\:left-5 {
       left: calc(var(--spacing) * 5);
+    }
+
+    .max-lg\:z-\[100\] {
+      z-index: 100;
     }
 
     .max-lg\:hidden {
@@ -1472,6 +1480,10 @@
 
     .max-lg\:w-\[90\%\] {
       width: 90%;
+    }
+
+    .max-lg\:min-w-11 {
+      min-width: calc(var(--spacing) * 11);
     }
 
     .max-lg\:gap-3 {
